@@ -48,6 +48,11 @@ create table conseils_ia (
 
 alter table sessions enable row level security;
 alter table conseils_ia enable row level security;
+
+-- Droits de la clé secrète : les nouveaux projets Supabase ne les donnent plus
+-- d'office. Sans eux, l'API reçoit « permission denied for table sessions ».
+grant select, insert on public.sessions to service_role;
+grant select, insert on public.conseils_ia to service_role;
 ```
 
 ## Correspondance avec la fiche Surfrider
