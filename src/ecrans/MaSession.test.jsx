@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import MaSession from './MaSession.jsx'
 
@@ -6,6 +6,9 @@ const reponseJson = (corps, statut) =>
   new Response(JSON.stringify(corps), { status: statut, headers: { 'Content-Type': 'application/json' } })
 
 const saisir = (libelle, valeur) => fireEvent.change(screen.getByLabelText(libelle), { target: { value: valeur } })
+const cocher = (nom) => fireEvent.click(screen.getByRole('checkbox', { name: nom }))
+const plus = (nom) => fireEvent.click(screen.getByRole('button', { name: `Augmenter : ${nom}` }))
+const corpsEnvoye = () => JSON.parse(faux.mock.calls[0][1].body)
 const MERCI = 'Session enregistrée. Merci pour l’océan !'
 const enregistrer = () => fireEvent.click(screen.getByRole('button', { name: 'Enregistrer ma session' }))
 
@@ -156,5 +159,105 @@ describe('Ma session', () => {
     const suggestions = [...container.querySelectorAll(`#${CSS.escape(spot.getAttribute('list'))} option`)]
 
     expect(suggestions.map((option) => option.value)).toEqual(['La Gravière', 'La Nord'])
+  })
+
+  it('présente tous les champs de la fiche Surfrider', () => {
+    render(<MaSession />)
+
+    for (const libelle of [
+      'Pseudo',
+      'Ville',
+      'Spot',
+      'Date',
+      'Heure de début de baignade',
+      'Heure de fin de baignade',
+      'Baigneurs',
+      'Pratiquants d’activités nautiques',
+      'De pêche',
+      'De loisir',
+      'À voiles',
+      'Remarques',
+    ]) {
+      expect(screen.getByLabelText(libelle)).toBeInTheDocument()
+    }
+    expect(screen.getByText('Durée de baignade', { exact: false })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Bateaux' })).toBeInTheDocument()
+    const produits = within(screen.getByRole('group', { name: 'Produits utilisés dans la journée' }))
+    expect(produits.getAllByRole('checkbox')).toHaveLength(9)
+    expect(within(screen.getByRole('group', { name: 'Activité' })).getAllByRole('radio')).toHaveLength(7)
+    expect(screen.getByRole('group', { name: 'Pollution visible' })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Symptômes après la session' })).toBeInTheDocument()
+  })
+
+  it('replie la fréquentation et le milieu, avec le surf choisi par défaut', () => {
+    render(<MaSession />)
+
+    expect(screen.getByText('Fréquentation du spot').closest('details')).not.toHaveAttribute('open')
+    expect(screen.getByText('Observations sur le milieu').closest('details')).not.toHaveAttribute('open')
+    expect(screen.getByRole('radio', { name: 'Surf' })).toBeChecked()
+  })
+
+  it('envoie une session complète, et retient l’activité pour la prochaine fois', async () => {
+    faux.mockResolvedValue(
+      reponseJson({ session: { pseudo: 'lea_40', ville: 'Hossegor', spot: 'La Nord', activite: 'kitesurf' } }, 201),
+    )
+    render(<MaSession />)
+    remplirIdentite()
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Kitesurf' }))
+    cocher('Crème solaire')
+    cocher('Autre')
+    saisir('Précise le produit', 'wax')
+    plus('Baigneurs')
+    plus('Baigneurs')
+    saisir('Pratiquants d’activités nautiques', '12')
+    plus('De loisir')
+    cocher('Déchets')
+    cocher('Otite')
+    saisir('Remarques', 'Plastique sur la laisse de mer.')
+    enregistrer()
+
+    await screen.findByText(MERCI)
+    expect(corpsEnvoye()).toMatchObject({
+      activite: 'kitesurf',
+      baigneurs: 2,
+      pratiquants_nautiques: '12',
+      bateaux_peche: 0,
+      bateaux_loisir: 1,
+      bateaux_voile: 0,
+      produits: ['creme_solaire', 'autre'],
+      produit_autre: 'wax',
+      pollutions: ['dechets'],
+      symptomes: ['otite'],
+      observations: 'Plastique sur la laisse de mer.',
+    })
+    expect(JSON.parse(localStorage.getItem('woovy.surfeur')).activite).toBe('kitesurf')
+  })
+
+  it('demande de préciser le produit seulement quand « Autre » est coché', () => {
+    render(<MaSession />)
+    expect(screen.queryByLabelText('Précise le produit')).not.toBeInTheDocument()
+
+    cocher('Autre')
+    remplirIdentite()
+    enregistrer()
+
+    expect(screen.getByLabelText('Précise le produit')).toHaveAccessibleDescription('Ce champ est obligatoire.')
+    expect(faux).not.toHaveBeenCalled()
+
+    cocher('Autre')
+    expect(screen.queryByLabelText('Précise le produit')).not.toBeInTheDocument()
+  })
+
+  it('ouvre la partie repliée qui contient une erreur', () => {
+    render(<MaSession />)
+    remplirIdentite()
+
+    saisir('Baigneurs', '-3')
+    enregistrer()
+
+    expect(screen.getByText('Fréquentation du spot').closest('details')).toHaveAttribute('open')
+    expect(screen.getByLabelText('Baigneurs')).toHaveAccessibleDescription('Nombre entier positif attendu.')
+    expect(screen.getByText('Observations sur le milieu').closest('details')).not.toHaveAttribute('open')
   })
 })
