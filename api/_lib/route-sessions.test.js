@@ -1,11 +1,11 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import fonction from '../sessions.js'
-import { enregistrerSession } from './depot-sessions.js'
+import { enregistrerSession, listerSessions } from './depot-sessions.js'
 import { obtenirClient } from './supabase.js'
 
 vi.mock('./supabase.js', () => ({ obtenirClient: vi.fn(() => 'client-de-test') }))
-vi.mock('./depot-sessions.js', () => ({ enregistrerSession: vi.fn() }))
+vi.mock('./depot-sessions.js', () => ({ enregistrerSession: vi.fn(), listerSessions: vi.fn() }))
 
 const saisie = {
   pseudo: 'Lea_40',
@@ -88,6 +88,54 @@ describe('POST /api/sessions', () => {
     const reponse = await fonction.fetch(new Request('https://woovy.test/api/sessions', { method: 'DELETE' }))
 
     expect(reponse.status).toBe(405)
-    expect(reponse.headers.get('Allow')).toBe('POST')
+    expect(reponse.headers.get('Allow')).toBe('GET, POST')
+  })
+})
+
+const lire = (requete) => fonction.fetch(new Request(`https://woovy.test/api/sessions${requete}`))
+
+describe('GET /api/sessions', () => {
+  it('renvoie le carnet du surfeur avec la limite par défaut', async () => {
+    const sessions = [{ id: '2', pseudo: 'lea_40' }, { id: '1', pseudo: 'lea_40' }]
+    listerSessions.mockResolvedValue(sessions)
+
+    const reponse = await lire('?pseudo=Lea_40')
+
+    expect(reponse.status).toBe(200)
+    await expect(reponse.json()).resolves.toEqual({ sessions })
+    expect(listerSessions).toHaveBeenCalledWith('client-de-test', { pseudo: 'lea_40', limite: 50 })
+  })
+
+  it('transmet la limite demandée', async () => {
+    listerSessions.mockResolvedValue([])
+
+    const reponse = await lire('?pseudo=lea&limite=10')
+
+    await expect(reponse.json()).resolves.toEqual({ sessions: [] })
+    expect(listerSessions).toHaveBeenCalledWith('client-de-test', { pseudo: 'lea', limite: 10 })
+  })
+
+  it('répond 400 avec les paramètres en erreur, sans toucher à la base', async () => {
+    const reponse = await lire('?limite=500')
+
+    expect(reponse.status).toBe(400)
+    await expect(reponse.json()).resolves.toEqual({
+      erreur: 'Certains champs sont invalides.',
+      champs: {
+        pseudo: 'Ce champ est obligatoire.',
+        limite: 'Nombre entier entre 1 et 200 attendu.',
+      },
+    })
+    expect(obtenirClient).not.toHaveBeenCalled()
+    expect(listerSessions).not.toHaveBeenCalled()
+  })
+
+  it('répond 500 quand la base échoue', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    listerSessions.mockRejectedValue(new Error('base indisponible'))
+
+    const reponse = await lire('?pseudo=lea')
+
+    expect(reponse.status).toBe(500)
   })
 })

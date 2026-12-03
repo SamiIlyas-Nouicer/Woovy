@@ -7,8 +7,8 @@ const DECROISSANT = { ascending: false }
 export function versSession(ligne) {
   return {
     ...ligne,
-    heure_debut: ligne.heure_debut?.slice(0, 5) ?? null,
-    heure_fin: ligne.heure_fin?.slice(0, 5) ?? null,
+    heure_debut: ligne.heure_debut.slice(0, 5),
+    heure_fin: ligne.heure_fin.slice(0, 5),
   }
 }
 

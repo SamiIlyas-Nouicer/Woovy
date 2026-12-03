@@ -31,8 +31,11 @@ describe('versSession', () => {
     })
   })
 
-  it('laisse une heure déjà au bon format et tolère une heure absente', () => {
-    expect(versSession({ heure_debut: '08:15' })).toEqual({ heure_debut: '08:15', heure_fin: null })
+  it('laisse une heure déjà au bon format', () => {
+    expect(versSession({ heure_debut: '08:15', heure_fin: '09:45' })).toEqual({
+      heure_debut: '08:15',
+      heure_fin: '09:45',
+    })
   })
 })
 
