@@ -133,6 +133,7 @@ Renvoyés par les routes `/api` dans le champ `erreur`.
 | `http.invalide` | Certains champs sont invalides. |
 | `http.methode` | Méthode non prise en charge. |
 | `http.interne` | Erreur du serveur. Réessaie dans un instant. |
+| `http.limite` | Nombre entier entre 1 et 200 attendu. |
 
 ## Conditions, Espace Surfrider, Mon matériel, Mon carnet
 
