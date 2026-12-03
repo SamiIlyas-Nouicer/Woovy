@@ -23,8 +23,11 @@ describe('spots', () => {
     expect(spotsDe('hossegor')).toEqual(['La Gravière', 'La Nord'])
   })
 
-  it.each(['', 'Ville inconnue', undefined])('propose tous les spots pour la ville « %s »', (ville) => {
-    expect(spotsDe(ville)).toHaveLength(SPOTS.length)
+  it.each(['', 'Ville inconnue', undefined])('propose tous les spots, sans doublon, pour la ville « %s »', (ville) => {
+    const noms = new Set(SPOTS.map(({ spot }) => spot))
+
+    expect(spotsDe(ville)).toEqual([...noms])
+    expect(spotsDe(ville).length).toBeLessThan(SPOTS.length)
   })
 
   it('retrouve un spot malgré la casse, les accents et les espaces', () => {

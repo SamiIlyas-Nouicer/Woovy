@@ -33,11 +33,14 @@ export function villesConnues() {
   return [...new Set(SPOTS.map(({ ville }) => ville))]
 }
 
-/** Spots d'une ville (tous les spots si la ville est inconnue ou vide). */
+/**
+ * Noms des spots d'une ville, sans doublon (tous les spots si la ville est
+ * inconnue ou vide : « Grande Plage » existe dans plusieurs villes).
+ */
 export function spotsDe(ville) {
   const cherchee = normaliser(ville)
   const trouves = SPOTS.filter((spot) => normaliser(spot.ville) === cherchee)
-  return (trouves.length > 0 ? trouves : SPOTS).map(({ spot }) => spot)
+  return [...new Set((trouves.length > 0 ? trouves : SPOTS).map(({ spot }) => spot))]
 }
 
 /** Spot connu correspondant à la saisie, sans tenir compte de la casse ni des accents. */
