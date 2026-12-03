@@ -1,4 +1,4 @@
-import { COMPTEURS, dateDuJourParis } from '../../../partage/session.js'
+import { ACTIVITES, COMPTEURS, dateDuJourParis } from '../../../partage/session.js'
 import { trouverSpot } from '../../donnees/spots.js'
 
 const CLE_MEMOIRE = 'woovy.surfeur'
@@ -13,19 +13,23 @@ function heureParis(instant) {
   }).format(instant)
 }
 
-/** Pseudo, ville et spot de la dernière session, pour ne pas les retaper. */
+const MEMOIRE_VIDE = { pseudo: '', ville: '', spot: '', activite: 'surf' }
+
+/** Pseudo, lieu et activité de la dernière session, pour ne pas les ressaisir. */
 export function lireMemoire(stockage) {
   try {
-    const { pseudo = '', ville = '', spot = '' } = JSON.parse(stockage.getItem(CLE_MEMOIRE)) ?? {}
-    return { pseudo, ville, spot }
+    const lu = { ...MEMOIRE_VIDE, ...JSON.parse(stockage.getItem(CLE_MEMOIRE)) }
+    const { pseudo, ville, spot } = lu
+    const activite = ACTIVITES.includes(lu.activite) ? lu.activite : MEMOIRE_VIDE.activite
+    return { pseudo, ville, spot, activite }
   } catch {
-    return { pseudo: '', ville: '', spot: '' }
+    return { ...MEMOIRE_VIDE }
   }
 }
 
-export function ecrireMemoire(stockage, { pseudo, ville, spot }) {
+export function ecrireMemoire(stockage, { pseudo, ville, spot, activite }) {
   try {
-    stockage.setItem(CLE_MEMOIRE, JSON.stringify({ pseudo, ville, spot }))
+    stockage.setItem(CLE_MEMOIRE, JSON.stringify({ pseudo, ville, spot, activite }))
   } catch {
     // Stockage refusé (navigation privée) : on continue sans mémoire.
   }
@@ -38,11 +42,11 @@ export function ecrireMemoire(stockage, { pseudo, ville, spot }) {
 export function valeursInitiales(maintenant, memoire) {
   const debut = new Date(maintenant.getTime() - DUREE_PAR_DEFAUT_MIN * 60_000)
   return {
+    activite: MEMOIRE_VIDE.activite,
     ...memoire,
     date_session: dateDuJourParis(debut),
     heure_debut: heureParis(debut),
     heure_fin: heureParis(maintenant),
-    activite: 'surf',
     ...Object.fromEntries(Object.keys(COMPTEURS).map((champ) => [champ, 0])),
     produits: [],
     produit_autre: '',
@@ -60,4 +64,19 @@ export function avecCoordonnees(valeurs) {
     latitude: connu ? connu.latitude : null,
     longitude: connu ? connu.longitude : null,
   }
+}
+
+/** Coche le code s'il est absent de la liste, le décoche sinon. */
+export function basculerChoix(liste, code) {
+  return liste.includes(code) ? liste.filter((present) => present !== code) : [...liste, code]
+}
+
+/**
+ * Compteur de fréquentation après un appui sur « − » ou « + » (pas de -1 ou 1),
+ * ramené entre 0 et le maximum. Une saisie illisible repart de 0.
+ */
+export function ajusterCompteur(valeur, pas, maximum) {
+  const nombre = Number(valeur)
+  const depart = Number.isInteger(nombre) ? nombre : 0
+  return Math.min(maximum, Math.max(0, depart + pas))
 }
