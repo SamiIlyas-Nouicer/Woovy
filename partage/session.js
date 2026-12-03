@@ -105,8 +105,12 @@ function texteFacultatif(champ, longueurMax) {
   }
 }
 
-function pseudo(brut) {
-  const texte = enTexte(brut.pseudo).toLowerCase()
+/**
+ * Valide un pseudo : 2 à 30 caractères, rendu en minuscules.
+ * @returns {{ valeur: string } | { erreur: string }}
+ */
+export function validerPseudo(brut) {
+  const texte = enTexte(brut).toLowerCase()
   if (texte === '') return refus(MESSAGES.requis)
   return texte.length < 2 || texte.length > 30 ? refus(MESSAGES.pseudo) : ok(texte)
 }
@@ -189,7 +193,7 @@ function produitAutre(brut) {
 
 // Une règle par champ, dans l'ordre des colonnes de la base.
 const REGLES = {
-  pseudo,
+  pseudo: (brut) => validerPseudo(brut.pseudo),
   ville: texteObligatoire('ville', 80),
   spot: texteObligatoire('spot', 80),
   latitude: coordonnee('latitude', 90),

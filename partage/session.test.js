@@ -9,6 +9,7 @@ import {
   calculerDureeMinutes,
   dateDuJourParis,
   formaterDuree,
+  validerPseudo,
   validerSession,
 } from './session.js'
 
@@ -268,5 +269,21 @@ describe('validerSession : pas de date dans le futur, à l’heure de Paris', ()
       date_session: MESSAGES.date_future,
     })
     expect(validerSession({ ...minimale, date_session: '2020-06-01' }).valide).toBe(true)
+  })
+})
+
+describe('validerPseudo', () => {
+  it('nettoie et met en minuscules', () => {
+    expect(validerPseudo('  Lea_40 ')).toEqual({ valeur: 'lea_40' })
+  })
+
+  it.each([
+    [undefined, MESSAGES.requis],
+    ['   ', MESSAGES.requis],
+    [42, MESSAGES.requis],
+    ['a', MESSAGES.pseudo],
+    ['x'.repeat(31), MESSAGES.pseudo],
+  ])('refuse %o', (brut, message) => {
+    expect(validerPseudo(brut)).toEqual({ erreur: message })
   })
 })
