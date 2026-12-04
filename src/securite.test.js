@@ -41,7 +41,7 @@ describe('Sécurité et hygiène du code', () => {
   it('ne lit aucune clé secrète côté front (src/) et n’embarque aucun jeton en dur', () => {
     for (const fichier of SOURCES_FRONT) {
       const contenu = readFileSync(fichier, 'utf8')
-      expect(contenu, fichier).not.toMatch(/SUPABASE_SECRET_KEY|ANTHROPIC_API_KEY|SONAR_TOKEN/)
+      expect(contenu, fichier).not.toMatch(/SUPABASE_SECRET_KEY|ANTHROPIC_API_KEY|WINDY_API_KEY|SONAR_TOKEN/)
     }
     for (const fichier of TOUS_LES_SOURCES) {
       const contenu = readFileSync(fichier, 'utf8')
@@ -58,6 +58,10 @@ describe('Sécurité et hygiène du code', () => {
     expect(gitignore).toContain('.env')
     expect(gitignore).toContain('.vercel')
     expect(gitignore).toContain('.claude/worktrees/')
+
+    const vercelignore = readFileSync(resolve(RACINE, '.vercelignore'), 'utf8')
+    expect(vercelignore).toContain('**/*.test.js')
+    expect(vercelignore).toContain('**/*.test.jsx')
 
     const workflow = readFileSync(resolve(RACINE, '.github/workflows/appeler-tps-challenge.yml'), 'utf8')
     expect(workflow).toContain('Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1')
