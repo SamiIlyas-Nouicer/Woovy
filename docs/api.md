@@ -224,7 +224,8 @@ La position est arrondie à 0,01° pour que les visiteurs d'un même spot partag
     "code_meteo": 0
   },
   "heures": [{ "heure": "2026-12-04T00:00", "vagues_m": 1.6 }],
-  "source": { "nom": "Weather data by Open-Meteo.com", "url": "https://open-meteo.com/" }
+  "source": { "nom": "Weather data by Open-Meteo.com", "url": "https://open-meteo.com/" },
+  "webcam": false
 }
 ```
 
@@ -235,6 +236,30 @@ La position est arrondie à 0,01° pour que les visiteurs d'un même spot partag
 - Directions en degrés, d'où viennent la houle et le vent (0 = nord).
 - `niveau_mer_m` est une estimation de la marée, pas un annuaire officiel.
 - `502` si Open-Meteo est en erreur ou injoignable.
+- `webcam` : `true` si la variable `WINDY_API_KEY` existe, donc si `GET /api/webcam` peut répondre.
+
+### `GET /api/webcam?latitude=43.48&longitude=-1.57` : webcam la plus proche
+
+Appelée seulement quand le surfeur touche « Voir la webcam ». Si `WINDY_API_KEY`
+existe, la fonction interroge l'API Webcams de Windy (30 km autour du spot) et
+garde la webcam la plus proche. Réponse en cache 5 minutes : les adresses d'image
+de Windy expirent au bout de 10 minutes.
+
+```json
+{
+  "webcam": {
+    "titre": "Biarritz : Côte des Basques",
+    "image": "https://imgproxy.windy.com/…/preview.jpg",
+    "largeur": 400,
+    "hauteur": 224,
+    "lien": "https://www.windy.com/webcams/1234567890"
+  }
+}
+```
+
+- `webcam` vaut `null` sans clé, ou si aucune webcam n'est trouvée.
+- `image` et `lien` sont toujours des adresses https de windy.com.
+- `400` : position invalide. `502` si Windy est en erreur ou injoignable.
 
 ### `POST /api/conseil` : conseil adapté au niveau (page produit)
 
