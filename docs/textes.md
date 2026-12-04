@@ -115,7 +115,6 @@ viennent de Rémi et des maquettes.
 | `session.augmenter` | Augmenter |
 | `session.produits` | Produits utilisés aujourd’hui |
 | `session.produit_autre` | Précise le produit |
-| `session.milieu` | Observations sur le milieu |
 | `session.pollutions` | Pollution visible |
 | `session.symptomes` | Symptômes après la session |
 | `session.observations` | Remarques |
@@ -124,6 +123,20 @@ viennent de Rémi et des maquettes.
 | `session.succes` | Merci ! Ta session est bien envoyée à Surfrider. Chaque réponse aide l’océan. |
 | `session.nouvelle` | Enregistrer une autre session |
 | `session.erreur_champs` | Vérifie les champs marqués. |
+| `session.badge` | 30 sec |
+| `session.combien` | Combien de temps ? |
+| `session.aujourdhui` | Aujourd’hui |
+| `session.qualite_eau` | Qualité de l’eau |
+| `session.qualite_eau_aide` | Ce que tu vois part chez Surfrider. |
+
+## Durées rapides
+
+| Clé | Texte |
+|---|---|
+| `durees.45` | 45 min |
+| `durees.60` | 1 h |
+| `durees.90` | 1 h 30 |
+| `durees.120` | 2 h+ |
 
 ## Messages de validation
 

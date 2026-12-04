@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { champsParRegles, lireDuree } from './saisie-regles.js'
+import { avecLieuConnu, champsParRegles, lireDuree } from './saisie-regles.js'
 
 describe('lireDuree', () => {
   it.each([
@@ -42,12 +42,30 @@ describe('champsParRegles', () => {
     })
   })
 
-  it('garde le spot seul quand la ville manque pour départager', () => {
-    expect(champsParRegles('Grande Plage ce matin')).toEqual({ spot: 'Grande Plage' })
+  it('donne toujours la ville et le spot de la liste', () => {
+    expect(champsParRegles('Grande Plage ce matin')).toEqual({ ville: 'Biarritz', spot: 'Grande Plage' })
+    expect(champsParRegles('Biarritz, au pic du phare')).toEqual({ ville: 'Biarritz', spot: 'Côte des Basques' })
+    expect(champsParRegles('Rien de connu ici')).toEqual({})
   })
 
-  it('garde la ville seule quand le spot est inconnu', () => {
-    expect(champsParRegles('Biarritz, au pic du phare')).toEqual({ ville: 'Biarritz' })
+  it.each([
+    ['Surf à la Grande Plage de Biarritz', 'Biarritz', 'Grande Plage'],
+    ['Belle session Côte des Basques', 'Biarritz', 'Côte des Basques'],
+    ['Une heure à Hossegor', 'Hossegor', 'La Gravière'],
+  ])('reconnaît « %s »', (recit, ville, spot) => {
+    expect(champsParRegles(recit)).toMatchObject({ ville, spot })
+  })
+
+  it('ramène le lieu proposé par l’IA à un lieu de la liste, sinon cherche dans le récit', () => {
+    expect(avecLieuConnu({ spot: 'la Grande Plage de Biarritz', activite: 'surf' }, 'peu importe')).toEqual({
+      ville: 'Biarritz',
+      spot: 'Grande Plage',
+      activite: 'surf',
+    })
+    expect(avecLieuConnu({ ville: 'hossegor' }, '')).toEqual({ ville: 'Hossegor', spot: 'La Gravière' })
+    expect(avecLieuConnu({ spot: 'Mon coin' }, 'Session à Hossegor')).toEqual({ ville: 'Hossegor', spot: 'La Gravière' })
+    expect(avecLieuConnu({ spot: 'Mon coin secret' }, 'chut')).toEqual({ spot: 'Mon coin secret' })
+    expect(avecLieuConnu({}, 'Côte des Basques')).toEqual({ ville: 'Biarritz', spot: 'Côte des Basques' })
   })
 
   it('lit les heures de début et de fin', () => {

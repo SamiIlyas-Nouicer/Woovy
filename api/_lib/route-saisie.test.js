@@ -52,7 +52,7 @@ describe('POST /api/saisie', () => {
     )
 
     await expect((await demander({ texte: RECIT })).json()).resolves.toEqual({
-      champs: { spot: 'La Nord' },
+      champs: { ville: 'Hossegor', spot: 'La Nord' },
       source: 'ia',
     })
   })

@@ -1,17 +1,19 @@
-import { ACTIVITES, PRODUITS, calculerDureeMinutes, formaterDuree } from '../../partage/session.js'
+import { ACTIVITES, POLLUTIONS, PRODUITS, SYMPTOMES, calculerDureeMinutes, formaterDuree } from '../../partage/session.js'
 import CasesACocher from '../composants/CasesACocher.jsx'
 import Champ from '../composants/Champ.jsx'
 import { spotsDe, villesConnues } from '../donnees/spots.js'
 import { TEXTES } from '../textes.js'
 import Frequentation from './ma-session/Frequentation.jsx'
-import Milieu from './ma-session/Milieu.jsx'
+import { DUREES_RAPIDES } from './ma-session/formulaire.js'
+import PlusDeDetails from './ma-session/PlusDeDetails.jsx'
 import RaconteSession from './ma-session/RaconteSession.jsx'
 import { useFormulaireSession } from './ma-session/useFormulaireSession.js'
 
 const T = TEXTES.session
 
 export default function MaSession() {
-  const { valeurs, erreurs, etat, message, modifier, preremplir, envoyer, recommencer } = useFormulaireSession()
+  const { valeurs, erreurs, etat, message, pseudoRetenu, modifier, choisirDuree, preremplir, envoyer, recommencer } =
+    useFormulaireSession()
 
   if (etat === 'succes') {
     return (
@@ -36,6 +38,13 @@ export default function MaSession() {
   })
   const duree = calculerDureeMinutes(valeurs.heure_debut, valeurs.heure_fin)
   const envoiEnCours = etat === 'envoi'
+  const pseudo = (
+    <Champ
+      libelle={T.pseudo}
+      aide={T.pseudo_aide}
+      {...champ('pseudo', { type: 'text', autoComplete: 'nickname', autoCapitalize: 'none', maxLength: 30, required: true })}
+    />
+  )
 
   function soumettre(evenement) {
     evenement.preventDefault()
@@ -45,17 +54,46 @@ export default function MaSession() {
 
   return (
     <section aria-labelledby="titre-ecran">
-      <h1 id="titre-ecran">{T.titre}</h1>
+      <div className="titre-avec-badge">
+        <h1 id="titre-ecran">{T.titre}</h1>
+        <span className="badge">{T.badge}</span>
+      </div>
       <p className="intro">{T.intro}</p>
-      <RaconteSession preremplir={preremplir} />
 
       <form className="formulaire session-formulaire" noValidate onSubmit={soumettre}>
         <div className="formulaire session-essentiel">
-          <Champ
-            libelle={T.pseudo}
-            aide={T.pseudo_aide}
-            {...champ('pseudo', { type: 'text', autoComplete: 'nickname', autoCapitalize: 'none', maxLength: 30, required: true })}
-          />
+          <div className="carte-session">
+            <CasesACocher
+              legende={T.combien}
+              codes={DUREES_RAPIDES}
+              libelles={TEXTES.durees}
+              unique
+              pastilles
+              nom="duree_rapide"
+              cochees={[String(duree)]}
+              onChange={(minutes) => choisirDuree(Number(minutes))}
+            />
+            <p className="carte-session-jour">{`${T.aujourdhui} · ${valeurs.heure_debut} – ${valeurs.heure_fin}`}</p>
+          </div>
+          <div className="carte-session carte-eau">
+            <CasesACocher
+              legende={T.qualite_eau}
+              aide={T.qualite_eau_aide}
+              codes={POLLUTIONS}
+              libelles={TEXTES.pollutions}
+              icones
+              pastilles
+              cochees={valeurs.pollutions}
+              onChange={(liste) => modifier('pollutions', liste)}
+            />
+          </div>
+          {!pseudoRetenu && pseudo}
+          <RaconteSession preremplir={preremplir} />
+        </div>
+
+        {/* Tout le reste de la fiche Surfrider : replié sur téléphone comme sur grand écran. */}
+        <PlusDeDetails erreurs={erreurs}>
+          {pseudoRetenu && pseudo}
           <div className="rangee">
             <Champ
               libelle={T.ville}
@@ -76,7 +114,6 @@ export default function MaSession() {
           <p className="duree">
             {T.duree} : <output>{duree ? formaterDuree(duree) : '--:--'}</output>
           </p>
-
           <CasesACocher
             legende={T.activite}
             codes={ACTIVITES}
@@ -86,11 +123,6 @@ export default function MaSession() {
             cochees={[valeurs.activite]}
             onChange={(code) => modifier('activite', code)}
           />
-        </div>
-
-        {/* Champs facultatifs : sous l'essentiel sur téléphone, à côté sur grand écran. */}
-        <section className="formulaire session-details" aria-labelledby="titre-details">
-          <h2 id="titre-details">{TEXTES.details.titre}</h2>
           <Frequentation valeurs={valeurs} modifier={modifier} />
           <CasesACocher
             legende={T.produits}
@@ -102,8 +134,16 @@ export default function MaSession() {
           {valeurs.produits.includes('autre') && (
             <Champ libelle={T.produit_autre} {...champ('produit_autre', { type: 'text', maxLength: 80, required: true })} />
           )}
-          <Milieu valeurs={valeurs} erreurs={erreurs} modifier={modifier} />
-        </section>
+          <CasesACocher
+            legende={T.symptomes}
+            codes={SYMPTOMES}
+            libelles={TEXTES.symptomes}
+            pastilles
+            cochees={valeurs.symptomes}
+            onChange={(liste) => modifier('symptomes', liste)}
+          />
+          <Champ libelle={T.observations} multiligne rows={3} {...champ('observations', { maxLength: 500 })} />
+        </PlusDeDetails>
 
         <div className="session-envoi">
           {message && (
