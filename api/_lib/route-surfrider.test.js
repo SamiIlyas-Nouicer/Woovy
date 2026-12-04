@@ -114,7 +114,7 @@ describe('GET /api/export', () => {
     expect(reponse.status).toBe(200)
     expect(reponse.headers.get('Content-Type')).toBe('text/csv; charset=utf-8')
     expect(reponse.headers.get('Content-Disposition')).toBe('attachment; filename="sessions-surfrider.csv"')
-    expect(lireSessions).toHaveBeenCalledWith('client-de-test', { du: null, au: null, ville: null, spot: null })
+    expect(lireSessions).toHaveBeenCalledWith('client-de-test', { du: null, au: null, ville: null, spot: null, pseudo: null })
 
     const octets = new Uint8Array(await reponse.clone().arrayBuffer())
     expect([...octets.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf])
@@ -122,6 +122,16 @@ describe('GET /api/export', () => {
     expect(entete.startsWith('id;cree_le;pseudo;ville;spot')).toBe(true)
     expect(ligne).toContain(';Hossegor;La Gravière;43.672;-1.444;2026-11-20;08:15;09:45;90;')
     expect(ligne.endsWith(`;"'=HYPERLIEN(""x"")"`)).toBe(true)
+  })
+
+  it('n’envoie que les sessions du surfeur quand un pseudo est donné', async () => {
+    lireSessions.mockResolvedValue([SESSION])
+
+    const reponse = await appeler(exporter, '/api/export?pseudo=Lea_40')
+
+    expect(reponse.headers.get('Content-Disposition')).toBe('attachment; filename="mes-sessions-woovy.csv"')
+    expect(lireSessions).toHaveBeenCalledWith('client-de-test', { du: null, au: null, ville: null, spot: null, pseudo: 'lea_40' })
+    expect((await reponse.text()).startsWith('\uFEFFid;cree_le;pseudo')).toBe(true)
   })
 
   it('répond 400 pour une période invalide', async () => {

@@ -68,7 +68,7 @@ describe('lireFiltreExport', () => {
   it('ne met aucune borne de date par défaut', () => {
     expect(lireFiltreExport(params(''))).toEqual({
       valide: true,
-      filtre: { du: null, au: null, ville: null, spot: null },
+      filtre: { du: null, au: null, ville: null, spot: null, pseudo: null },
       erreurs: {},
     })
   })
@@ -79,7 +79,15 @@ describe('lireFiltreExport', () => {
       au: '2026-02-01',
       ville: 'Anglet',
       spot: null,
+      pseudo: null,
     })
+  })
+
+  it('lit le pseudo du surfeur en minuscules, et refuse un pseudo trop long', () => {
+    expect(lireFiltreExport(params('pseudo=%20Lea_40%20')).filtre.pseudo).toBe('lea_40')
+    const refus = lireFiltreExport(params(`pseudo=${'a'.repeat(31)}`))
+    expect(refus.valide).toBe(false)
+    expect(refus.erreurs.pseudo).toBe('Ton pseudo doit faire entre 2 et 30 caractères.')
   })
 })
 
