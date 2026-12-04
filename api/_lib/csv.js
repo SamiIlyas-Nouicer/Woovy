@@ -1,7 +1,7 @@
 // Mise en CSV des sessions pour GET /api/export (docs/api.md).
 
-/** Colonnes dans l'ordre de l'objet « session ». */
-export const COLONNES_EXPORT = [
+/** Colonnes dans l'ordre de l'objet « session ». Liste gelée : personne ne peut la modifier en cours de route. */
+export const COLONNES_EXPORT = Object.freeze([
   'id',
   'cree_le',
   'pseudo',
@@ -24,7 +24,7 @@ export const COLONNES_EXPORT = [
   'pollutions',
   'symptomes',
   'observations',
-]
+])
 
 const SEPARATEUR = ';'
 const FIN_DE_LIGNE = '\r\n'
@@ -32,6 +32,8 @@ export const BOM = '﻿'
 // Débuts de cellule qu'un tableur pourrait lire comme une formule.
 const DEBUT_DE_FORMULE = /^[=+\-@\t\r]/
 const A_ENTOURER = /[;"\r\n]/
+// BOM et ligne d'en-tête : les mêmes pour tous les exports, écrits une seule fois.
+const DEBUT_DU_FICHIER = `${BOM}${COLONNES_EXPORT.join(SEPARATEUR)}${FIN_DE_LIGNE}`
 
 /** Une valeur de la base devient une cellule CSV sûre. */
 export function cellule(valeur) {
@@ -45,9 +47,14 @@ export function cellule(valeur) {
 
 /** Les sessions en CSV : BOM, ligne d'en-tête, puis une ligne par session. */
 export function sessionsEnCsv(sessions) {
-  const lignes = [COLONNES_EXPORT.join(SEPARATEUR)]
+  // Chaque ligne est écrite directement dans le texte : ni tableau de cellules ni tableau de lignes à assembler.
+  let csv = DEBUT_DU_FICHIER
   for (const session of sessions) {
-    lignes.push(COLONNES_EXPORT.map((colonne) => cellule(session[colonne])).join(SEPARATEUR))
+    csv += cellule(session[COLONNES_EXPORT[0]])
+    for (let rang = 1; rang < COLONNES_EXPORT.length; rang += 1) {
+      csv += SEPARATEUR + cellule(session[COLONNES_EXPORT[rang]])
+    }
+    csv += FIN_DE_LIGNE
   }
-  return `${BOM}${lignes.join(FIN_DE_LIGNE)}${FIN_DE_LIGNE}`
+  return csv
 }
