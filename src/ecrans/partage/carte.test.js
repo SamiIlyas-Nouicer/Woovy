@@ -81,7 +81,7 @@ describe('dessinerCarte', () => {
     dessinerCarte(ctx, contenuCarte(SESSION), COULEURS, logo)
 
     expect(ctx.fillRect).toHaveBeenCalledWith(0, 0, LARGEUR, HAUTEUR)
-    expect(ctx.drawImage).toHaveBeenCalledWith(logo, 110, 110, 70, 70)
+    expect(ctx.drawImage).toHaveBeenCalledWith(logo, 96, 96, 100, 100)
     expect(ctx.globalAlpha).toBe(1)
     const ecrits = Object.fromEntries(ctx.textes.map(({ texte, couleur }) => [texte, couleur]))
     expect(ecrits).toEqual({

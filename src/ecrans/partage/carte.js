@@ -84,7 +84,7 @@ export function dessinerCarte(ctx, contenu, couleurs, logo) {
   ctx.fill()
   ctx.globalAlpha = 1
 
-  if (logo) ctx.drawImage(logo, 110, 110, 70, 70)
+  if (logo) ctx.drawImage(logo, 96, 96, 100, 100)
   ctx.fillStyle = couleurs.clair
   ctx.font = police(56)
   ctx.fillText(contenu.nom, 226, 165)
