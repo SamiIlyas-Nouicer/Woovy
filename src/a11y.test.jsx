@@ -9,8 +9,10 @@ import Conditions from './ecrans/Conditions.jsx'
 import EspaceSurfrider from './ecrans/EspaceSurfrider.jsx'
 import Legerete from './ecrans/Legerete.jsx'
 import MaSession from './ecrans/MaSession.jsx'
+import RaconteSession from './ecrans/ma-session/RaconteSession.jsx'
 import MonCarnet from './ecrans/MonCarnet.jsx'
 import MonMateriel from './ecrans/MonMateriel.jsx'
+import PartageSession from './ecrans/partage/PartageSession.jsx'
 import QualiteEau from './ecrans/QualiteEau.jsx'
 
 vi.mock('./ecrans/surfrider/CarteSpots.jsx', () => ({
@@ -333,6 +335,24 @@ describe('Accessibilité (a11y)', () => {
 
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(onFin).toHaveBeenCalledTimes(1)
+  })
+
+  it('expose les libellés, boutons nommés et zones de statut sur RaconteSession et PartageSession', () => {
+    const { container: c1 } = render(<RaconteSession preremplir={() => []} />)
+    expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument()
+    const champ = c1.querySelector('textarea[name="recit"]')
+    expect(champ).toBeInTheDocument()
+    expect(champ).toHaveAccessibleName()
+    expect(c1.querySelector('[role="status"]')).toBeInTheDocument()
+    expect(within(c1).getByRole('button')).toBeDisabled()
+
+    const { container: c2 } = render(
+      <PartageSession session={{ spot: 'La Gravière', duree_minutes: 90, date_session: '2026-12-04' }} />,
+    )
+    const boutonPartage = within(c2).getByRole('button', { name: 'Partager ma session' })
+    expect(boutonPartage).toBeEnabled()
+    expect(boutonPartage.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(c2.querySelector('[role="status"]')).toBeInTheDocument()
   })
 
   it('expose les repères ARIA principaux et le lien d’évitement sur App', async () => {
