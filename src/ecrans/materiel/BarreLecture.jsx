@@ -1,3 +1,4 @@
+import Icone from '../../composants/Icone.jsx'
 import { TEXTES, remplir } from '../../textes.js'
 import { TAILLES_TEXTE, changerTaille, resumeVocal } from './lecture.js'
 import { useLectureVocale } from './useLectureVocale.js'
@@ -18,7 +19,7 @@ function BoutonTaille({ preferences, onPreferences, sens, symbole, libelle, born
   )
 }
 
-/** Confort de lecture : lecture épurée, taille du texte et résumé lu à voix haute. */
+/** Confort de lecture, en petite barre d'icônes sous la photo : lecture épurée, taille du texte et résumé lu à voix haute. */
 export default function BarreLecture({ produit, choix, conseil, preferences, onPreferences }) {
   const voix = useLectureVocale()
 
@@ -30,7 +31,8 @@ export default function BarreLecture({ produit, choix, conseil, preferences, onP
         aria-pressed={preferences.epuree}
         onClick={() => onPreferences({ ...preferences, epuree: !preferences.epuree })}
       >
-        {L.epuree}
+        <Icone nom="lecture" taille={18} />
+        <span className="visuellement-cache">{L.epuree}</span>
       </button>
       <span className="materiel-lecture-taille">
         <BoutonTaille preferences={preferences} onPreferences={onPreferences} sens={-1} symbole="A−" libelle={L.plus_petit} borne={TAILLES_TEXTE[0]} />
@@ -43,7 +45,8 @@ export default function BarreLecture({ produit, choix, conseil, preferences, onP
           className="bouton-secondaire"
           onClick={() => (voix.enCours ? voix.arreter() : voix.lire(resumeVocal(produit, choix, conseil)))}
         >
-          {voix.enCours ? L.arreter : L.ecouter}
+          <Icone nom={voix.enCours ? 'arret' : 'voix'} taille={18} />
+          <span className="visuellement-cache">{voix.enCours ? L.arreter : L.ecouter}</span>
         </button>
       )}
     </div>

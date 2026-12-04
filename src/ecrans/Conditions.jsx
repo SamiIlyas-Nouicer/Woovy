@@ -76,6 +76,12 @@ export default function Conditions() {
         </a>
         <span className="intro">{T.j_y_vais_aide}</span>
       </p>
+      <p className="conditions-materiel">
+        <a href={hashDe('materiel')}>
+          <Icone nom="materiel" taille={18} />
+          {T.materiel}
+        </a>
+      </p>
       <p className="conditions-source">
         <a href={SOURCE_URL}>{T.source}</a>
       </p>

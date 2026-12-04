@@ -51,6 +51,7 @@ export const TEXTES = {
     non_disponible: 'Non disponible',
     j_y_vais: 'Démarrer ma session',
     j_y_vais_aide: 'Ouvre « Ma session » avec ton spot déjà choisi.',
+    materiel: 'Ton matériel pour ce spot',
     source: 'Weather data by Open-Meteo.com',
     meteo_codes: {
       degage: 'Ciel dégagé',
@@ -163,7 +164,12 @@ export const TEXTES = {
   materiel: {
     titre: 'Mon matériel',
     intro: 'Deux équipements Decathlon pour ta session : la page s’adapte à chaque produit.',
-    choix_produit: 'Produit présenté',
+    vitrine: {
+      titre: 'Les produits',
+      selection: 'Sélection Decathlon',
+      photos: 'Photos du produit',
+      photo: 'Photo {rang} sur {total}',
+    },
     avis: 'avis',
     note_sur: 'sur 5',
     cote_surf: 'Côté surf',

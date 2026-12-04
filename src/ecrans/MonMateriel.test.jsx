@@ -20,7 +20,8 @@ afterEach(() => {
 
 const titresDesSections = () => screen.getAllByRole('heading', { level: 3 }).map((titre) => titre.textContent)
 const choisir = (nom) => fireEvent.click(screen.getByRole('radio', { name: nom }))
-const voirLeVelo = () => choisir('vélo gravel VAN RYSEL')
+const voirLeVelo = () => fireEvent.click(screen.getByRole('button', { name: /Vélo gravel SRAM/ }))
+const fiche = () => within(document.querySelector('.materiel-fiche-produit'))
 const groupe = (nom) => within(screen.getByRole('group', { name: nom }))
 const conseil = () => within(screen.getByRole('heading', { name: 'Conseil pour ton niveau' }).closest('section'))
 
@@ -36,12 +37,12 @@ describe('Mon matériel : produit vendu par lot', () => {
     render(<MonMateriel />)
 
     expect(screen.getByRole('heading', { level: 2, name: 'Chaussettes de sport hautes rs 100' })).toBeInTheDocument()
-    expect(screen.getByText('L’essentiel, vendu par lot')).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'Chaussettes de sport hautes rs 100 blanche lot de 3' })).toHaveAttribute('loading', 'lazy')
+    expect(fiche().getByText('L’essentiel, vendu par lot')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Chaussettes de sport hautes rs 100 blanche lot de 3' })).not.toHaveAttribute('loading')
     expect(screen.getByText(/Après la session/)).toBeInTheDocument()
     expect(titresDesSections()).toEqual([
-      'Conseil pour ton niveau',
       'Mon choix',
+      'Conseil pour ton niveau',
       'Guide des tailles',
       'Points forts',
       'Avis clients',
@@ -62,7 +63,7 @@ describe('Mon matériel : produit vendu par lot', () => {
     expect(couleurs.getByRole('radio', { name: 'noir (indisponible)' })).not.toBeChecked()
     expect(couleurs.getByRole('radio', { name: 'blanc' })).toBeChecked()
     expect(groupe('Taille').getByRole('radio', { name: '35/38' })).toBeChecked()
-    expect(screen.getByText(/^3,79\s€$/)).toBeInTheDocument()
+    expect(fiche().getByText(/^3,79\s€$/)).toBeInTheDocument()
     expect(screen.getByText(/^Lot de 3 · 1,27\s€ l’unité$/)).toBeInTheDocument()
     expect(screen.getByText('En stock en ligne')).toBeInTheDocument()
   })
@@ -100,11 +101,11 @@ describe('Mon matériel : produit technique', () => {
     voirLeVelo()
 
     expect(screen.getByRole('heading', { level: 2, name: 'Vélo gravel SRAM Apex 1x12v, GRVL AF Beige' })).toBeInTheDocument()
-    expect(screen.getByText('Fiche technique')).toBeInTheDocument()
+    expect(fiche().getByText('Fiche technique')).toBeInTheDocument()
     expect(screen.getByText(/Pour rejoindre le spot sans voiture/)).toBeInTheDocument()
     expect(titresDesSections()).toEqual([
-      'Conseil pour ton niveau',
       'Mon choix',
+      'Conseil pour ton niveau',
       'Guide des tailles',
       'Composants et géométrie',
       'Caractéristiques',
@@ -123,7 +124,7 @@ describe('Mon matériel : produit technique', () => {
     render(<MonMateriel />)
     voirLeVelo()
 
-    expect(screen.getByText(/^1\s149,99\s€$/).parentElement).toHaveTextContent(/−15 % \(au lieu de 1\s349,99\s€\)/)
+    expect(fiche().getByText(/^1\s149,99\s€$/).parentElement).toHaveTextContent(/−15 % \(au lieu de 1\s349,99\s€\)/)
     expect(screen.queryByText(/^Lot de/)).not.toBeInTheDocument()
     const composants = screen.getByRole('heading', { name: 'Composants et géométrie' }).closest('section')
     expect(composants.querySelectorAll('details')).toHaveLength(14)
@@ -309,7 +310,7 @@ describe('Mon matériel : confort de lecture', () => {
     fireEvent.click(epuree)
 
     expect(epuree).toHaveAttribute('aria-pressed', 'true')
-    expect(titresDesSections()).toEqual(['Conseil pour ton niveau', 'Mon choix', 'Guide des tailles', 'Points forts'])
+    expect(titresDesSections()).toEqual(['Mon choix', 'Conseil pour ton niveau', 'Guide des tailles', 'Points forts'])
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
     expect(screen.queryByText(/Après la session/)).not.toBeInTheDocument()
 
@@ -535,5 +536,56 @@ describe('Mon matériel : avis clients', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Lecture épurée' }))
 
     expect(screen.queryByRole('heading', { name: 'Avis clients' })).not.toBeInTheDocument()
+  })
+})
+
+describe('Mon matériel : vitrine et galerie', () => {
+  it('montre une carte par produit, avec marque, prix, remise, note et gabarit', () => {
+    render(<MonMateriel />)
+
+    const vitrine = within(screen.getByRole('heading', { level: 2, name: 'Les produits' }).closest('section'))
+    expect(vitrine.getByText('Sélection Decathlon')).toBeInTheDocument()
+    const cartes = vitrine.getAllByRole('button')
+    expect(cartes).toHaveLength(2)
+    expect(cartes[0]).toHaveAttribute('aria-pressed', 'true')
+    expect(cartes[0]).toHaveTextContent(/DECATHLON.*Chaussettes de sport hautes rs 100.*3,79\s€.*4,76 sur 5 · 6\s927 avis.*L’essentiel, vendu par lot/)
+    expect(cartes[1]).toHaveTextContent(/VAN RYSEL.*1\s149,99\s€ −15 %.*Fiche technique/)
+    expect(cartes[0].querySelector('img')).not.toHaveAttribute('loading')
+    expect(cartes[1].querySelector('img')).toHaveAttribute('loading', 'lazy')
+    expect(screen.queryByRole('group', { name: 'Produit présenté' })).not.toBeInTheDocument()
+  })
+
+  it('ouvre la fiche sous la vitrine d’un clic, sans changer de page', () => {
+    render(<MonMateriel />)
+
+    voirLeVelo()
+
+    expect(screen.getByRole('button', { name: /Vélo gravel SRAM/ })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: /Chaussettes de sport/ })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('link', { name: 'Voir le produit sur decathlon.fr' })).toHaveAttribute('href', expect.stringContaining('decathlon.fr/p/velo-gravel'))
+  })
+
+  it('fait défiler les photos du produit, la première sans chargement différé', () => {
+    render(<MonMateriel />)
+    const photos = within(screen.getByRole('list', { name: 'Photos du produit' }))
+    const grande = () => document.querySelector('.galerie > img')
+    const premiere = grande().getAttribute('src')
+    expect(photos.getByRole('button', { name: 'Photo 1 sur 4' })).toHaveAttribute('aria-pressed', 'true')
+
+    fireEvent.click(photos.getByRole('button', { name: 'Photo 2 sur 4' }))
+
+    expect(grande().getAttribute('src')).not.toBe(premiere)
+    expect(grande()).toHaveAttribute('loading', 'lazy')
+    expect(grande()).toHaveAttribute('width', '480')
+    expect(photos.getByRole('button', { name: 'Photo 2 sur 4' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('range les outils de lecture en icônes sous la photo, et le conseil dans la colonne des infos', () => {
+    const { container } = render(<MonMateriel />)
+
+    const barre = container.querySelector('.fiche-photo [role="group"]')
+    expect(barre).toHaveAccessibleName('Confort de lecture')
+    expect(within(barre).getByRole('button', { name: 'Lecture épurée' }).querySelector('svg')).toBeInTheDocument()
+    expect(within(container.querySelector('.fiche-infos')).getByRole('heading', { name: 'Conseil pour ton niveau' })).toBeInTheDocument()
   })
 })

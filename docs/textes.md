@@ -77,6 +77,7 @@ viennent de Rémi et des maquettes.
 | `conditions.non_disponible` | Non disponible |
 | `conditions.j_y_vais` | Démarrer ma session |
 | `conditions.j_y_vais_aide` | Ouvre « Ma session » avec ton spot déjà choisi. |
+| `conditions.materiel` | Ton matériel pour ce spot |
 | `conditions.source` | Weather data by Open-Meteo.com |
 | `conditions.meteo_codes.degage` | Ciel dégagé |
 | `conditions.meteo_codes.plutot_degage` | Plutôt dégagé |
@@ -229,7 +230,10 @@ Le code les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 |---|---|
 | `materiel.titre` | Mon matériel |
 | `materiel.intro` | Deux équipements Decathlon pour ta session : la page s’adapte à chaque produit. |
-| `materiel.choix_produit` | Produit présenté |
+| `materiel.vitrine.titre` | Les produits |
+| `materiel.vitrine.selection` | Sélection Decathlon |
+| `materiel.vitrine.photos` | Photos du produit |
+| `materiel.vitrine.photo` | Photo {rang} sur {total} |
 | `materiel.avis` | avis |
 | `materiel.note_sur` | sur 5 |
 | `materiel.cote_surf` | Côté surf |

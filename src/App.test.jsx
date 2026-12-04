@@ -28,7 +28,7 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Note ta session' })).toBeInTheDocument()
   })
 
-  it('propose les quatre onglets et signale l’onglet courant', async () => {
+  it('propose les cinq onglets et signale l’onglet courant', async () => {
     render(<App />)
     await screen.findByRole('heading', { level: 1 })
 
@@ -39,6 +39,7 @@ describe('App', () => {
       'Conditions',
       'Ma session',
       'Mon carnet',
+      'Mon matériel',
       'Espace Surfrider',
     ])
     expect(within(barre).getByRole('link', { name: 'Ma session' })).toHaveAttribute('aria-current', 'page')
@@ -61,9 +62,11 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { level: 1, name: titre }, { timeout: 5000 })).toBeInTheDocument()
   })
 
-  it('relie l’en-tête à la page « Mon matériel »', async () => {
+  it('fait de « Mon matériel » un onglet, sans doublon dans l’en-tête', async () => {
     render(<App />)
-    const lien = screen.getByRole('link', { name: 'Mon matériel' })
+    expect(screen.getAllByRole('link', { name: 'Mon matériel' })).toHaveLength(1)
+    const lien = within(screen.getByRole('navigation', { name: 'Navigation principale' })).getByRole('link', { name: 'Mon matériel' })
+    expect(lien.querySelector('svg')).toBeInTheDocument()
     expect(lien).toHaveAttribute('href', '#/materiel')
 
     await allerA('#/materiel')
