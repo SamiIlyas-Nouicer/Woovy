@@ -16,19 +16,12 @@ Neutres uniquement pour le texte et le fond : blanc et indigo très sombre (#1B1
 | # | Fichier | Emplacement dans l'appli | Raison |
 |---|---|---|---|
 | 1 | `ecran_ouverture_woovy.png` | Écran d'accueil | Premier contact : le logo sur fond violet pose l'ambiance océan et l'accroche « Surfe. Note. Protège l'océan. » donne envie de continuer. |
-| 2 | `ecran_vide_woovy.png` | Écran vide « Aucune session pour l'instant » | Un écran vide est un moment faible : le design le rend accueillant (soleil, vagues, logo) et pousse à démarrer une première session. |
+| 2 | `ecran_vide_woovy.svg` (et `.png`) | Écran vide de Mon carnet | Un écran vide est un moment faible : le design le rend accueillant (soleil, vagues, logo) et pousse à démarrer une première session. |
 | 3 | `apercu_lien_woovy.png` (1200 × 630 px) | Image d'aperçu du lien | C'est la première image vue quand Woovy est partagé : nom, accroche et logo reconnaissables d'un coup d'œil. |
-| 4 | `qr_aide_woovy.png` (version finale à venir) | QR code sur la page d'aide | Permet d'installer ou de retrouver Woovy sur le téléphone, en gardant l'identité visuelle. |
+| 4 | `qr_aide_woovy.png` | QR code sur la page d'aide | Permet d'installer ou de retrouver Woovy sur le téléphone, en gardant l'identité visuelle. |
 | 5 | `carte_session_woovy.png` | Carte de session à partager | Voir le détournement ci-dessous. |
 
-**À faire avant le rendu : le QR code (en attente de l'adresse du site en ligne).**
-`qr_aide_woovy_PROVISOIRE.png` pointe vers une adresse d'exemple. Quand l'adresse du site en ligne est connue, lance :
-
-```
-python generer_visuels_brandak.py https://adresse-du-site
-```
-
-Le script (dossier `package_design/Brandak/`, à côté de `logo_pages_woovy.jpg`) crée alors `qr_aide_woovy.png` avec le bon lien. Teste le QR avec ton téléphone, supprime le fichier PROVISOIRE, puis refais la capture d'écran. Ne fais pas la capture de la page d'aide avant d'avoir le QR final.
+**QR code final** : `qr_aide_woovy.png` ouvre https://woovy.vercel.app (vérifié avec un lecteur de QR code), sur la page « Besoin d'aide ? ».
 
 ## Le détournement : la carte de session
 

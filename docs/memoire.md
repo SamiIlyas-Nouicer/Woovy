@@ -33,6 +33,28 @@ Ce document recense les mesures de poids du build et d'empreinte mémoire de
 
 ---
 
+## 1 bis. Tas JavaScript mesuré sur le site en ligne (4 décembre, 6 h 40)
+
+Mesure prise sur https://woovy.vercel.app (version du 4 décembre, 6 h 35),
+dans un navigateur Chromium, largeur 390 px, avec `performance.memory`
+après 3,5 s sur chaque écran, parcourus à la suite dans le même onglet.
+C'est le **tas JavaScript** de la page, pas l'empreinte complète de l'onglet
+du gestionnaire de tâches (qui ajoute le rendu, les images et le processus) :
+la colonne « Mémoire Chrome » ci-dessus reste à relever avec `Maj+Échap`.
+
+| Écran | Tas JS utilisé | Tas JS réservé |
+|---|---:|---:|
+| Conditions (webcam ouverte) | 2,7 Mo | 4,3 Mo |
+| Ma session | 2,9 Mo | 4,6 Mo |
+| Mon carnet | 3,0 Mo | 4,6 Mo |
+| Mon matériel | 3,7 Mo | 4,9 Mo |
+| Espace Surfrider (carte Leaflet) | 3,8 Mo | 6,0 Mo |
+| Légèreté | 4,2 Mo | 6,3 Mo |
+| Besoin d'aide | 4,2 Mo | 6,3 Mo |
+
+Données transférées sur tout le parcours : 324 Ko. Le tas JavaScript reste
+sous 7 Mo sur tous les écrans, très loin de la limite de 300 Mo.
+
 ## 2. Techniques réellement appliquées dans le code
 
 1. **Chargement différé des écrans (`React.lazy`)** — `src/App.jsx` : aucun écran secondaire n'est téléchargé ni évalué avant sa visite.
