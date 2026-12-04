@@ -35,7 +35,7 @@ describe('lireSessions', () => {
       error: null,
     })
 
-    const resultat = await lireSessions(client, { du: '2026-01-01', au: '2026-12-04', ville: 'Anglet' }, COLONNES_STATISTIQUES)
+    const resultat = await lireSessions(client, { du: '2026-01-01', au: '2026-12-04', ville: 'Anglet', spot: 'Les Cavaliers' }, COLONNES_STATISTIQUES)
 
     expect(resultat).toEqual([{ id: 'a', heure_debut: '08:15', heure_fin: '09:45' }])
     expect(appels).toEqual([
@@ -44,6 +44,7 @@ describe('lireSessions', () => {
       ['gte', 'date_session', '2026-01-01'],
       ['lte', 'date_session', '2026-12-04'],
       ['eq', 'ville', 'Anglet'],
+      ['eq', 'spot', 'Les Cavaliers'],
       ['order', 'date_session'],
       ['order', 'heure_debut'],
       ['order', 'id'],
@@ -94,6 +95,7 @@ describe('lireSignalements', () => {
       ['from', 'sessions'],
       ['select', 'id,date_session,ville,spot,latitude,longitude,pollutions,observations'],
       ['eq', 'ville', 'Anglet'],
+      ['eq', 'spot', 'Les Cavaliers'],
       ['neq', 'pollutions', '{}'],
       ['order', 'date_session', { ascending: false }],
       ['order', 'heure_debut', { ascending: false }],

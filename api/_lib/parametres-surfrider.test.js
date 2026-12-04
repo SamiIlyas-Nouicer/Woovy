@@ -24,7 +24,7 @@ describe('lireFiltreStatistiques', () => {
   it('prend par défaut les douze derniers mois, jusqu’à la date du jour à Paris', () => {
     expect(lireFiltreStatistiques(params(''), MAINTENANT)).toEqual({
       valide: true,
-      filtre: { du: '2026-01-01', au: '2026-12-04', ville: null },
+      filtre: { du: '2026-01-01', au: '2026-12-04', ville: null, spot: null },
       erreurs: {},
     })
   })
@@ -38,6 +38,10 @@ describe('lireFiltreStatistiques', () => {
       du: '2026-03-01',
       au: '2026-12-04',
     })
+  })
+
+  it('garde le spot, sans espaces autour', () => {
+    expect(lireFiltreStatistiques(params('spot=%20La%20Nord%20'), MAINTENANT).filtre.spot).toBe('La Nord')
   })
 
   it('garde la ville, sans espaces autour', () => {
@@ -64,7 +68,7 @@ describe('lireFiltreExport', () => {
   it('ne met aucune borne de date par défaut', () => {
     expect(lireFiltreExport(params(''))).toEqual({
       valide: true,
-      filtre: { du: null, au: null, ville: null },
+      filtre: { du: null, au: null, ville: null, spot: null },
       erreurs: {},
     })
   })
@@ -74,13 +78,14 @@ describe('lireFiltreExport', () => {
       du: '2026-01-01',
       au: '2026-02-01',
       ville: 'Anglet',
+      spot: null,
     })
   })
 })
 
 describe('lireFiltreSignalements', () => {
   it('limite à 50 par défaut', () => {
-    expect(lireFiltreSignalements(params('')).filtre).toEqual({ du: null, au: null, ville: null, limite: 50 })
+    expect(lireFiltreSignalements(params('')).filtre).toEqual({ du: null, au: null, ville: null, spot: null, limite: 50 })
   })
 
   it('accepte une limite entre 1 et 200', () => {

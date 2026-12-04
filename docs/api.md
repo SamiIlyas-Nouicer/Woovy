@@ -110,12 +110,12 @@ Corps : un objet `session` sans `id`, `cree_le` ni `duree_minutes`.
 - `pseudo` obligatoire ; `limite` facultative (1 à 200, 50 par défaut).
 - `200` : `{ "sessions": [ { … } ] }`, de la plus récente à la plus ancienne.
 
-### `GET /api/statistiques?du=2026-01-01&au=2026-12-03&ville=Hossegor`
+### `GET /api/statistiques?du=2026-01-01&au=2026-12-03&ville=Hossegor&spot=La%20Gravière`
 
 Tous les filtres sont facultatifs. Sans dates : les douze derniers mois, soit du
 premier jour du mois d'il y a onze mois jusqu'à la date du jour à Paris. Une date
 seule complète l'autre (`au` vaut alors la date du jour, `du` le premier jour du
-mois d'il y a onze mois avant `au`). `ville` est comparée telle quelle.
+mois d'il y a onze mois avant `au`). `ville` et `spot` sont comparés tels quels.
 
 - `400` si une date est invalide ou si `du` est après `au`.
 
@@ -126,7 +126,10 @@ mois d'il y a onze mois avant `au`). `ville` est comparée telle quelle.
   "surfeurs": 23,
   "duree_totale_minutes": 11520,
   "duree_moyenne_minutes": 90,
+  "signalements": 24,
+  "sessions_avec_symptomes": 7,
   "par_mois": [{ "mois": "2026-11", "sessions": 14, "minutes": 1260 }],
+  "par_semaine": [{ "semaine": "2026-11-30", "sessions": 5, "minutes": 430 }],
   "par_spot": [
     { "ville": "Hossegor", "spot": "La Gravière", "latitude": 43.67, "longitude": -1.44, "sessions": 9, "minutes": 800 }
   ],
@@ -146,6 +149,10 @@ mois d'il y a onze mois avant `au`). `ville` est comparée telle quelle.
 ```
 
 - `minutes` est le temps d'exposition cumulé : la somme des `duree_minutes`.
+- `signalements` compte les sessions avec au moins une pollution cochée,
+  `sessions_avec_symptomes` celles avec au moins un symptôme.
+- `par_semaine` ne contient que les semaines qui ont au moins une session ;
+  `semaine` est la date de son lundi, triée par ordre croissant.
 - `par_mois` ne contient que les mois qui ont au moins une session ; il est trié
   par mois croissant. `par_spot_mois` croise spot et mois, trié par ville, spot
   puis mois croissant.
@@ -156,9 +163,10 @@ mois d'il y a onze mois avant `au`). `ville` est comparée telle quelle.
 - `duree_moyenne_minutes` est arrondie à la minute, les moyennes de fréquentation
   au dixième. Sans session : compteurs à 0 et listes vides.
 
-### `GET /api/signalements?du=&au=&ville=&limite=50` : signalements de pollution
+### `GET /api/signalements?du=&au=&ville=&spot=&limite=50` : signalements de pollution
 
-Sessions où au moins une pollution a été cochée. Filtres facultatifs ; sans dates,
+Sessions où au moins une pollution a été cochée. Filtres facultatifs (`ville` et
+`spot` comparés tels quels) ; sans dates,
 aucune borne de date. `limite` : 1 à 200, 50 par défaut.
 
 ```json
@@ -180,7 +188,7 @@ aucune borne de date. `limite` : 1 à 200, 50 par défaut.
 
 Triés de la plus récente à la plus ancienne. Le pseudo n'est pas renvoyé.
 
-### `GET /api/export?du=&au=&ville=` : export CSV
+### `GET /api/export?du=&au=&ville=&spot=` : export CSV
 
 Mêmes filtres que les statistiques, à une différence près : sans dates, l'export
 contient toutes les sessions, sans borne de date. Sessions triées par date puis

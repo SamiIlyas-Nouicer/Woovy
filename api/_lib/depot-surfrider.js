@@ -14,6 +14,7 @@ export const COLONNES_STATISTIQUES = [
   'duree_minutes',
   'produits',
   'pollutions',
+  'symptomes',
   'baigneurs',
   'pratiquants_nautiques',
   'bateaux_peche',
@@ -23,12 +24,13 @@ export const COLONNES_STATISTIQUES = [
 
 const COLONNES_SIGNALEMENTS = 'id,date_session,ville,spot,latitude,longitude,pollutions,observations'
 
-/** Applique les filtres facultatifs du, au et ville à une requête. */
-function filtrer(requete, { du, au, ville }) {
+/** Applique les filtres facultatifs du, au, ville et spot à une requête. */
+function filtrer(requete, { du, au, ville, spot }) {
   let filtree = requete
   if (du) filtree = filtree.gte('date_session', du)
   if (au) filtree = filtree.lte('date_session', au)
   if (ville) filtree = filtree.eq('ville', ville)
+  if (spot) filtree = filtree.eq('spot', spot)
   return filtree
 }
 
