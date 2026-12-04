@@ -188,7 +188,7 @@ aucune borne de date. `limite` : 1 à 200, 50 par défaut.
 
 Triés de la plus récente à la plus ancienne. Le pseudo n'est pas renvoyé.
 
-### `GET /api/export?du=&au=&ville=&spot=` : export CSV
+### `GET /api/export?du=&au=&ville=&spot=&pseudo=` : export CSV
 
 Mêmes filtres que les statistiques, à une différence près : sans dates, l'export
 contient toutes les sessions, sans borne de date. Sessions triées par date puis
@@ -196,6 +196,9 @@ heure de début croissantes.
 
 - `200`, `Content-Type: text/csv; charset=utf-8`,
   `Content-Disposition: attachment; filename="sessions-surfrider.csv"`.
+- Avec `pseudo` (facultatif, 30 caractères au plus, comparé en minuscules), l'export ne contient que
+  les sessions de ce surfeur : c'est le bouton « Exporter mes sessions » de Mon carnet. Le fichier
+  s'appelle alors `mes-sessions-woovy.csv`. Même format, mêmes protections.
 - Une ligne d'en-tête puis une ligne par session, colonnes dans l'ordre de l'objet
   `session`. Séparateur `;`, BOM UTF-8 (ouverture directe dans un tableur),
   listes jointes par `|`.
@@ -229,13 +232,19 @@ La position est arrondie à 0,01° pour que les visiteurs d'un même spot partag
     "vent_noeuds": 5.5,
     "vent_direction": 96,
     "rafales_noeuds": 7.4,
-    "code_meteo": 0
+    "code_meteo": 0,
+    "uv": 1.2
   },
   "heures": [{ "heure": "2026-12-04T00:00", "vagues_m": 1.6 }],
   "source": { "nom": "Weather data by Open-Meteo.com", "url": "https://open-meteo.com/" },
+  "pluie_48h_mm": 12.4,
+  "soleil": { "lever": "2026-12-04T08:12", "coucher": "2026-12-04T17:21" },
   "webcam": false
 }
 ```
+
+`pluie_48h_mm` (cumul des 48 heures passées) et `soleil` viennent d'une troisième requête à l'API météo
+(`past_days=2`, `daily=sunrise,sunset`). Si elle échoue, les deux valent `null` et le reste est servi.
 
 - `heures` : 48 entrées à partir de l'heure en cours (heure de Paris), avec les
   mêmes clés que `actuel`. `actuel` est la première d'entre elles. Une valeur

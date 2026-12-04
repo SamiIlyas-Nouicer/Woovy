@@ -41,6 +41,12 @@ describe('conseilParRegles', () => {
     }
   })
 
+  it('cite le texte fourni par la fiche pour le niveau, quand il existe', () => {
+    const fiche = produit({ usage_surf: 'Pour aller au spot', texte_debutant: 'Texte simple fourni.' })
+    expect(conseilParRegles(fiche, 'debutant')).toBe('Texte simple fourni.')
+    expect(conseilParRegles(CATALOGUE[2], 'expert')).toBe(CATALOGUE[2].texte_expert)
+  })
+
   it('ne lit pas le nom du produit', () => {
     const article = CATALOGUE[1]
     for (const niveau of NIVEAUX) {

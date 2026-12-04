@@ -11,6 +11,8 @@ const reponse = (corps, ok = true, status = 200) => ({ ok, status, json: async (
 // Par défaut les conditions n'arrivent jamais : seuls les tests des accessoires les attendent.
 beforeEach(() => {
   localStorage.clear()
+  // La plupart des tests partent des chaussettes, ouvertes par leur adresse.
+  globalThis.location.hash = '#/materiel?produit=chaussettes-rs-100'
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
 })
 
@@ -18,14 +20,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-const titresDesSections = () => screen.getAllByRole('heading', { level: 3 }).map((titre) => titre.textContent)
-const ouvrir = async () => {
-  let rendu
-  await act(async () => {
-    rendu = render(<MonMateriel />)
-  })
-  return rendu
-}
+const titresDesSections = () => [...document.querySelectorAll('.materiel-fiche-produit h3')].map((titre) => titre.textContent)
 const choisir = (nom) => fireEvent.click(screen.getByRole('radio', { name: nom }))
 const voirLeVelo = () => act(async () => {
   fireEvent.click(screen.getByRole('button', { name: /Vélo gravel SRAM/ }))
@@ -82,7 +77,7 @@ describe('Mon matériel : produit vendu par lot', () => {
     choisir('43/46 (indisponible)')
     expect(screen.getByText('Indisponible en ligne')).toBeInTheDocument()
 
-    const imageAvant = screen.getByRole('img').getAttribute('src')
+    const imageAvant = document.querySelector('.galerie > img').getAttribute('src')
 
     choisir('blanc ultra')
 
@@ -320,7 +315,7 @@ describe('Mon matériel : confort de lecture', () => {
 
     expect(epuree).toHaveAttribute('aria-pressed', 'true')
     expect(titresDesSections()).toEqual(['Mon choix', 'Conseil pour ton niveau', 'Guide des tailles', 'Points forts'])
-    expect(screen.queryByRole('img')).not.toBeInTheDocument()
+    expect(document.querySelector('.galerie')).toBeNull()
     expect(screen.queryByText(/Après la session/)).not.toBeInTheDocument()
 
     unmount()
@@ -549,23 +544,77 @@ describe('Mon matériel : avis clients', () => {
 })
 
 describe('Mon matériel : vitrine et galerie', () => {
-  it('montre une carte par produit, avec marque, prix, remise, note et gabarit', async () => {
-    await ouvrir()
+  it('montre une carte par produit, en deux groupes : pour surfer, puis pour aller au spot', () => {
+    render(<MonMateriel />)
 
     const vitrine = within(screen.getByRole('heading', { level: 2, name: 'Les produits' }).closest('section'))
     expect(vitrine.getByText('Sélection Decathlon')).toBeInTheDocument()
-    const cartes = vitrine.getAllByRole('button')
-    expect(cartes).toHaveLength(2)
-    expect(cartes[0]).toHaveAttribute('aria-pressed', 'true')
-    expect(cartes[0]).toHaveTextContent(/DECATHLON.*Chaussettes de sport hautes rs 100.*3,79\s€.*4,76 sur 5 · 6\s927 avis.*L’essentiel, vendu par lot/)
-    expect(cartes[1]).toHaveTextContent(/VAN RYSEL.*1\s149,99\s€ −15 %.*Fiche technique/)
-    expect(cartes[0].querySelector('img')).not.toHaveAttribute('loading')
-    expect(cartes[1].querySelector('img')).toHaveAttribute('loading', 'lazy')
+    expect(vitrine.getAllByRole('heading', { level: 3 }).map((titre) => titre.textContent)).toEqual(['Pour surfer', 'Pour aller au spot'])
+    const surf = within(vitrine.getByRole('list', { name: 'Pour surfer' })).getAllByRole('button')
+    const spot = within(vitrine.getByRole('list', { name: 'Pour aller au spot' })).getAllByRole('button')
+    expect(surf.map((carte) => carte.querySelector('strong').textContent)).toEqual([
+      'Combinaison de surf néoprène 4/3 mm, Démo Océan',
+      'Crème solaire minérale pour l\'océan SPF 30, Démo Océan',
+    ])
+    expect(spot).toHaveLength(2)
+    expect(spot[0]).toHaveAttribute('aria-pressed', 'true')
+    expect(spot[0]).toHaveTextContent(/Chaussettes de sport hautes rs 100.*3,79\s€.*4,76 sur 5 · 6\s927 avis.*L’essentiel, vendu par lot/)
+    expect(spot[1]).toHaveTextContent(/1\s149,99\s€ −15 %.*Fiche technique/)
+    expect(spot[1].querySelector('.vitrine-photo')).toHaveAttribute('loading', 'lazy')
     expect(screen.queryByRole('group', { name: 'Produit présenté' })).not.toBeInTheDocument()
   })
 
-  it('ouvre la fiche sous la vitrine d’un clic, sans changer de page', async () => {
-    await ouvrir()
+  it('signale les produits de démonstration et les illustre sans photo', () => {
+    render(<MonMateriel />)
+    const [combinaison] = within(screen.getByRole('list', { name: 'Pour surfer' })).getAllByRole('button')
+
+    expect(combinaison).toHaveTextContent(/DÉMO OCÉAN.*119,99\s€ −20 %.*Produit et avis de démonstration/)
+    expect(within(combinaison).getByRole('img', { name: 'Illustration : combinaison de surf' })).toBeInTheDocument()
+    expect(combinaison.querySelector('img')).toBeNull()
+    expect(within(screen.getByRole('list', { name: 'Pour aller au spot' })).queryByText('Produit et avis de démonstration')).not.toBeInTheDocument()
+    expect(fiche().queryByText('Produit et avis de démonstration')).not.toBeInTheDocument()
+  })
+
+  it('affiche le logo de marque fourni par les données, et un badge texte sinon', () => {
+    render(<MonMateriel />)
+
+    for (const logo of screen.getAllByRole('img', { name: 'DECATHLON' })) {
+      expect(logo.getAttribute('src')).toMatch(/^https:\/\/contents\.mediadecathlon\.com\//)
+      expect(logo).toHaveAttribute('height', '20')
+    }
+    expect(screen.getAllByRole('img', { name: 'DECATHLON' })).toHaveLength(2)
+    expect(screen.getByRole('img', { name: 'VAN RYSEL' })).toBeInTheDocument()
+    expect(screen.queryByRole('img', { name: 'DÉMO OCÉAN' })).not.toBeInTheDocument()
+    expect(screen.getAllByText('DÉMO OCÉAN').every((badge) => badge.classList.contains('badge'))).toBe(true)
+  })
+
+  it('ouvre d’abord le premier produit pour surfer, avec ses conditions et sans lien decathlon.fr', () => {
+    globalThis.location.hash = '#/materiel'
+    render(<MonMateriel />)
+
+    expect(fiche().getByRole('heading', { level: 2, name: 'Combinaison de surf néoprène 4/3 mm, Démo Océan' })).toBeInTheDocument()
+    expect(fiche().getByText('Produit et avis de démonstration')).toBeInTheDocument()
+    expect(fiche().getByRole('img', { name: 'Illustration : combinaison de surf' })).toBeInTheDocument()
+    expect(fiche().getByText(/Pour quelles conditions \?/).closest('p')).toHaveTextContent('Eau de 11 à 15 °C.')
+    expect(fiche().getByRole('link', { name: 'Voir les conditions de ton spot' })).toHaveAttribute('href', '#/conditions')
+    expect(fiche().queryByRole('link', { name: 'Voir le produit sur decathlon.fr' })).not.toBeInTheDocument()
+    expect(screen.getByText(/Avis de démonstration, rédigés par l’équipe Woovy/)).toBeInTheDocument()
+  })
+
+  it('ouvre le produit demandé par l’adresse, et ignore une demande inconnue', () => {
+    globalThis.location.hash = '#/materiel?produit=creme-solaire-demo'
+    const { unmount } = render(<MonMateriel />)
+    expect(fiche().getByRole('heading', { level: 2 })).toHaveTextContent('Crème solaire minérale')
+    expect(fiche().queryByText(/Pour quelles conditions/)).not.toBeInTheDocument()
+    unmount()
+
+    globalThis.location.hash = '#/materiel?produit=inconnu'
+    render(<MonMateriel />)
+    expect(fiche().getByRole('heading', { level: 2 })).toHaveTextContent('Combinaison de surf')
+  })
+
+  it('ouvre la fiche sous la vitrine d’un clic, sans changer de page', () => {
+    render(<MonMateriel />)
 
     await voirLeVelo()
 

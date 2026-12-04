@@ -78,6 +78,35 @@ viennent de Rémi et des maquettes.
 | `conditions.j_y_vais` | Démarrer ma session |
 | `conditions.j_y_vais_aide` | Ouvre « Ma session » avec ton spot déjà choisi. |
 | `conditions.materiel` | Ton matériel pour ce spot |
+| `conditions.heure_par_heure` | Heure par heure |
+| `conditions.maintenant` | Maintenant |
+| `conditions.note` | {note} sur 5 |
+| `conditions.creneau_titre` | Meilleur créneau |
+| `conditions.creneau` | Meilleur créneau aujourd’hui : {debut} – {fin}, {note}/5 |
+| `conditions.creneau_aide` | Note indicative, calculée d’après la houle, sa période, le vent et la marée. |
+| `conditions.maree_monte` | Marée : monte |
+| `conditions.maree_descend` | Marée : descend |
+| `conditions.maree_etale` | Marée : étale |
+| `conditions.vent_de` | Vent {force}, venant du {direction} |
+| `conditions.soleil` | Première lumière {lever}, dernière {coucher} |
+| `conditions.uv` | Indice UV {uv} |
+| `conditions.uv_rappel` | Crème solaire minérale : protège-toi sans abîmer l’océan |
+| `conditions.uv_lien` | Voir la crème dans Mon matériel |
+| `conditions.combinaison_titre` | Combinaison conseillée |
+| `conditions.combinaison_lien` | Voir la combinaison dans Mon matériel |
+| `conditions.combinaisons.short` | Short ou lycra |
+| `conditions.combinaisons.shorty` | Shorty 2 mm |
+| `conditions.combinaisons.c32` | Combinaison 3/2 |
+| `conditions.combinaisons.c43` | Combinaison 4/3 |
+| `conditions.combinaisons.c54` | Combinaison 5/4 avec chaussons et gants |
+| `conditions.pluie_titre` | Eau après la pluie |
+| `conditions.pluie` | Il a beaucoup plu ({mm} mm). Les eaux de pluie peuvent entraîner des pollutions vers la mer, surtout près des embouchures. Évite de boire la tasse, rince-toi après la session et signale ce que tu vois. |
+| `conditions.pluie_seuil` | Seuil indicatif de l’équipe : plus de 10 mm en 48 heures. |
+| `conditions.pluie_bouton` | Voir la qualité de l’eau |
+| `conditions.favori_ajouter` | Ajouter ce spot aux favoris |
+| `conditions.favori_retirer` | Retirer ce spot des favoris |
+| `conditions.plus_proche` | Spot le plus proche |
+| `conditions.position_refusee` | Position indisponible. Choisis ton spot dans la liste. |
 | `conditions.source` | Weather data by Open-Meteo.com |
 | `conditions.meteo_codes.degage` | Ciel dégagé |
 | `conditions.meteo_codes.plutot_degage` | Plutôt dégagé |
@@ -122,6 +151,7 @@ viennent de Rémi et des maquettes.
 | `session.symptomes` | Symptômes après la session |
 | `session.observations` | Remarques |
 | `session.enregistrer` | Enregistrer ma session |
+| `session.dicter` | Dicter ma session |
 | `session.envoi` | Enregistrement… |
 | `session.succes` | Merci ! Ta session est bien envoyée à Surfrider. Chaque réponse aide l’océan. |
 | `session.nouvelle` | Enregistrer une autre session |
@@ -223,17 +253,32 @@ Le code les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `carnet.liste` | Mes sessions |
 | `carnet.pollutions` | Pollution vue |
 | `carnet.symptomes` | Symptômes |
+| `carnet.serie` | Semaines d’affilée |
+| `carnet.mois` | Ce mois-ci |
+| `carnet.record` | Plus longue session |
+| `carnet.favori` | Spot favori |
+| `carnet.semaines` | Mes 8 dernières semaines |
+| `carnet.semaines_titre` | Minutes dans l’eau par semaine |
+| `carnet.exporter` | Exporter mes sessions |
+| `carnet.exporter_aide` | Fichier CSV de tes sessions, à ouvrir dans un tableur. |
 
 ## Mon matériel
 
 | Clé | Texte |
 |---|---|
 | `materiel.titre` | Mon matériel |
-| `materiel.intro` | Deux équipements Decathlon pour ta session : la page s’adapte à chaque produit. |
+| `materiel.intro` | Du matériel pour surfer et pour aller au spot : la page s’adapte à chaque produit. |
 | `materiel.vitrine.titre` | Les produits |
 | `materiel.vitrine.selection` | Sélection Decathlon |
 | `materiel.vitrine.photos` | Photos du produit |
 | `materiel.vitrine.photo` | Photo {rang} sur {total} |
+| `materiel.vitrine.pour_surfer` | Pour surfer |
+| `materiel.vitrine.pour_spot` | Pour aller au spot |
+| `materiel.vitrine.demo` | Produit et avis de démonstration |
+| `materiel.vitrine.illustration` | Illustration : {nature} |
+| `materiel.conditions_titre` | Pour quelles conditions ? |
+| `materiel.conditions_eau` | Eau de {min} à {max} °C. |
+| `materiel.conditions_lien` | Voir les conditions de ton spot |
 | `materiel.avis` | avis |
 | `materiel.note_sur` | sur 5 |
 | `materiel.cote_surf` | Côté surf |
@@ -579,6 +624,12 @@ L'accroche de l'écran d'ouverture reste `appli.accroche`.
 | `webcam.lien` | Voir sur Windy |
 | `webcam.indisponible` | La webcam ne répond pas pour le moment. |
 | `details.titre` | Plus de détails (facultatif) |
+| `recapitulatif.titre` | Ta session en cours |
+| `recapitulatif.spot_vide` | Spot à choisir |
+| `recapitulatif.duree_vide` | Durée à choisir |
+| `recapitulatif.minutes` | {duree} min |
+| `recapitulatif.rien` | Rien à signaler |
+| `recapitulatif.apercu` | Aperçu de la carte à partager |
 
 ## Qualité de l'eau (écran)
 

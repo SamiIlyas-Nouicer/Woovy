@@ -10,6 +10,7 @@ import { DUREES_RAPIDES } from './ma-session/formulaire.js'
 import PartageSession from './partage/PartageSession.jsx'
 import PlusDeDetails from './ma-session/PlusDeDetails.jsx'
 import RaconteSession from './ma-session/RaconteSession.jsx'
+import Recapitulatif from './ma-session/Recapitulatif.jsx'
 import { useFormulaireSession } from './ma-session/useFormulaireSession.js'
 
 const T = TEXTES.session
@@ -70,6 +71,7 @@ export default function MaSession() {
       </div>
       <p className="intro">{T.intro}</p>
 
+      <div className="session-page">
       <form className="formulaire session-formulaire" noValidate onSubmit={soumettre}>
         <div className="formulaire session-essentiel">
           <div className="carte-session">
@@ -98,7 +100,10 @@ export default function MaSession() {
             />
           </div>
           {!pseudoRetenu && pseudo}
-          <RaconteSession preremplir={preremplir} />
+          <details className="dicter">
+            <summary className="bouton-secondaire">{T.dicter}</summary>
+            <RaconteSession preremplir={preremplir} />
+          </details>
         </div>
 
         {/* Tout le reste de la fiche Surfrider : replié sur téléphone comme sur grand écran. */}
@@ -166,6 +171,8 @@ export default function MaSession() {
           </button>
         </div>
       </form>
+      <Recapitulatif valeurs={valeurs} duree={duree} />
+      </div>
     </section>
   )
 }

@@ -122,6 +122,9 @@ describe('Accessibilité (a11y)', () => {
       ['couleur-primaire-fonce', 'couleur-surface'],
       ['couleur-sur-primaire', 'couleur-texte-discret'],
       ['couleur-texte', 'couleur-accent'],
+      ['couleur-texte', 'couleur-secondaire'],
+      ['couleur-sur-primaire', 'couleur-primaire-fonce'],
+      ['couleur-accent', 'couleur-primaire-fonce'],
       ['couleur-erreur', 'couleur-surface'],
       ['couleur-succes', 'couleur-surface'],
     ]
@@ -161,6 +164,7 @@ describe('Accessibilité (a11y)', () => {
 
   it('respecte la hiérarchie de titres, les alt et les tableaux sur Mon matériel', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 502, json: async () => ({ erreur: 'Indisponible' }) }))
+    globalThis.location.hash = '#/materiel?produit=chaussettes-rs-100'
     const { container } = render(<MonMateriel />)
     await screen.findByText(/Conditions indisponibles/)
     verifierHierarchieTitres(container)
@@ -181,6 +185,7 @@ describe('Accessibilité (a11y)', () => {
 
   it('expose les attributs ARIA de la barre de confort de lecture sur Mon matériel', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 502, json: async () => ({ erreur: 'Indisponible' }) }))
+    globalThis.location.hash = '#/materiel?produit=chaussettes-rs-100'
     render(<MonMateriel />)
     await screen.findByText(/Conditions indisponibles/)
 

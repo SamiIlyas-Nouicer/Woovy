@@ -6,6 +6,7 @@ import {
   SOURCE,
   adressesOpenMeteo,
   chercherConditions,
+  lireComplement,
   fusionnerConditions,
   lirePosition,
 } from './open-meteo.js'
@@ -102,6 +103,7 @@ describe('fusionnerConditions', () => {
       vent_direction: 119,
       rafales_noeuds: 7.6,
       code_meteo: 0,
+      uv: null,
     })
     expect(conditions.heures[1].code_meteo).toBe(3)
   })
@@ -148,7 +150,7 @@ describe('chercherConditions', () => {
 
     const conditions = await chercherConditions({ latitude: 43.67, longitude: -1.44 }, chercher)
 
-    expect(chercher).toHaveBeenCalledTimes(2)
+    expect(chercher).toHaveBeenCalledTimes(3)
     expect(conditions.actuel.houle_m).toBe(1.5)
     expect(conditions.actuel.vent_noeuds).toBe(7.1)
   })
@@ -157,5 +159,67 @@ describe('chercherConditions', () => {
     const chercher = vi.fn(async (url) => (url.includes('marine') ? reponseJson({}, false, 429) : reponseJson(METEO)))
 
     await expect(chercherConditions({ latitude: 0, longitude: 0 }, chercher)).rejects.toThrow(ErreurOpenMeteo)
+  })
+})
+
+describe('pluie des 48 heures, soleil et UV', () => {
+  const heuresAvant = (nombre) =>
+    Array.from({ length: nombre }, (_, rang) => `2026-12-0${2 + Math.floor(rang / 24)}T${String(rang % 24).padStart(2, '0')}:00`)
+  const COMPLEMENT = {
+    hourly: { time: [...heuresAvant(62), '2026-12-04T14:00', '2026-12-04T15:00'], precipitation: [...Array(14).fill(5), ...Array(48).fill(0.25), 9, 9] },
+    daily: { time: ['2026-12-02', '2026-12-03', '2026-12-04'], sunrise: ['a', 'b', '2026-12-04T08:12'], sunset: ['c', 'd', '2026-12-04T17:21'] },
+  }
+
+  it('demande la pluie des deux derniers jours, le soleil du jour et l’indice UV', () => {
+    const { meteo, complement } = adressesOpenMeteo({ latitude: 43.67, longitude: -1.44 })
+    const url = new URL(complement)
+
+    expect(new URL(meteo).searchParams.get('hourly')).toContain('uv_index')
+    expect(url.origin).toBe('https://api.open-meteo.com')
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      latitude: '43.67',
+      longitude: '-1.44',
+      hourly: 'precipitation',
+      daily: 'sunrise,sunset',
+      timezone: 'Europe/Paris',
+      past_days: '2',
+      forecast_days: '1',
+    })
+  })
+
+  it('cumule les 48 heures avant maintenant, sans l’heure en cours ni les suivantes', () => {
+    expect(lireComplement(COMPLEMENT, '2026-12-04T14:00')).toEqual({
+      pluie_48h_mm: 12,
+      soleil: { lever: '2026-12-04T08:12', coucher: '2026-12-04T17:21' },
+    })
+  })
+
+  it('rend des valeurs absentes sans réponse, sans heure ou sans données', () => {
+    const absent = { pluie_48h_mm: null, soleil: null }
+    expect(lireComplement(null, '2026-12-04T14:00')).toEqual(absent)
+    expect(lireComplement(COMPLEMENT, undefined)).toEqual(absent)
+    expect(lireComplement({}, '2026-12-04T14:00')).toEqual(absent)
+    expect(lireComplement({ hourly: { time: ['2026-12-04T13:00'], precipitation: [null] } }, '2026-12-04T14:00')).toEqual(absent)
+  })
+
+  it('ajoute le complément aux conditions, et s’en passe s’il échoue', async () => {
+    const reponseJson = (corps, ok = true) => ({ ok, status: ok ? 200 : 500, json: async () => corps })
+    const marine = { hourly: { time: ['2026-12-04T14:00'], wave_height: [1.5] } }
+    const meteo = { hourly: { time: ['2026-12-04T14:00'], uv_index: [4.2] } }
+    const chercher = (complementOk) =>
+      vi.fn(async (url) => {
+        if (url.includes('marine')) return reponseJson(marine)
+        return url.includes('past_days') ? reponseJson(COMPLEMENT, complementOk) : reponseJson(meteo)
+      })
+
+    const avec = await chercherConditions({ latitude: 43.67, longitude: -1.44 }, chercher(true))
+    expect(avec.actuel.uv).toBe(4.2)
+    expect(avec.pluie_48h_mm).toBe(12)
+    expect(avec.soleil.lever).toBe('2026-12-04T08:12')
+
+    const sans = await chercherConditions({ latitude: 43.67, longitude: -1.44 }, chercher(false))
+    expect(sans.actuel.vagues_m).toBe(1.5)
+    expect(sans.pluie_48h_mm).toBeNull()
+    expect(sans.soleil).toBeNull()
   })
 })

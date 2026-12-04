@@ -24,6 +24,26 @@ Ajouts de l'équipe : `id` et `usage_surf` (le lien du produit avec la session d
 surf). Les images sont demandées en 480 px de large (`?format=auto&f=480x0`),
 soit une vingtaine de Ko au lieu de 1,6 Mo.
 
+## Produits de démonstration pour surfer
+
+`docs/produits/surf_combinaison.json` et `docs/produits/surf_creme.json` sont deux
+fiches au format Decathlon écrites par l'équipe (champ `demonstration`, marque
+« DÉMO OCÉAN »). Elles sont extraites dans `partage/produits.json` avec la même
+correspondance que ci-dessus, plus : `demonstration`, `famille`
+(`productNatureGroupLevel1.label`, qui choisit l'illustration), `texte_debutant` et
+`texte_expert` (repli du conseil), `resume_audio` (lu en premier par la voix).
+Elles n'ont ni photo (illustration SVG à la place) ni lien vers decathlon.fr, et
+portent la mention « Produit et avis de démonstration ». Leurs avis sont repris
+dans `partage/avis-demo.json` ; les dates y sont ajoutées par l'équipe (les fiches
+n'en donnent pas).
+
+Pour les chaussettes et le vélo, `logo_marque` reprend le `brandLogoUrl` fourni
+par Decathlon, demandé en 120 px de large (1 à 2 Ko au lieu de 11 à 25 Ko) : c'est cette
+image qui est affichée, aucun logo n'est dessiné.
+
+La vitrine range les produits d'après les sports de la fiche : « Pour surfer »
+(le sport « surf » est cité), puis « Pour aller au spot ».
+
 ## Gabarit choisi d'après les données
 
 `partage/produits.js` ne lit jamais le nom du produit.

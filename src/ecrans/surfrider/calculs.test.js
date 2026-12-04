@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  adresseExport,
   cleDuSpot,
   formaterSessions,
   formaterTemps,
@@ -97,5 +98,15 @@ describe('rayonCercle', () => {
     expect(rayonCercle(25, 100)).toBe(14)
     expect(rayonCercle(100, 100)).toBe(22)
     expect(rayonCercle(10, 0)).toBe(6)
+  })
+})
+
+describe('adresseExport', () => {
+  it('reprend les filtres choisis et saute ceux qui manquent', () => {
+    expect(adresseExport({ du: '2026-11-04', ville: 'Biarritz', spot: 'Côte des Basques' })).toBe(
+      '/api/export?du=2026-11-04&ville=Biarritz&spot=C%C3%B4te+des+Basques',
+    )
+    expect(adresseExport({ du: '2026-11-04', ville: undefined, spot: undefined })).toBe('/api/export?du=2026-11-04')
+    expect(adresseExport({ du: undefined, ville: undefined, spot: undefined })).toBe('/api/export')
   })
 })

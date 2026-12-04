@@ -308,7 +308,8 @@
       "pala gomme pleine",
       "jokari"
     ],
-    "source": "https://www.decathlon.fr/p/chaussettes-de-sport-hautes-rs-100-noir-lot-de-3/300219/c1m962376"
+    "source": "https://www.decathlon.fr/p/chaussettes-de-sport-hautes-rs-100-noir-lot-de-3/300219/c1m962376",
+    "logo_marque": "https://contents.mediadecathlon.com/b101024/k$bccc04b079dfd91ba4b41c8c01d03ee0/picture.jpg?format=auto&f=120x0"
   },
   {
     "id": "velo-gravel-grvl-af",
@@ -573,6 +574,359 @@
       "cyclotourisme",
       "gravel"
     ],
-    "source": "https://www.decathlon.fr/p/velo-gravel-sram-apex-1x12v-grvl-af-beige/342976/c296m8766974"
+    "source": "https://www.decathlon.fr/p/velo-gravel-sram-apex-1x12v-grvl-af-beige/342976/c296m8766974",
+    "logo_marque": "https://contents.mediadecathlon.com/b75119/k$31a9e2345c80a290a400f280a2701c33/picture.jpg?format=auto&f=120x0"
+  },
+  {
+    "id": "combinaison-surf-demo",
+    "nom": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+    "marque": "DÉMO OCÉAN",
+    "nature": "combinaison de surf",
+    "demonstration": true,
+    "famille": "Textile",
+    "usage_surf": "Dans l’eau : elle te garde au chaud pendant toute la session quand l’océan est frais.",
+    "accroche": "Une combinaison chaude et souple pour surfer toute l'année, de l'eau fraîche de l'Atlantique aux sessions d'hiver.\nProduit de démonstration.",
+    "pour_qui": "le surfeur, débutant ou confirmé, qui veut rester longtemps dans l'eau fraîche sans perdre en liberté de mouvement.",
+    "note": {
+      "moyenne": 3.83,
+      "nombre": 6
+    },
+    "poids": "1.8 kg",
+    "garantie": {
+      "annees": 2,
+      "detail": "Garantie 2 ans contre les défauts de fabrication (produit de démonstration)."
+    },
+    "images": [],
+    "variantes": [
+      {
+        "libelle": "Combinaison de surf néoprène 4/3 mm, Démo Océan — noir",
+        "couleur": {
+          "nom": "noir",
+          "hexa": "#000000"
+        },
+        "image": null,
+        "composition": "Néoprène: 85.0% Polychloroprène, 10.0% Polyester, 5.0% Élasthanne",
+        "disponible": true,
+        "tailles": [
+          {
+            "taille": "S",
+            "prix": 119.99,
+            "prix_precedent": 149.99,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": true,
+            "magasins": 3
+          },
+          {
+            "taille": "M",
+            "prix": 119.99,
+            "prix_precedent": 149.99,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": true,
+            "magasins": 4
+          },
+          {
+            "taille": "L",
+            "prix": 119.99,
+            "prix_precedent": 149.99,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": true,
+            "magasins": 2
+          },
+          {
+            "taille": "XL",
+            "prix": 119.99,
+            "prix_precedent": 149.99,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": false,
+            "magasins": 1
+          },
+          {
+            "taille": "XXL",
+            "prix": 119.99,
+            "prix_precedent": 149.99,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": false,
+            "magasins": 0
+          }
+        ]
+      },
+      {
+        "libelle": "Combinaison de surf néoprène 4/3 mm, Démo Océan — bleu marine",
+        "couleur": {
+          "nom": "bleu marine",
+          "hexa": "#1B2A49"
+        },
+        "image": null,
+        "composition": "Néoprène: 85.0% Polychloroprène, 10.0% Polyester, 5.0% Élasthanne",
+        "disponible": true,
+        "tailles": [
+          {
+            "taille": "S",
+            "prix": 119.99,
+            "prix_precedent": 149.99,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": true,
+            "magasins": 3
+          },
+          {
+            "taille": "M",
+            "prix": 119.99,
+            "prix_precedent": 149.99,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": true,
+            "magasins": 4
+          },
+          {
+            "taille": "L",
+            "prix": 119.99,
+            "prix_precedent": 149.99,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": true,
+            "magasins": 2
+          },
+          {
+            "taille": "XL",
+            "prix": 119.99,
+            "prix_precedent": 149.99,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": false,
+            "magasins": 1
+          },
+          {
+            "taille": "XXL",
+            "prix": 119.99,
+            "prix_precedent": 149.99,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": false,
+            "magasins": 0
+          }
+        ]
+      }
+    ],
+    "atouts": [
+      {
+        "titre": "isolation thermique",
+        "texte": "Néoprène 4/3 mm pour des eaux de 11 à 15 °C."
+      },
+      {
+        "titre": "liberté de mouvement",
+        "texte": "Bras et jambes en 3 mm, panneaux extensibles pour ramer longtemps."
+      },
+      {
+        "titre": "étanchéité",
+        "texte": "Coutures collées-cousues et zip dorsal avec liaison élastique."
+      }
+    ],
+    "caracteristiques": [
+      {
+        "libelle": "niveau de pratique",
+        "valeurs": [
+          "tous niveaux"
+        ]
+      },
+      {
+        "libelle": "épaisseur du néoprène",
+        "valeurs": [
+          "4/3 mm"
+        ]
+      },
+      {
+        "libelle": "matière principale",
+        "valeurs": [
+          "néoprène"
+        ]
+      },
+      {
+        "libelle": "fermeture",
+        "valeurs": [
+          "zip dorsal"
+        ]
+      },
+      {
+        "libelle": "coutures",
+        "valeurs": [
+          "collées-cousues"
+        ]
+      }
+    ],
+    "details": [
+      {
+        "titre": "4/3 mm, chaud et souple",
+        "texte": "4 mm sur le torse et le dos pour garder la chaleur, 3 mm sur les bras et les jambes pour ramer sans se fatiguer."
+      },
+      {
+        "titre": "Coutures collées-cousues",
+        "texte": "Les coutures sont collées puis cousues à l'intérieur pour limiter les entrées d'eau et résister aux sessions répétées."
+      },
+      {
+        "titre": "Zip dorsal",
+        "texte": "Fermeture dans le dos avec une liaison élastique au col, pour enfiler la combinaison sans effort et réduire la circulation d'eau."
+      }
+    ],
+    "entretien": {
+      "conseils": "Rincer à l'eau douce après chaque session. Faire sécher à l'envers, à l'ombre, sur un cintre large.",
+      "symboles": [
+        "Ne pas nettoyer à sec.",
+        "Ne pas repasser.",
+        "Ne pas sécher en sèche-linge à tambour rotatif."
+      ],
+      "stockage": "Ranger la combinaison à plat ou sur un cintre large, à l'abri du soleil et de la chaleur.",
+      "restriction": "Ne pas utiliser comme gilet de sauvetage : une combinaison ne remplace pas un équipement de flottaison.",
+      "notice": null
+    },
+    "tests": "Produit de démonstration : aucun test réel. Pour une vraie fiche, on indiquerait ici les tests de résistance à l'étirement des coutures et de séchage.",
+    "impact_co2_kg": {
+      "endOfLife": 0.8,
+      "production": 31.2,
+      "total": 36.0,
+      "transport": 2.1,
+      "use": 1.9
+    },
+    "sports": [
+      "surf"
+    ],
+    "source": null,
+    "texte_debutant": "Cette combinaison te garde au chaud quand l'eau est fraîche, autour de 11 à 15 degrés. Elle est plus épaisse sur le torse (4 mm) pour la chaleur, et plus fine sur les bras et les jambes (3 mm) pour ramer sans te fatiguer. Les coutures sont collées puis cousues pour laisser peu d'eau entrer, et le zip dans le dos se ferme facilement. Après chaque session, rince-la à l'eau douce et fais-la sécher à l'envers, à l'ombre. Elle ne remplace pas un gilet de sauvetage. Produit de démonstration.",
+    "texte_expert": "Combinaison intégrale en néoprène 4/3 mm : 4 mm sur le torse et le dos, 3 mm sur les bras et les jambes. Composition : 85 % polychloroprène, 10 % polyester, 5 % élasthanne. Coutures collées-cousues. Zip dorsal avec liaison élastique au col pour limiter la circulation d'eau. Usage prévu : eau de 11 à 15 °C, tous niveaux. Coloris : noir, bleu marine. Tailles S à XXL. Poids : environ 1,8 kg. Garantie : 2 ans contre les défauts de fabrication. Entretien : rinçage à l'eau douce après chaque session, séchage à l'envers, à l'ombre, sur un cintre large ; ni soleil, ni voiture ; pas de nettoyage à sec ni de repassage. Impact carbone de démonstration : 36,0 kg CO₂e (production 31,2, transport 2,1, utilisation 1,9, fin de vie 0,8). Ne remplace pas un équipement de flottaison. Fiche de démonstration : prix, tests et chiffres sont fictifs.",
+    "resume_audio": "Cette combinaison de surf en néoprène de quatre millimètres sur le torse et trois sur les bras et les jambes garde au chaud dans l'eau fraîche. Ses coutures collées-cousues et son zip dans le dos limitent les entrées d'eau. Rince-la à l'eau douce après chaque session ; c'est un produit de démonstration."
+  },
+  {
+    "id": "creme-solaire-demo",
+    "nom": "Crème solaire minérale pour l'océan SPF 30, Démo Océan",
+    "marque": "DÉMO OCÉAN",
+    "nature": "crème solaire",
+    "demonstration": true,
+    "famille": "Soins",
+    "usage_surf": "Avant d’aller à l’eau : une protection solaire aux filtres minéraux, pour le visage et le corps.",
+    "accroche": "Une protection minérale SPF 30 qui résiste à l'eau, pensée pour les sessions au bord de l'océan.\nProduit de démonstration.",
+    "pour_qui": "le surfeur ou le baigneur qui cherche une protection solaire minérale, résistante à l'eau, pour le visage et le corps.",
+    "note": {
+      "moyenne": 4.17,
+      "nombre": 6
+    },
+    "poids": "0.12 kg",
+    "garantie": {
+      "annees": 2,
+      "detail": "Garantie légale de conformité de 2 ans (produit de démonstration)."
+    },
+    "images": [],
+    "variantes": [
+      {
+        "libelle": "Crème solaire minérale pour l'océan SPF 30, Démo Océan",
+        "couleur": {
+          "nom": "blanc",
+          "hexa": "#FFFFFF"
+        },
+        "image": null,
+        "composition": "Oxyde de zinc: 18.0%, Autres ingrédients: 82.0%",
+        "disponible": true,
+        "tailles": [
+          {
+            "taille": "100 ml",
+            "prix": 9.99,
+            "prix_precedent": null,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": true,
+            "magasins": 5
+          },
+          {
+            "taille": "200 ml",
+            "prix": 16.99,
+            "prix_precedent": null,
+            "quantite_lot": 1,
+            "prix_unitaire": null,
+            "disponible": true,
+            "magasins": 2
+          }
+        ]
+      }
+    ],
+    "atouts": [
+      {
+        "titre": "indice de protection",
+        "texte": "SPF 30, protection UVA et UVB."
+      },
+      {
+        "titre": "résistance à l'eau",
+        "texte": "Résistante à l'eau et à la transpiration."
+      },
+      {
+        "titre": "formule minérale",
+        "texte": "Filtres minéraux, sans filtres chimiques."
+      }
+    ],
+    "caracteristiques": [
+      {
+        "libelle": "niveau de pratique",
+        "valeurs": [
+          "tous niveaux"
+        ]
+      },
+      {
+        "libelle": "indice de protection",
+        "valeurs": [
+          "SPF 30"
+        ]
+      },
+      {
+        "libelle": "type de filtre",
+        "valeurs": [
+          "minéral"
+        ]
+      },
+      {
+        "libelle": "résistance à l'eau",
+        "valeurs": [
+          "résistante à l'eau"
+        ]
+      }
+    ],
+    "details": [
+      {
+        "titre": "Filtres minéraux",
+        "texte": "La protection repose sur des filtres minéraux (oxyde de zinc), sans filtres chimiques. Elle protège dès l'application."
+      },
+      {
+        "titre": "Résistante à l'eau",
+        "texte": "Testée pour tenir pendant une session en mer. Il faut quand même en remettre après chaque baignade prolongée et toutes les deux heures."
+      },
+      {
+        "titre": "Un flacon pour l'océan",
+        "texte": "Formule courte, flacon facile à glisser dans le sac de plage. Un voile blanc peut rester visible sur la peau."
+      }
+    ],
+    "entretien": {
+      "conseils": "Bien refermer le flacon après chaque utilisation. Conserver à l'abri de la chaleur et du soleil direct.",
+      "symboles": [],
+      "stockage": "Conserver à l'abri de la chaleur et du soleil direct. Ne pas laisser dans une voiture en été.",
+      "restriction": "Ne pas appliquer sur une peau abîmée. Éviter le contact avec les yeux. Ne remplace pas l'ombre ni les vêtements couvrants.",
+      "notice": null
+    },
+    "tests": "Produit de démonstration : aucun test réel. Pour une vraie fiche, on indiquerait ici l'indice de protection mesuré et le test de résistance à l'eau.",
+    "impact_co2_kg": {
+      "endOfLife": 0.05,
+      "production": 0.62,
+      "total": 0.75,
+      "transport": 0.08,
+      "use": 0.0
+    },
+    "sports": [
+      "surf"
+    ],
+    "source": null,
+    "texte_debutant": "Cette crème protège ta peau du soleil avec des filtres minéraux, sans filtres chimiques. Elle protège dès que tu l'appliques et résiste à l'eau. Remets-en après chaque baignade un peu longue et environ toutes les deux heures. Elle peut laisser un léger voile blanc sur la peau, et elle ne remplace ni l'ombre ni les vêtements couverts. Évite le contact avec les yeux. Produit de démonstration.",
+    "texte_expert": "Crème solaire minérale, indice de protection 30 (SPF 30), protection UVA et UVB, résistante à l'eau et à la transpiration. Filtre minéral : oxyde de zinc (environ 18 % de la formule), sans filtres chimiques. Deux formats : 100 ml (0,12 kg) et 200 ml (0,23 kg). Niveau : tous niveaux. Réapplication conseillée après chaque baignade prolongée et toutes les deux heures. Voile blanc possible sur la peau. Précautions : ne pas appliquer sur une peau abîmée, éviter les yeux, ne remplace pas l'ombre ni les vêtements couvrants. Conservation : à l'abri de la chaleur et du soleil direct, flacon bien refermé, ne pas laisser dans une voiture en été. Garantie légale de conformité de 2 ans. Impact carbone de démonstration : 0,75 kg CO₂e (production 0,62, transport 0,08, fin de vie 0,05). Fiche de démonstration : composition, indice mesuré, prix et chiffres sont fictifs.",
+    "resume_audio": "Cette crème solaire minérale d'indice trente protège contre les UVA et les UVB avec de l'oxyde de zinc. Elle résiste à l'eau, mais il faut en remettre toutes les deux heures et après chaque baignade longue. C'est un produit de démonstration, vendu en flacons de cent et deux cents millilitres."
   }
 ]

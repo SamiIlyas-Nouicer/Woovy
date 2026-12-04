@@ -17,6 +17,29 @@ export function trouverProduit(id) {
 
 export { taillesDe } from './variantes.js'
 
+const SPORT_DE_GLISSE = 'surf'
+
+/** Vitrine en deux groupes, d'après les sports de la fiche : ce qui sert à surfer, puis le reste. */
+export function groupesVitrine(produits) {
+  const pourSurfer = produits.filter((produit) => produit.sports.includes(SPORT_DE_GLISSE))
+  const pourLeSpot = produits.filter((produit) => !produit.sports.includes(SPORT_DE_GLISSE))
+  return [
+    { cle: 'pour_surfer', produits: pourSurfer },
+    { cle: 'pour_spot', produits: pourLeSpot },
+  ].filter((groupe) => groupe.produits.length > 0)
+}
+
+const PLAGE_EAU = /eaux? de (\d+) à (\d+) °C/
+
+/** Températures d'eau couvertes, lues dans les points forts (« pour des eaux de 11 à 15 °C ») ; null sinon. */
+export function plageEau(produit) {
+  for (const { texte } of produit.atouts) {
+    const trouve = PLAGE_EAU.exec(texte)
+    if (trouve) return { min: Number(trouve[1]), max: Number(trouve[2]) }
+  }
+  return null
+}
+
 const aUneTaille = (produit, test) => produit.variantes.some((variante) => variante.tailles.some(test))
 
 /** Vrai si le produit se vend par lot (plusieurs pièces par article). */

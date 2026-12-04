@@ -143,3 +143,97 @@ describe('Conditions', () => {
     expect(screen.queryByText('Hauteur')).not.toBeInTheDocument()
   })
 })
+
+describe('Conditions : avant la session', () => {
+  const heures = Array.from({ length: 14 }, (_, rang) => ({
+    ...ACTUEL,
+    heure: `2026-12-04T${String(8 + rang).padStart(2, '0')}:00`,
+    vent_direction: rang === 2 ? null : 100,
+    vent_noeuds: rang === 2 ? null : 7.1,
+    houle_m: rang === 3 ? null : 1.5,
+    niveau_mer_m: 0.5 + rang * 0.1,
+  }))
+  const riches = (modif = {}) => ({
+    ...CONDITIONS,
+    actuel: { ...heures[0], uv: 5.4, eau_c: 13.2 },
+    heures,
+    soleil: { lever: '2026-12-04T08:12', coucher: '2026-12-04T17:21' },
+    pluie_48h_mm: 23.6,
+    ...modif,
+  })
+  const servir = (corps) => vi.stubGlobal('fetch', vi.fn(async () => reponse(corps)))
+
+  it('montre le meilleur créneau et les douze prochaines heures, l’heure actuelle en avant', async () => {
+    servir(riches())
+    render(ecran())
+
+    expect(await screen.findByText(/^Meilleur créneau aujourd’hui : 8 h – 10 h, 5\/5$/)).toBeInTheDocument()
+    const bande = within(screen.getByRole('list', { name: 'Heure par heure' }))
+    const lignes = bande.getAllByRole('listitem')
+    expect(lignes).toHaveLength(12)
+    expect(lignes[0]).toHaveAttribute('aria-current', 'time')
+    expect(lignes[0]).toHaveTextContent(/Maintenant.*1,5 m · 9 s.*7 nds E.*Marée : monte/)
+    expect(within(lignes[0]).getByRole('img', { name: '5 sur 5' })).toHaveTextContent('★★★★★')
+    expect(lignes[1]).not.toHaveAttribute('aria-current')
+    expect(lignes[1]).toHaveTextContent('9 h')
+    // Sans direction du vent : pas de flèche. Sans houle : pas d'étoiles.
+    expect(lignes[2].querySelector('.bande-fleche')).toBeNull()
+    expect(within(lignes[3]).queryByRole('img')).toBeNull()
+  })
+
+  it('donne le soleil, le rappel UV, la combinaison et l’alerte après la pluie', async () => {
+    servir(riches())
+    render(ecran())
+
+    expect(await screen.findByText('Première lumière 8 h 12, dernière 17 h 21')).toBeInTheDocument()
+    expect(screen.getByText('Indice UV 5')).toBeInTheDocument()
+    expect(screen.getByText('Crème solaire minérale : protège-toi sans abîmer l’océan')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Voir la crème dans Mon matériel' })).toHaveAttribute('href', '#/materiel?produit=creme-solaire-demo')
+    expect(screen.getByText('Combinaison 4/3')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Voir la combinaison dans Mon matériel' })).toHaveAttribute('href', '#/materiel?produit=combinaison-surf-demo')
+    const alerte = within(screen.getByRole('note', { name: 'Eau après la pluie' }))
+    expect(alerte.getByText(/^Il a beaucoup plu \(24 mm\)\. Les eaux de pluie/)).toBeInTheDocument()
+    expect(alerte.getByRole('link', { name: 'Voir la qualité de l’eau' })).toHaveAttribute('href', '#/eau')
+  })
+
+  it('se tait quand il n’y a ni soleil, ni UV fort, ni eau connue, ni grosse pluie', async () => {
+    servir(riches({ actuel: { ...heures[0], uv: 2, eau_c: null }, soleil: null, pluie_48h_mm: 4, heures: [] }))
+    render(ecran())
+
+    await screen.findByText('Prévision pour 8 h')
+    expect(screen.queryByText(/Première lumière/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Indice UV/)).not.toBeInTheDocument()
+    expect(screen.queryByText('Combinaison conseillée')).not.toBeInTheDocument()
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Meilleur créneau/)).not.toBeInTheDocument()
+  })
+
+  it('retient le spot en favori d’un clic sur l’étoile', async () => {
+    render(ecran())
+    await screen.findByText('Prévision pour 14 h')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter ce spot aux favoris' }))
+    expect(screen.getByRole('button', { name: 'Retirer ce spot des favoris' })).toHaveAttribute('aria-pressed', 'true')
+    expect(JSON.parse(localStorage.getItem('woovy.favoris'))).toEqual(['Hossegor|La Gravière'])
+  })
+
+  it('choisit le spot le plus proche, ou s’excuse si la position est refusée ou absente', async () => {
+    const geolocalisation = { getCurrentPosition: vi.fn((_ok, refus) => refus()) }
+    vi.stubGlobal('navigator', { geolocation: geolocalisation })
+    render(ecran())
+    await screen.findByText('Prévision pour 14 h')
+    const proche = () => fireEvent.click(screen.getByRole('button', { name: 'Spot le plus proche' }))
+
+    proche()
+    expect(screen.getByRole('status')).toHaveTextContent('Position indisponible. Choisis ton spot dans la liste.')
+
+    geolocalisation.getCurrentPosition = vi.fn((ok) => ok({ coords: { latitude: 43.48, longitude: -1.56 } }))
+    proche()
+    expect(await screen.findByText('Côte des Basques — Biarritz', { selector: 'p' })).toBeInTheDocument()
+    expect(screen.queryByText(/Position indisponible/)).not.toBeInTheDocument()
+
+    vi.stubGlobal('navigator', {})
+    proche()
+    expect(screen.getByText(/Position indisponible/)).toBeInTheDocument()
+  })
+})

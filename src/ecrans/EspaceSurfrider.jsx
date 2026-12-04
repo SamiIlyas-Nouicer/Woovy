@@ -10,9 +10,8 @@ import {
   formaterHeures,
   formaterNombre,
   libelleDate,
-  parametresApi,
-  serieHebdomadaire,
-} from './surfrider/calculs.js'
+  adresseExport, parametresApi,
+  serieHebdomadaire, } from './surfrider/calculs.js'
 import TableauSignalements from './surfrider/TableauSignalements.jsx'
 import TableauSpots from './surfrider/TableauSpots.jsx'
 import { useDonneesSurfrider } from './surfrider/useDonneesSurfrider.js'
@@ -167,7 +166,7 @@ export default function EspaceSurfrider() {
       {phase === 'pret' && <Tableau statistiques={statistiques} signalements={signalements} />}
 
       <p className="export">
-        <a className="bouton" href="/api/export" download>
+        <a className="bouton" href={adresseExport(parametres)} download>
           <Icone nom="telecharger" />
           {T.export}
         </a>

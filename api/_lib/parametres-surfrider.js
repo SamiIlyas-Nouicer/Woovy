@@ -71,9 +71,18 @@ export function lireFiltreStatistiques(parametres, maintenant = new Date()) {
   return assembler({ du: { valeur: du }, au: { valeur: au }, ville: { valeur: ville }, spot: { valeur: spot } })
 }
 
-/** Filtre de l'export : sans dates, aucune borne. */
+const LONGUEUR_PSEUDO = 30
+
+/** Pseudo facultatif, comparé en minuscules comme à l'enregistrement. */
+function lirePseudo(brut) {
+  const texte = (brut ?? '').trim().toLowerCase()
+  if (texte === '') return { valeur: null }
+  return texte.length <= LONGUEUR_PSEUDO ? { valeur: texte } : { erreur: MESSAGES.pseudo }
+}
+
+/** Filtre de l'export : sans dates, aucune borne. Avec un pseudo, seulement les sessions de ce surfeur. */
 export function lireFiltreExport(parametres) {
-  return assembler(lireBase(parametres))
+  return assembler({ ...lireBase(parametres), pseudo: lirePseudo(parametres.get('pseudo')) })
 }
 
 /** Filtre des signalements : comme l'export, avec une limite. */
