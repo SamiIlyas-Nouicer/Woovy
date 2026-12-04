@@ -1,5 +1,6 @@
 // Calculs de l'Espace Surfrider : formats, séries du graphique, échelles.
 // Fonctions pures, sans React.
+import { decalerJours, lundiDe } from '../../../partage/semaine.js'
 
 const FORMAT_MOIS = new Intl.DateTimeFormat('fr-FR', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 const FORMAT_MOIS_COURT = new Intl.DateTimeFormat('fr-FR', { month: 'short', timeZone: 'UTC' })
@@ -80,4 +81,58 @@ const RAYON_MAX = 22
 export function rayonCercle(minutes, maximum) {
   if (maximum <= 0) return RAYON_MIN
   return Math.round(RAYON_MIN + (RAYON_MAX - RAYON_MIN) * Math.sqrt(minutes / maximum))
+}
+
+/** « 2026-12-03 » → « 03/12 ». */
+export const libelleJour = (date) => `${date.slice(8, 10)}/${date.slice(5, 7)}`
+
+/** 518 minutes → « 9 h » : les heures à l'eau, arrondies. */
+export const formaterHeures = (minutes) => `${FORMAT_NOMBRE.format(Math.round(minutes / 60))} h`
+
+export const PERIODES = Object.freeze({ '30j': 29, '3m': 91, '12m': null })
+export const PERIODE_PAR_DEFAUT = '12m'
+
+/**
+ * Paramètres de /api/statistiques et /api/signalements pour les filtres choisis.
+ * Douze mois et tous les spots : aucun paramètre, l'API applique ses valeurs par défaut.
+ * @param {{ spot: {ville: string, spot: string} | null, periode: string }} filtres
+ */
+export function parametresApi({ spot, periode }, aujourdhui) {
+  const jours = PERIODES[periode]
+  return {
+    du: jours === null ? undefined : decalerJours(aujourdhui, -jours),
+    ville: spot?.ville,
+    spot: spot?.spot,
+  }
+}
+
+const SEMAINES_AFFICHEES = 8
+
+/**
+ * Les huit dernières semaines de la période, semaines vides comprises :
+ * sessions, minutes et temps moyen par session (en minutes).
+ */
+export function serieHebdomadaire(statistiques) {
+  const parSemaine = new Map(statistiques.par_semaine.map((ligne) => [ligne.semaine, ligne]))
+  const derniere = lundiDe(statistiques.periode.au)
+  return Array.from({ length: SEMAINES_AFFICHEES }, (_, rang) => {
+    const semaine = decalerJours(derniere, 7 * (rang - SEMAINES_AFFICHEES + 1))
+    const { sessions = 0, minutes = 0 } = parSemaine.get(semaine) ?? {}
+    return { semaine, sessions, minutes, moyenne: sessions === 0 ? 0 : Math.round(minutes / sessions) }
+  })
+}
+
+/**
+ * Géométrie d'un graphique hebdomadaire : un point par semaine, de gauche à droite.
+ * @returns {{ x: number, y: number, valeur: number, semaine: string }[]}
+ */
+export function pointsHebdomadaires(serie, cle, { largeur, hauteur, marge }) {
+  const maximum = Math.max(1, ...serie.map((point) => point[cle]))
+  const pas = (largeur - 2 * marge.cote) / serie.length
+  return serie.map((point, rang) => ({
+    semaine: point.semaine,
+    valeur: point[cle],
+    x: Math.round((marge.cote + pas * (rang + 0.5)) * 10) / 10,
+    y: Math.round((marge.haut + (hauteur - marge.haut - marge.bas) * (1 - point[cle] / maximum)) * 10) / 10,
+  }))
 }

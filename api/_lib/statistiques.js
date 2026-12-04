@@ -1,5 +1,6 @@
 // Calcul des statistiques de GET /api/statistiques (docs/api.md), à partir des
 // sessions lues en base. Fonction pure : aucun accès réseau.
+import { lundiDe } from '../../partage/semaine.js'
 import { COMPTEURS } from '../../partage/session.js'
 
 const CLES_COMPTEURS = Object.keys(COMPTEURS)
@@ -19,13 +20,6 @@ function cumulerMois(groupes, mois, minutes) {
   const entree = { mois, sessions: 1, minutes }
   groupes.set(mois, entree)
   return entree
-}
-
-/** « 2026-12-03 » (un jeudi) → « 2026-11-30 », le lundi de sa semaine. */
-export function lundiDe(date) {
-  const jour = new Date(`${date}T00:00:00Z`)
-  jour.setUTCDate(jour.getUTCDate() - ((jour.getUTCDay() + 6) % 7))
-  return jour.toISOString().slice(0, 10)
 }
 
 function cumulerSemaine(groupes, semaine, minutes) {

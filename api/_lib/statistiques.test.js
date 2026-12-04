@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { calculerStatistiques, lundiDe } from './statistiques.js'
+import { decalerJours, lundiDe } from '../../partage/semaine.js'
+import { calculerStatistiques } from './statistiques.js'
 
 const PERIODE = { du: '2026-01-01', au: '2026-12-04', ville: null }
 
@@ -164,5 +165,7 @@ describe('calculerStatistiques', () => {
     expect(lundiDe('2026-11-30')).toBe('2026-11-30')
     expect(lundiDe('2026-12-06')).toBe('2026-11-30')
     expect(lundiDe('2027-01-01')).toBe('2026-12-28')
+    expect(decalerJours('2026-12-03', -7)).toBe('2026-11-26')
+    expect(decalerJours('2026-12-31', 1)).toBe('2027-01-01')
   })
 })
