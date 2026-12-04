@@ -400,6 +400,15 @@ export const TEXTES = {
     texte: 'Ta première vague t’attend : démarre une session et elle apparaîtra ici.',
     bouton: 'Note ta première session',
   },
+  eau: {
+    titre: 'Qualité de l’eau',
+    badge: 'Surfrider',
+    intro: 'Signale ce que tu observes sur le spot pour protéger l’océan.',
+    resume: '{nombre} relevé(s) récent(s) sur ce spot',
+    signaler: 'Signaler ce que je vois',
+    derniers: 'Derniers relevés',
+    derniers_aide: 'Les 10 plus récents, envoyés par les surfeurs.',
+  },
   aide: {
     titre: 'Besoin d’aide ?',
     texte: 'Scanne ce code pour retrouver Woovy sur ton téléphone.',

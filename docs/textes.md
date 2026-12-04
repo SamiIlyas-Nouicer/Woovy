@@ -576,6 +576,18 @@ L'accroche de l'écran d'ouverture reste `appli.accroche`.
 | `webcam.indisponible` | La webcam ne répond pas pour le moment. |
 | `details.titre` | Plus de détails (facultatif) |
 
+## Qualité de l'eau (écran)
+
+| Clé | Texte |
+|---|---|
+| `eau.titre` | Qualité de l’eau |
+| `eau.badge` | Surfrider |
+| `eau.intro` | Signale ce que tu observes sur le spot pour protéger l’océan. |
+| `eau.resume` | {nombre} relevé(s) récent(s) sur ce spot |
+| `eau.signaler` | Signaler ce que je vois |
+| `eau.derniers` | Derniers relevés |
+| `eau.derniers_aide` | Les 10 plus récents, envoyés par les surfeurs. |
+
 ## Raconte ta session
 
 En haut de Ma session. Le surfeur raconte sa session en quelques mots, à la voix

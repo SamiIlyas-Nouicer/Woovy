@@ -1521,6 +1521,32 @@ a.bouton {
   gap: 0.5rem;
 }
 
+/* Écran « Qualité de l'eau » et son badge sur Conditions. */
+.badge-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  color: var(--couleur-texte);
+  text-decoration: none;
+  background: var(--couleur-secondaire);
+}
+
+.eau-resume {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 var(--espace);
+  padding: 0.75rem;
+  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
+  border: 1px solid var(--couleur-secondaire);
+  border-radius: calc(var(--rayon) * 1.5);
+}
+
+.eau-resume strong {
+  display: block;
+}
+
 /* Responsive : mobile d'abord, mise en page large à partir de 900 px. */
 @media (min-width: 56.25em) {
   :root {
