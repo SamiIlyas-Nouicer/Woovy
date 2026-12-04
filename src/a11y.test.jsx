@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
+import Ouverture from './composants/Ouverture.jsx'
 import Aide from './ecrans/Aide.jsx'
 import Conditions from './ecrans/Conditions.jsx'
 import EspaceSurfrider from './ecrans/EspaceSurfrider.jsx'
@@ -320,6 +321,18 @@ describe('Accessibilité (a11y)', () => {
     expect(image).toHaveAttribute('width', '240')
     expect(image).toHaveAttribute('height', '240')
     expect(image).toHaveAttribute('loading', 'lazy')
+  })
+
+  it('place le focus sur le bouton Passer et gère Échap sur Ouverture', () => {
+    const onFin = vi.fn()
+    render(<Ouverture onFin={onFin} />)
+
+    const bouton = screen.getByRole('button', { name: 'Passer' })
+    expect(bouton).toHaveFocus()
+    expect(screen.getByRole('img', { name: 'Woovy' })).toBeInTheDocument()
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(onFin).toHaveBeenCalledTimes(1)
   })
 
   it('expose les repères ARIA principaux et le lien d’évitement sur App', async () => {
