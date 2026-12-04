@@ -73,12 +73,57 @@ Schéma SQL complet dans [`docs/base-de-donnees.md`](docs/base-de-donnees.md) et
 
 ---
 
+## Ce que fait Woovy
+
+**Pour le surfeur, avant la session** (`#/conditions`)
+- Houle, période, vent, eau, air et courbe des marées du spot choisi (Open-Meteo, sans clé).
+- Les douze prochaines heures en bande défilante, chacune notée sur 5, et le « meilleur créneau » (`partage/qualite-surf.js` : houle, période, vent de terre ou de mer selon l'orientation du spot, marée). C'est une indication calculée par des règles simples, pas une prévision officielle.
+- Première et dernière lumière, rappel « crème solaire minérale » quand l'indice UV dépasse 3, combinaison conseillée selon la température de l'eau.
+- Alerte « eau après la pluie » au-dessus de 10 mm en 48 heures (seuil indicatif choisi par l'équipe), avec un lien vers la qualité de l'eau.
+- Spots favoris en tête de liste, bouton « Spot le plus proche » (la position reste dans le téléphone).
+
+**Pendant** (`#/session`)
+- Session notée en 30 secondes : durée en un geste, qualité de l'eau en pastilles, le reste de la fiche Surfrider sous « Plus de détails ».
+- « Dicter ma session » : un récit en quelques mots remplit le formulaire (IA si une clé est configurée, règles simples sinon).
+
+**Après** (`#/carnet`)
+- Bilan sur douze mois, semaines d'affilée, total du mois, plus longue session, spot favori, graphique des huit dernières semaines.
+- « Partager ma session » (carte image) et « Exporter mes sessions » (CSV).
+
+**Son matériel** (`#/materiel`) : voir la section Decathlon ci-dessous.
+
+**Pour Surfrider** (`#/surfrider` et `#/eau`)
+- Chiffres clés, carte des spots, sessions par semaine, temps moyen, derniers signalements, filtres par spot et par période.
+- Export CSV qui reprend les filtres choisis (séparateur `;`, BOM, formules neutralisées).
+
+## Défi Decathlon : les quatre niveaux et où les voir
+
+Tout se passe dans l'onglet **Mon matériel** (`#/materiel`). Détails dans [`docs/decathlon.md`](docs/decathlon.md).
+
+| Niveau | Ce qui est fait | Où le voir |
+|---|---|---|
+| 1 | Page produit qui change de gabarit d'après les données (`lot`, `technique`, `simple`), jamais d'après le nom | Ouvrir les chaussettes puis le vélo : l'étiquette du gabarit et l'ordre des sections changent |
+| 2 | Guide des tailles, accessoires selon les conditions du spot, Seconde Vie et réparabilité | Sections du même nom dans la fiche des chaussettes et du vélo |
+| 3 | Lecture épurée, taille du texte, résumé lu à voix haute | Barre d'icônes sous la photo du produit |
+| 4 | Conseil Débutant / Expert (IA si une clé est configurée, sinon règles ou texte fourni par la fiche) et avis triés | « Conseil pour ton niveau » et « Avis clients » |
+
+Le catalogue contient deux produits fournis par Decathlon (chaussettes, vélo) et deux **fiches de démonstration** écrites par l'équipe (combinaison, crème solaire, marque « DÉMO OCÉAN »), signalées à l'écran par « Produit et avis de démonstration » et illustrées par un dessin, sans photo. Tous les avis affichés sont des avis de démonstration.
+
+## Améliorations prévues
+
+- Webcam du spot : la route `GET /api/webcam` (Windy) est écrite et testée avec des réponses simulées, mais n'a pas été essayée avec une vraie clé.
+- Coefficient de marée : Open-Meteo ne le fournit pas ; la courbe est une estimation du niveau de la mer.
+- Note du créneau et orientation des spots : règles et valeurs approximatives, à affiner avec des surfeurs.
+- Mode hors ligne complet : non fait (le site est installable, mais il faut du réseau).
+
+---
+
 ## Les 5 défis relevés
 
 | Défi | Ce qui est livré | Documentation |
 |---|---|---|
 | **Toyota TPS** | Quality Gate SonarCloud vert, 100 % de couverture sur le code applicatif, 0 vulnérabilité Trivy / `npm audit`, commits réguliers, vérification PR avant merge | `.github/workflows/verif-pr.yml` |
-| **Decathlon** | Page `#/materiel` caméléon (niveaux 1, 2 et 3 : gabarits dynamiques, guide des tailles, accessoires météo, Seconde Vie, lecture épurée + synthèse vocale) + `POST /api/conseil` IA/règles | [`docs/decathlon.md`](docs/decathlon.md) |
+| **Decathlon** | Page `#/materiel` caméléon (niveaux 1 à 4 : gabarits dynamiques, guide des tailles, accessoires météo, Seconde Vie, lecture épurée + synthèse vocale, conseil par niveau `POST /api/conseil` IA/règles, avis triés), vitrine avec deux fiches de démonstration pour surfer | [`docs/decathlon.md`](docs/decathlon.md) |
 | **Brandak** | Pack de 5 visuels cohérents + détournement « carte de session à partager » + thème par variables CSS | [`docs/brandak.md`](docs/brandak.md) |
 | **Red Bull (< 300 Mo)** | Découpage `React.lazy`, Leaflet isolé/détruit, SVG maison, socle JS initial ~75,2 Ko gzip, écran dédié `#/legerete` | [`docs/memoire.md`](docs/memoire.md) |
 | **Salvia dev** | Skill `.claude/skills/greenskill-analyser/SKILL.md` appliqué en 3 passes sur Woovy et sur le projet open source MiniSearch `v7.2.0` (patch reproductible + bilan tokens vs gains) | [`greenskill/RAPPORT.md`](greenskill/RAPPORT.md) |
