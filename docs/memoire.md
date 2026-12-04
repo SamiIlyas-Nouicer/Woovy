@@ -4,9 +4,9 @@ Ce document recense les mesures de poids du build et d'empreinte mémoire de
 **Woovy**, face à la limite de **300 Mo** fixée par le défi Red Bull.
 
 > Règle de rigueur : aucun chiffre n'est inventé. Les tailles de bundles sont
-> mesurées directement sur `npm run build` ; la colonne « Mémoire Chrome » est
-> à renseigner depuis le gestionnaire de tâches Chrome (`Maj+Échap`) sur le site
-> déployé (étapes `t053` puis mesure finale `t082`).
+> mesurées directement sur `npm run build` ; la colonne « Mémoire mesurée en ligne » reprend le tas JavaScript réservé
+> relevé sur le site déployé (section 1 bis). Ce n'est pas la valeur du
+> gestionnaire de tâches Chrome (`Maj+Échap`), qui n'a pas été relevée.
 
 ---
 
@@ -22,14 +22,14 @@ Ce document recense les mesures de poids du build et d'empreinte mémoire de
 
 ### Détail par écran (découpage `React.lazy`)
 
-| Écran | Chunk(s) chargé(s) à la demande | Taille brute | Taille gzip | Mémoire Chrome (`Maj+Échap`) | Part des 300 Mo |
+| Écran | Chunk(s) chargé(s) à la demande | Taille brute | Taille gzip | Mémoire mesurée en ligne (tas JS réservé) | Part des 300 Mo |
 |---|---|---:|---:|---:|---:|
-| Ma session | `MaSession.js` + `formulaire.js` | 11,96 Ko | 4,82 Ko | Non mesuré | — |
-| Espace Surfrider | `EspaceSurfrider.js` + `GraphiqueExposition.js` + `CarteSpots.js` + `CarteSpots.css` | 172,75 Ko | 53,05 Ko | Non mesuré | — |
-| Conditions | `Conditions.js` + `charger.js` | 4,47 Ko | 2,11 Ko | Non mesuré | — |
-| Mon carnet | `MonCarnet.js` | 4,80 Ko | 1,89 Ko | Non mesuré | — |
-| Mon matériel | `MonMateriel.js` | 34,78 Ko | 11,79 Ko | Non mesuré | — |
-| Légèreté | `Legerete.js` | 5,09 Ko | 1,92 Ko | Non mesuré | — |
+| Ma session | `MaSession.js` + `formulaire.js` | 11,96 Ko | 4,82 Ko | 4,6 Mo | 1,5 % |
+| Espace Surfrider | `EspaceSurfrider.js` + `GraphiqueExposition.js` + `CarteSpots.js` + `CarteSpots.css` | 172,75 Ko | 53,05 Ko | 6,0 Mo | 2,0 % |
+| Conditions | `Conditions.js` + `charger.js` | 4,47 Ko | 2,11 Ko | 4,3 Mo | 1,4 % |
+| Mon carnet | `MonCarnet.js` | 4,80 Ko | 1,89 Ko | 4,6 Mo | 1,5 % |
+| Mon matériel | `MonMateriel.js` | 34,78 Ko | 11,79 Ko | 4,9 Mo | 1,6 % |
+| Légèreté | `Legerete.js` | 5,09 Ko | 1,92 Ko | 6,3 Mo | 2,1 % |
 
 ---
 
@@ -40,7 +40,8 @@ dans un navigateur Chromium, largeur 390 px, avec `performance.memory`
 après 3,5 s sur chaque écran, parcourus à la suite dans le même onglet.
 C'est le **tas JavaScript** de la page, pas l'empreinte complète de l'onglet
 du gestionnaire de tâches (qui ajoute le rendu, les images et le processus) :
-la colonne « Mémoire Chrome » ci-dessus reste à relever avec `Maj+Échap`.
+cette empreinte complète (`Maj+Échap`) n'a pas été relevée. Le tableau
+ci-dessus reprend le tas JS réservé de chaque écran.
 
 | Écran | Tas JS utilisé | Tas JS réservé |
 |---|---:|---:|
