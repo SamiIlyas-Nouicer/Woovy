@@ -9,6 +9,7 @@ import Legerete from './ecrans/Legerete.jsx'
 import MaSession from './ecrans/MaSession.jsx'
 import MonCarnet from './ecrans/MonCarnet.jsx'
 import MonMateriel from './ecrans/MonMateriel.jsx'
+import QualiteEau from './ecrans/QualiteEau.jsx'
 
 vi.mock('./ecrans/surfrider/CarteSpots.jsx', () => ({
   default: () => <div role="region" aria-label="Carte des spots fréquentés" />,
@@ -279,6 +280,35 @@ describe('Accessibilité (a11y)', () => {
 
     verifierHierarchieTitres(container)
     verifierTableaux(container)
+  })
+
+  it('respecte la hiérarchie de titres et les liens accessibles sur Qualité de l’eau', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          signalements: [
+            {
+              id: 's1',
+              spot: 'La Gravière',
+              ville: 'Hossegor',
+              date_session: '2026-12-04',
+              pollutions: ['dechets'],
+              symptomes: [],
+              observations: 'Bouteilles sur la plage',
+            },
+          ],
+        }),
+      }),
+    )
+
+    const { container } = render(<QualiteEau />)
+    await screen.findByRole('heading', { level: 2, name: 'Derniers relevés' })
+
+    verifierHierarchieTitres(container)
+    expect(screen.getByRole('link', { name: 'Signaler ce que je vois' })).toHaveAttribute('href', '#/session?eau')
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('expose les repères ARIA principaux et le lien d’évitement sur App', async () => {
