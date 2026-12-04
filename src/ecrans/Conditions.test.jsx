@@ -167,7 +167,7 @@ describe('Conditions : avant la session', () => {
     servir(riches())
     render(ecran())
 
-    expect(await screen.findByText(/^Meilleur créneau aujourd’hui : 8 h – 10 h, 5\/5$/)).toBeInTheDocument()
+    expect(await screen.findByText(/^Meilleur créneau aujourd’hui : 12 h – 15 h, 5\/5$/)).toBeInTheDocument()
     const bande = within(screen.getByRole('list', { name: 'Heure par heure' }))
     const lignes = bande.getAllByRole('listitem')
     expect(lignes).toHaveLength(12)

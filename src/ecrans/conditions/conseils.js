@@ -45,11 +45,12 @@ export function bandeHoraire(heures, orientation) {
   }))
 }
 
-/** Meilleur créneau prêt à afficher : { debut: « 8 h », fin: « 10 h », note }, ou null. */
+
+/** Meilleur créneau prêt à afficher : { debut: « 8 h », fin: « 10 h », note: « 4,5 » }, ou null. */
 export function creneauAffiche(heures, orientation) {
   const creneau = meilleurCreneau(heures, orientation)
-  return creneau && { debut: formaterHeure(creneau.debut), fin: formaterHeure(creneau.fin), note: creneau.note }
+  return creneau && { debut: formaterHeure(creneau.debut), fin: formaterHeure(creneau.fin), note: noteEnTexte(creneau.note) }
 }
 
-/** « ★★★☆☆ » pour une note sur 5. */
-export const etoiles = (note) => '★'.repeat(note) + '☆'.repeat(5 - note)
+/** 3.5 → « 3,5 », pour le libellé lu des étoiles. */
+export const noteEnTexte = (note) => String(note).replace('.', ',')

@@ -22,9 +22,7 @@ afterEach(() => {
 
 const titresDesSections = () => [...document.querySelectorAll('.materiel-fiche-produit h3')].map((titre) => titre.textContent)
 const choisir = (nom) => fireEvent.click(screen.getByRole('radio', { name: nom }))
-const voirLeVelo = () => act(async () => {
-  fireEvent.click(screen.getByRole('button', { name: /Vélo gravel SRAM/ }))
-})
+const voirLeVelo = () => fireEvent.click(screen.getByRole('button', { name: /Vélo gravel SRAM/ }))
 const fiche = () => within(document.querySelector('.materiel-fiche-produit'))
 const groupe = (nom) => within(screen.getByRole('group', { name: nom }))
 const conseil = () => within(screen.getByRole('heading', { name: 'Conseil pour ton niveau' }).closest('section'))
@@ -37,8 +35,8 @@ const repondreAuConseil = (repondre) => {
 }
 
 describe('Mon matériel : produit vendu par lot', () => {
-  it('présente le premier produit avec le gabarit « lot »', async () => {
-    await ouvrir()
+  it('présente le premier produit avec le gabarit « lot »', () => {
+    render(<MonMateriel />)
 
     expect(screen.getByRole('heading', { level: 2, name: 'Chaussettes de sport hautes rs 100' })).toBeInTheDocument()
     expect(fiche().getByText('L’essentiel, vendu par lot')).toBeInTheDocument()
@@ -59,8 +57,8 @@ describe('Mon matériel : produit vendu par lot', () => {
     ])
   })
 
-  it('propose les couleurs et choisit la première disponible, avec le prix du lot', async () => {
-    await ouvrir()
+  it('propose les couleurs et choisit la première disponible, avec le prix du lot', () => {
+    render(<MonMateriel />)
 
     const couleurs = groupe('Couleur')
     expect(couleurs.getAllByRole('radio')).toHaveLength(4)
@@ -72,8 +70,8 @@ describe('Mon matériel : produit vendu par lot', () => {
     expect(screen.getByText('En stock en ligne')).toBeInTheDocument()
   })
 
-  it('met à jour le prix et la taille quand la couleur change', async () => {
-    await ouvrir()
+  it('met à jour le prix et la taille quand la couleur change', () => {
+    render(<MonMateriel />)
     choisir('43/46 (indisponible)')
     expect(screen.getByText('Indisponible en ligne')).toBeInTheDocument()
 
@@ -88,8 +86,8 @@ describe('Mon matériel : produit vendu par lot', () => {
     expect(screen.getByText('En stock en ligne')).toBeInTheDocument()
   })
 
-  it('détaille l’impact carbone et la garantie', async () => {
-    await ouvrir()
+  it('détaille l’impact carbone et la garantie', () => {
+    render(<MonMateriel />)
 
     const impact = within(screen.getByRole('heading', { name: 'Impact carbone' }).closest('section'))
     expect(impact.getByText('1,45 kg CO₂e')).toBeInTheDocument()
@@ -99,10 +97,10 @@ describe('Mon matériel : produit vendu par lot', () => {
 })
 
 describe('Mon matériel : produit technique', () => {
-  it('change de gabarit, de sections et de discours pour l’autre produit', async () => {
-    await ouvrir()
+  it('change de gabarit, de sections et de discours pour l’autre produit', () => {
+    render(<MonMateriel />)
 
-    await voirLeVelo()
+    voirLeVelo()
 
     expect(screen.getByRole('heading', { level: 2, name: 'Vélo gravel SRAM Apex 1x12v, GRVL AF Beige' })).toBeInTheDocument()
     expect(fiche().getByText('Fiche technique')).toBeInTheDocument()
@@ -124,9 +122,9 @@ describe('Mon matériel : produit technique', () => {
     expect(screen.queryByRole('group', { name: 'Couleur' })).not.toBeInTheDocument()
   })
 
-  it('affiche la remise, les composants repliés et la notice', async () => {
-    await ouvrir()
-    await voirLeVelo()
+  it('affiche la remise, les composants repliés et la notice', () => {
+    render(<MonMateriel />)
+    voirLeVelo()
 
     expect(fiche().getByText(/^1\s149,99\s€$/).parentElement).toHaveTextContent(/−15 % \(au lieu de 1\s349,99\s€\)/)
     expect(screen.queryByText(/^Lot de/)).not.toBeInTheDocument()
@@ -138,9 +136,9 @@ describe('Mon matériel : produit technique', () => {
     expect(screen.getByText(/Garantie : 2 an\(s\)\. Garantie à vie pour le cadre/)).toBeInTheDocument()
   })
 
-  it('montre la disponibilité par taille et repère la taille choisie', async () => {
-    await ouvrir()
-    await voirLeVelo()
+  it('montre la disponibilité par taille et repère la taille choisie', () => {
+    render(<MonMateriel />)
+    voirLeVelo()
 
     const lignes = within(screen.getByRole('table')).getAllByRole('row').slice(1)
     expect(lignes).toHaveLength(6)
@@ -154,8 +152,8 @@ describe('Mon matériel : produit technique', () => {
     expect(lignes[0]).not.toHaveAttribute('aria-current')
   })
 
-  it('renvoie vers la fiche du produit sur decathlon.fr', async () => {
-    await ouvrir()
+  it('renvoie vers la fiche du produit sur decathlon.fr', () => {
+    render(<MonMateriel />)
 
     expect(screen.getByRole('link', { name: 'Voir le produit sur decathlon.fr' })).toHaveAttribute(
       'href',
@@ -167,8 +165,8 @@ describe('Mon matériel : produit technique', () => {
 describe('Mon matériel : guide des tailles', () => {
   const mesurer = (libelle, valeur) => fireEvent.change(screen.getByLabelText(libelle), { target: { value: valeur } })
 
-  it('donne la pointure des chaussettes et la reporte dans « Mon choix »', async () => {
-    await ouvrir()
+  it('donne la pointure des chaussettes et la reporte dans « Mon choix »', () => {
+    render(<MonMateriel />)
 
     expect(screen.getByText('D’après la fiche Decathlon : de 35 à 46.')).toBeInTheDocument()
     mesurer('Ta pointure', '41')
@@ -181,8 +179,8 @@ describe('Mon matériel : guide des tailles', () => {
     expect(screen.getByText('C’est déjà la taille choisie dans « Mon choix ».')).toBeInTheDocument()
   })
 
-  it('signale une taille conseillée en rupture pour la couleur choisie', async () => {
-    await ouvrir()
+  it('signale une taille conseillée en rupture pour la couleur choisie', () => {
+    render(<MonMateriel />)
     mesurer('Ta pointure', '44')
 
     expect(screen.getByText('Taille conseillée : 43/46')).toBeInTheDocument()
@@ -190,16 +188,16 @@ describe('Mon matériel : guide des tailles', () => {
     expect(screen.getByText('Disponible dans 1 magasin(s) pour l’essayer.')).toBeInTheDocument()
   })
 
-  it('le dit quand aucune taille ne correspond', async () => {
-    await ouvrir()
+  it('le dit quand aucune taille ne correspond', () => {
+    render(<MonMateriel />)
     mesurer('Ta pointure', '52')
 
     expect(screen.getByText('Aucune taille de ce produit ne te correspond. Demande conseil en magasin.')).toBeInTheDocument()
   })
 
-  it('lit les plages en cm du vélo et conseille la plus petite entre deux tailles', async () => {
-    await ouvrir()
-    await voirLeVelo()
+  it('lit les plages en cm du vélo et conseille la plus petite entre deux tailles', () => {
+    render(<MonMateriel />)
+    voirLeVelo()
 
     expect(screen.getByText(/« Si vous êtes entre 2 tailles, en prenant la plus petite/)).toBeInTheDocument()
     mesurer('Ta taille (en cm)', '165')
@@ -220,8 +218,8 @@ describe('Mon matériel : accessoires pour le spot', () => {
   const accessoires = () => within(screen.getByRole('heading', { name: 'Accessoires pour ton spot' }).closest('section'))
 
   it('adapte les accessoires du vélo aux conditions du spot retenu', async () => {
-    await ouvrir()
-    await voirLeVelo()
+    render(<MonMateriel />)
+    voirLeVelo()
 
     expect(await accessoires().findByText('Garde-boue')).toBeInTheDocument()
     expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/^\/api\/conditions\?latitude=/), { method: 'GET' })
@@ -265,8 +263,8 @@ describe('Mon matériel : accessoires pour le spot', () => {
 describe('Mon matériel : Seconde Vie et réparabilité', () => {
   const secondeVie = () => within(screen.getByRole('heading', { name: 'Seconde Vie et réparabilité' }).closest('section'))
 
-  it('calcule l’indice des chaussettes et leur poids carbone par année', async () => {
-    await ouvrir()
+  it('calcule l’indice des chaussettes et leur poids carbone par année', () => {
+    render(<MonMateriel />)
 
     expect(secondeVie().getByText('Indice de durabilité Woovy : 2 critères sur 5')).toBeInTheDocument()
     expect(secondeVie().getByText(/pas l’indice officiel/)).toBeInTheDocument()
@@ -274,9 +272,9 @@ describe('Mon matériel : Seconde Vie et réparabilité', () => {
     expect(secondeVie().getByText('Ne dépasse pas 40 °C au lavage, comme l’indique l’étiquette.')).toBeInTheDocument()
   })
 
-  it('donne au vélo tous les critères et ses gestes d’entretien', async () => {
-    await ouvrir()
-    await voirLeVelo()
+  it('donne au vélo tous les critères et ses gestes d’entretien', () => {
+    render(<MonMateriel />)
+    voirLeVelo()
 
     expect(secondeVie().getByText('Indice de durabilité Woovy : 5 critères sur 5')).toBeInTheDocument()
     expect(secondeVie().getByText('Rince à l’eau douce après chaque sortie en bord de mer.')).toBeInTheDocument()
@@ -306,8 +304,8 @@ describe('Mon matériel : Seconde Vie et réparabilité', () => {
 describe('Mon matériel : confort de lecture', () => {
   const barre = () => within(screen.getByRole('group', { name: 'Confort de lecture' }))
 
-  it('passe en lecture épurée et le retient pour la prochaine visite', async () => {
-    const { unmount } = await ouvrir()
+  it('passe en lecture épurée et le retient pour la prochaine visite', () => {
+    const { unmount } = render(<MonMateriel />)
     const epuree = barre().getByRole('button', { name: 'Lecture épurée' })
     expect(epuree).toHaveAttribute('aria-pressed', 'false')
 
@@ -319,21 +317,21 @@ describe('Mon matériel : confort de lecture', () => {
     expect(screen.queryByText(/Après la session/)).not.toBeInTheDocument()
 
     unmount()
-    await ouvrir()
+    render(<MonMateriel />)
     expect(barre().getByRole('button', { name: 'Lecture épurée' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  it('ne garde que trois points forts en lecture épurée, pour chaque produit', async () => {
-    await ouvrir()
+  it('ne garde que trois points forts en lecture épurée, pour chaque produit', () => {
+    render(<MonMateriel />)
     fireEvent.click(barre().getByRole('button', { name: 'Lecture épurée' }))
-    await voirLeVelo()
+    voirLeVelo()
 
     const atouts = screen.getByRole('heading', { name: 'Points forts' }).closest('section')
     expect(within(atouts).getAllByRole('listitem')).toHaveLength(3)
   })
 
-  it('agrandit et réduit le texte entre 100 et 150 %', async () => {
-    await ouvrir()
+  it('agrandit et réduit le texte entre 100 et 150 %', () => {
+    render(<MonMateriel />)
     const reduire = barre().getByRole('button', { name: 'Réduire le texte' })
     const agrandir = barre().getByRole('button', { name: 'Agrandir le texte' })
     const fiche = screen.getByRole('article')
@@ -349,8 +347,8 @@ describe('Mon matériel : confort de lecture', () => {
     expect(fiche.style.fontSize).toBe('125%')
   })
 
-  it('n’affiche pas la lecture à voix haute sans synthèse vocale', async () => {
-    await ouvrir()
+  it('n’affiche pas la lecture à voix haute sans synthèse vocale', () => {
+    render(<MonMateriel />)
 
     expect(barre().queryByRole('button', { name: 'Écouter le résumé' })).not.toBeInTheDocument()
   })
@@ -370,8 +368,8 @@ describe('Mon matériel : confort de lecture', () => {
       )
     })
 
-    it('lit le résumé en français, puis s’arrête à la demande', async () => {
-      await ouvrir()
+    it('lit le résumé en français, puis s’arrête à la demande', () => {
+      render(<MonMateriel />)
 
       fireEvent.click(barre().getByRole('button', { name: 'Écouter le résumé' }))
 
@@ -383,8 +381,8 @@ describe('Mon matériel : confort de lecture', () => {
       expect(barre().getByRole('button', { name: 'Écouter le résumé' })).toBeInTheDocument()
     })
 
-    it('revient au bouton « Écouter » à la fin ou en cas d’erreur, et se tait quand on quitte la page', async () => {
-      const { unmount } = await ouvrir()
+    it('revient au bouton « Écouter » à la fin ou en cas d’erreur, et se tait quand on quitte la page', () => {
+      const { unmount } = render(<MonMateriel />)
       const ecouter = () => fireEvent.click(barre().getByRole('button', { name: 'Écouter le résumé' }))
 
       ecouter()
@@ -412,8 +410,8 @@ describe('Mon matériel : confort de lecture', () => {
 })
 
 describe('Mon matériel : conseil selon le niveau', () => {
-  it('invite à choisir un niveau, sans rien demander à l’API', async () => {
-    await ouvrir()
+  it('invite à choisir un niveau, sans rien demander à l’API', () => {
+    render(<MonMateriel />)
 
     expect(conseil().getByRole('radio', { name: 'Débutant' })).not.toBeChecked()
     expect(conseil().getByRole('radio', { name: 'Expert' })).not.toBeChecked()
@@ -451,7 +449,7 @@ describe('Mon matériel : conseil selon le niveau', () => {
     expect(conseil().getByText('Conseil du moteur de règles')).toBeInTheDocument()
     expect(localStorage.getItem('woovy-niveau')).toBe('expert')
 
-    await voirLeVelo()
+    voirLeVelo()
     expect(await conseil().findByText(`Conseil expert pour ${CATALOGUE[1].id}.`)).toBeInTheDocument()
 
     unmount()
@@ -487,8 +485,8 @@ describe('Mon matériel : avis clients', () => {
   const ordre = () => within(avis().getByRole('list', { name: 'Avis classés' })).getAllByRole('listitem')
   const choisirTri = (nom) => fireEvent.click(avis().getByRole('radio', { name: nom }))
 
-  it('signale des avis de démonstration et les thèmes qui reviennent', async () => {
-    await ouvrir()
+  it('signale des avis de démonstration et les thèmes qui reviennent', () => {
+    render(<MonMateriel />)
 
     expect(avis().getByText(/^Avis de démonstration, rédigés par l’équipe Woovy/)).toBeInTheDocument()
     expect(avis().getByRole('heading', { level: 4, name: 'Ce qui revient le plus' })).toBeInTheDocument()
@@ -496,8 +494,8 @@ describe('Mon matériel : avis clients', () => {
     expect(ordre()).toHaveLength(6)
   })
 
-  it('montre les plus récents sans niveau choisi, et invite à choisir un niveau', async () => {
-    await ouvrir()
+  it('montre les plus récents sans niveau choisi, et invite à choisir un niveau', () => {
+    render(<MonMateriel />)
 
     expect(avis().getByRole('radio', { name: 'Pour mon niveau' })).toBeDisabled()
     expect(avis().getByRole('radio', { name: 'Plus récents' })).toBeChecked()
@@ -535,8 +533,8 @@ describe('Mon matériel : avis clients', () => {
     expect(ordre()[0]).toHaveTextContent('Tige haute appréciable')
   })
 
-  it('n’apparaît pas en lecture épurée', async () => {
-    await ouvrir()
+  it('n’apparaît pas en lecture épurée', () => {
+    render(<MonMateriel />)
     fireEvent.click(screen.getByRole('button', { name: 'Lecture épurée' }))
 
     expect(screen.queryByRole('heading', { name: 'Avis clients' })).not.toBeInTheDocument()
@@ -616,15 +614,15 @@ describe('Mon matériel : vitrine et galerie', () => {
   it('ouvre la fiche sous la vitrine d’un clic, sans changer de page', () => {
     render(<MonMateriel />)
 
-    await voirLeVelo()
+    voirLeVelo()
 
     expect(screen.getByRole('button', { name: /Vélo gravel SRAM/ })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: /Chaussettes de sport/ })).toHaveAttribute('aria-pressed', 'false')
     expect(screen.getByRole('link', { name: 'Voir le produit sur decathlon.fr' })).toHaveAttribute('href', expect.stringContaining('decathlon.fr/p/velo-gravel'))
   })
 
-  it('fait défiler les photos du produit, la première sans chargement différé', async () => {
-    await ouvrir()
+  it('fait défiler les photos du produit, la première sans chargement différé', () => {
+    render(<MonMateriel />)
     const photos = within(screen.getByRole('list', { name: 'Photos du produit' }))
     const grande = () => document.querySelector('.galerie > img')
     const premiere = grande().getAttribute('src')
@@ -638,8 +636,8 @@ describe('Mon matériel : vitrine et galerie', () => {
     expect(photos.getByRole('button', { name: 'Photo 2 sur 4' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  it('range les outils de lecture en icônes sous la photo, et le conseil dans la colonne des infos', async () => {
-    const { container } = await ouvrir()
+  it('range les outils de lecture en icônes sous la photo, et le conseil dans la colonne des infos', () => {
+    const { container } = render(<MonMateriel />)
 
     const barre = container.querySelector('.fiche-photo [role="group"]')
     expect(barre).toHaveAccessibleName('Confort de lecture')

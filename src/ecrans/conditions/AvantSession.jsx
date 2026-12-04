@@ -1,7 +1,7 @@
 import Icone from '../../composants/Icone.jsx'
 import { hashDe } from '../../navigation.js'
 import { TEXTES, remplir } from '../../textes.js'
-import { PRODUIT_COMBINAISON, PRODUIT_CREME, SEUIL_PLUIE_MM, SEUIL_UV, bandeHoraire, combinaisonPour, creneauAffiche, etoiles, formaterHeureMinute } from './conseils.js'
+import { PRODUIT_COMBINAISON, PRODUIT_CREME, SEUIL_PLUIE_MM, SEUIL_UV, bandeHoraire, combinaisonPour, creneauAffiche, formaterHeureMinute, noteEnTexte } from './conseils.js'
 
 const T = TEXTES.conditions
 
@@ -10,8 +10,9 @@ function Heure({ heure, actuelle }) {
     <li aria-current={actuelle ? 'time' : undefined}>
       <span className="bande-heure">{actuelle ? T.maintenant : heure.heure}</span>
       {heure.note !== null && (
-        <span className="bande-etoiles" role="img" aria-label={remplir(T.note, heure)}>
-          {etoiles(heure.note)}
+        // Cinq étoiles sur une ligne, remplies en jaune jusqu'à la note (demi-étoiles comprises).
+        <span className="bande-etoiles" role="img" aria-label={remplir(T.note, { note: noteEnTexte(heure.note) })} style={{ '--note': heure.note }}>
+          ★★★★★
         </span>
       )}
       <span>{`${heure.houle} · ${heure.periode}`}</span>
