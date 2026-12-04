@@ -46,6 +46,7 @@ viennent de Rémi et des maquettes.
 | Clé | Texte |
 |---|---|
 | `pied.libelle` | Pied de page |
+| `pied.titre` | Plus |
 | `pied.legerete` | Légèreté et mémoire (< 300 Mo) |
 
 ## Conditions

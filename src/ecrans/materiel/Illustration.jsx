@@ -1,17 +1,21 @@
 import { TEXTES, remplir } from '../../textes.js'
 
 // Dessins simples, aux couleurs du thème, pour les produits sans photo. Choisis d'après la famille de la fiche.
-const DESSINS = {
-  Textile: [
-    'M24 10h16l14 8-5 12-7-4v28H22V26l-7 4-5-12z',
-    'M22 54h8v8h-8z',
-    'M34 54h8v8h-8z',
-  ],
+const COMBINAISON = {
+  // Combinaison intégrale : manches et jambes longues, zip dans le dos.
+  formes: ['M27 8h10l5 3 9 24-4.5 2L40 22v12l1 26h-6.5L33 38h-2l-1.5 22H23l1-26V22l-6.5 15-4.5-2 9-24z'],
+  accents: ['M32 9v17', 'M30 26h4'],
 }
-const FLACON = ['M26 8h12v8H26z', 'M22 16h20a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z']
+const TUBE = {
+  // Tube de crème : fond pincé en haut, bouchon en bas.
+  formes: ['M21 7h22l-3 41H24z', 'M27 50h10v8H27z'],
+  accents: ['M32 22a5 5 0 1 0 0.01 0z'],
+}
+const DESSINS = { Textile: COMBINAISON }
 
 /** Illustration d'un produit sans photo : ce n'est pas une photo du produit, et le texte alternatif le dit. */
 export default function Illustration({ famille, nature, taille }) {
+  const dessin = DESSINS[famille] ?? TUBE
   return (
     <svg
       className="illustration"
@@ -21,11 +25,13 @@ export default function Illustration({ famille, nature, taille }) {
       role="img"
       aria-label={remplir(TEXTES.materiel.vitrine.illustration, { nature })}
     >
-      <circle className="illustration-fond" cx="32" cy="34" r="30" />
-      {(DESSINS[famille] ?? FLACON).map((trace) => (
+      <rect className="illustration-fond" width="64" height="64" rx="10" />
+      {dessin.formes.map((trace) => (
         <path key={trace} className="illustration-trait" d={trace} />
       ))}
-      <path className="illustration-vague" d="M4 50c8-6 14 6 22 0s14 6 22 0 8 2 12 0" />
+      {dessin.accents.map((trace) => (
+        <path key={trace} className="illustration-accent" d={trace} />
+      ))}
     </svg>
   )
 }

@@ -44,6 +44,10 @@ describe('Mon carnet', () => {
     render(<MonCarnet />)
 
     expect(await screen.findByText('Entre ton pseudo pour retrouver tes sessions.')).toBeInTheDocument()
+    // L'illustration d'accueil précède le champ du pseudo tant que le carnet n'est pas ouvert.
+    const accueil = document.querySelector('.carnet-accueil')
+    expect(accueil).toHaveAttribute('alt', '')
+    expect(accueil.compareDocumentPosition(screen.getByLabelText('Pseudo')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Démarrer ma session' })).toHaveAttribute('href', '#/session')
     expect(faux).not.toHaveBeenCalled()
   })
@@ -62,6 +66,7 @@ describe('Mon carnet', () => {
     render(<MonCarnet />)
 
     const bilan = within((await screen.findByRole('heading', { name: 'Mon bilan' })).closest('section'))
+    expect(document.querySelector('.carnet-accueil')).toBeNull()
     expect(faux).toHaveBeenCalledWith('/api/sessions?pseudo=lea_40&limite=200', { method: 'GET' })
     expect(bilan.getByText('Sessions').nextElementSibling).toHaveTextContent('2')
     expect(bilan.getByText('Temps dans l’eau').nextElementSibling).toHaveTextContent('2 h 15')

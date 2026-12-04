@@ -23,6 +23,7 @@ export const TEXTES = {
   },
   pied: {
     libelle: 'Pied de page',
+    titre: 'Plus',
     legerete: 'Légèreté et mémoire (< 300 Mo)',
   },
   conditions: {

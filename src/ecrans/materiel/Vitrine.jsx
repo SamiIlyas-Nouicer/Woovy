@@ -20,11 +20,11 @@ function Carte({ carte, choisie, onChoix }) {
           {carte.prix}
           {carte.remise !== null && <span className="vitrine-remise">{` −${carte.remise} %`}</span>}
         </span>
+        {/* Une seule étiquette par carte (la marque) : la mention de démonstration est un petit texte. */}
+        {carte.demonstration && <MentionDemo />}
         <span className="vitrine-note">
           {`${carte.note.moyenne.toLocaleString('fr-FR')} ${T.note_sur} · ${carte.note.nombre.toLocaleString('fr-FR')} ${T.avis}`}
         </span>
-        <span className="materiel-gabarit">{T.gabarits[carte.gabarit]}</span>
-        {carte.demonstration && <MentionDemo />}
       </button>
     </li>
   )

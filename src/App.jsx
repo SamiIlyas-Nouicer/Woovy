@@ -64,6 +64,7 @@ export default function App() {
         </Suspense>
       </main>
       <footer className="pied" aria-label={TEXTES.pied.libelle}>
+        <h2>{TEXTES.pied.titre}</h2>
         <LienPied ecran="eau" ecranActif={ecran}>
           {TEXTES.eau.titre}
         </LienPied>

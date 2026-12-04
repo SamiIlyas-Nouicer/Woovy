@@ -1244,8 +1244,9 @@ a.bouton {
   margin-bottom: var(--espace);
   padding: var(--espace);
   text-align: center;
-  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
-  border: 2px dashed var(--couleur-primaire);
+  background: var(--couleur-eau);
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre);
   border-radius: var(--rayon);
 }
 
@@ -1831,17 +1832,17 @@ a.bouton {
 }
 
 .illustration-fond {
-  fill: color-mix(in srgb, var(--couleur-secondaire) 28%, var(--couleur-blanc));
+  fill: var(--couleur-eau);
 }
 
 .illustration-trait {
   fill: var(--couleur-primaire);
 }
 
-.illustration-vague {
-  fill: none;
+.illustration-accent {
+  fill: var(--couleur-accent);
   stroke: var(--couleur-accent);
-  stroke-width: 3;
+  stroke-width: 2;
   stroke-linecap: round;
 }
 
@@ -1857,13 +1858,8 @@ a.bouton {
 }
 
 .mention-demo {
-  display: inline-block;
-  padding: 0.125rem 0.5rem;
   font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--couleur-texte);
-  background: var(--couleur-accent);
-  border-radius: var(--rayon);
+  color: var(--couleur-texte-discret);
 }
 
 .vitrine h3 {
@@ -2077,6 +2073,32 @@ a.bouton {
   gap: 0.375rem;
 }
 
+/* Mon carnet pas encore ouvert : illustration d'accueil au-dessus du pseudo. */
+.carnet-accueil {
+  display: block;
+  margin: 0 auto 0.75rem;
+}
+
+/* Liens annexes rangés dans une carte « Plus », au lieu de liens flottants. */
+.pied {
+  width: calc(100% - 2 * var(--espace));
+  max-width: calc(var(--largeur-max) - 2 * var(--espace));
+  margin-top: var(--espace);
+  padding: 0.5rem var(--espace);
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+.pied h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
 /* Responsive : mobile d'abord, mise en page large à partir de 900 px. */
 @media (min-width: 56.25em) {
   :root {
@@ -2127,7 +2149,7 @@ a.bouton {
   }
 
   .pied {
-    margin-bottom: 0;
+    margin-bottom: var(--espace);
   }
 
   .vitrine-liste {
