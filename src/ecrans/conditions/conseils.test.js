@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { trouverProduit } from '../../../partage/produits.js'
-import { PRODUIT_COMBINAISON, PRODUIT_CREME, bandeHoraire, combinaisonPour, creneauAffiche, etoiles, formaterHeureMinute } from './conseils.js'
+import { PRODUIT_COMBINAISON, PRODUIT_CREME, bandeHoraire, combinaisonPour, creneauAffiche, formaterHeureMinute, noteEnTexte } from './conseils.js'
 
 const heure = (rang, modif = {}) => ({
   heure: `2026-12-04T${String(8 + rang).padStart(2, '0')}:00`,
@@ -29,7 +29,8 @@ describe('conseils d’avant session', () => {
   it('écrit les heures du soleil et les étoiles', () => {
     expect(formaterHeureMinute('2026-12-04T08:12')).toBe('8 h 12')
     expect(formaterHeureMinute('2026-12-04T17:05')).toBe('17 h 05')
-    expect(etoiles(4)).toBe('★★★★☆')
+    expect(noteEnTexte(3.5)).toBe('3,5')
+    expect(noteEnTexte(5)).toBe('5')
   })
 
   it('prépare douze heures au plus, avec note, houle, vent et marée', () => {
@@ -52,7 +53,7 @@ describe('conseils d’avant session', () => {
 
   it('écrit le meilleur créneau, ou rien sans donnée', () => {
     const heures = [heure(0, { vent_direction: 270, niveau_mer_m: 2 }), heure(1, { niveau_mer_m: 1 }), heure(2, { niveau_mer_m: 1.5 })]
-    expect(creneauAffiche(heures, 270)).toEqual({ debut: '9 h', fin: '10 h', note: 5 })
+    expect(creneauAffiche(heures, 270)).toEqual({ debut: '9 h', fin: '10 h', note: '4,5' })
     expect(creneauAffiche([], 270)).toBeNull()
   })
 

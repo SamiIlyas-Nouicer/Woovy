@@ -1798,8 +1798,15 @@ a.bouton {
 }
 
 .bande-etoiles {
-  color: var(--couleur-primaire-fonce);
-  letter-spacing: 0.05em;
+  font-size: 0.8125rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(90deg, var(--couleur-accent) calc(var(--note) / 5 * 100%), var(--couleur-bordure) 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* Fin contour sombre : les étoiles jaunes restent visibles sur fond blanc. */
+  -webkit-text-stroke: 0.5px var(--couleur-texte-discret);
 }
 
 .bande-vent {

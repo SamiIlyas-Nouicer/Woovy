@@ -46,22 +46,39 @@ export function noterHeure(heure, suivante, orientation) {
   return Math.min(5, Math.max(1, note))
 }
 
-/** Notes des prochaines heures, dans l'ordre. */
+const demi = (note) => Math.round(note * 2) / 2
+
+/**
+ * Notes des prochaines heures, relatives à la journée : la meilleure heure vaut 5,
+ * les autres sont en proportion, arrondies à la demi-étoile (0,5 au minimum).
+ */
 export function noterHeures(heures, orientation, nombre = HEURES_CRENEAU) {
-  return heures.slice(0, nombre).map((heure, rang) => noterHeure(heure, heures[rang + 1], orientation))
+  const brutes = heures.slice(0, nombre).map((heure, rang) => noterHeure(heure, heures[rang + 1], orientation))
+  const maximum = Math.max(0, ...brutes.filter((note) => note !== null))
+  return brutes.map((note) => (note === null ? null : Math.max(0.5, demi((note / maximum) * 5))))
 }
 
-/** Meilleur créneau des prochaines heures : { debut, fin, note }, ou null sans donnée. */
+const DUREES_CRENEAU = [3, 2]
+
+/**
+ * Meilleur créneau des prochaines heures : les 2 à 3 heures qui se suivent avec la
+ * meilleure note moyenne (à égalité, le plus long puis le plus tôt). null sans donnée.
+ * @returns {{ debut: string, fin: string, note: number } | null}
+ */
 export function meilleurCreneau(heures, orientation, nombre = HEURES_CRENEAU) {
   const notes = noterHeures(heures, orientation, nombre)
-  let debut = -1
-  for (let rang = 0; rang < notes.length; rang += 1) {
-    if (notes[rang] !== null && (debut === -1 || notes[rang] > notes[debut])) debut = rang
+  let meilleur = null
+  for (const duree of DUREES_CRENEAU) {
+    for (let debut = 0; debut + duree <= notes.length; debut += 1) {
+      const fenetre = notes.slice(debut, debut + duree)
+      if (fenetre.includes(null)) continue
+      const moyenne = fenetre.reduce((somme, note) => somme + note, 0) / duree
+      if (meilleur === null || moyenne > meilleur.moyenne) meilleur = { debut, duree, moyenne }
+    }
   }
-  if (debut === -1) return null
-  let dernier = debut
-  while (notes[dernier + 1] === notes[debut]) dernier += 1
+  if (meilleur === null) return null
   // Le créneau se termine à la fin de sa dernière heure.
+  const dernier = meilleur.debut + meilleur.duree - 1
   const fin = heures[dernier + 1] ?? heures[dernier]
-  return { debut: heures[debut].heure, fin: fin.heure, note: notes[debut] }
+  return { debut: heures[meilleur.debut].heure, fin: fin.heure, note: demi(meilleur.moyenne) }
 }
