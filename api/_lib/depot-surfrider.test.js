@@ -88,7 +88,7 @@ describe('lireSignalements', () => {
     const signalement = { id: 'a', pollutions: ['dechets'] }
     const { client, appels } = fauxClient({ data: [signalement], error: null })
 
-    await expect(lireSignalements(client, { du: null, au: null, ville: 'Anglet', limite: 20 })).resolves.toEqual([
+    await expect(lireSignalements(client, { du: null, au: null, ville: 'Anglet', spot: 'Les Cavaliers', limite: 20 })).resolves.toEqual([
       signalement,
     ])
     expect(appels).toEqual([
