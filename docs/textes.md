@@ -53,7 +53,7 @@ viennent de Rémi et des maquettes.
 | Clé | Texte |
 |---|---|
 | `conditions.titre` | Conditions |
-| `conditions.intro` | Houle, vent et marée de ton spot, au même endroit. Plus besoin de jongler entre cinq sites. |
+| `conditions.intro` | Houle, vent et marée de ton spot. |
 | `conditions.choix_spot` | Spot |
 | `conditions.prevision` | Prévision pour |
 | `conditions.hauteur` | Hauteur |
@@ -82,7 +82,7 @@ viennent de Rémi et des maquettes.
 | `conditions.maintenant` | Maintenant |
 | `conditions.note` | {note} sur 5 |
 | `conditions.creneau_titre` | Meilleur créneau |
-| `conditions.creneau` | Meilleur créneau aujourd’hui : {debut} – {fin}, {note}/5 |
+| `conditions.creneau` | Meilleur moment : {debut} – {fin} |
 | `conditions.creneau_aide` | Note indicative, calculée d’après la houle, sa période, le vent et la marée. |
 | `conditions.maree_monte` | Marée : monte |
 | `conditions.maree_descend` | Marée : descend |
@@ -125,7 +125,7 @@ viennent de Rémi et des maquettes.
 | Clé | Texte |
 |---|---|
 | `session.titre` | Note ta session |
-| `session.intro` | Note ton temps dans l’eau et aide Surfrider à protéger la qualité de l’eau. |
+| `session.intro` | Ton temps dans l’eau, pour toi et pour Surfrider. |
 | `session.identification` | Ma session |
 | `session.pseudo` | Pseudo |
 | `session.pseudo_aide` | Pas de mot de passe. Garde le même pseudo pour retrouver ton carnet. |
@@ -240,7 +240,7 @@ Le code les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | Clé | Texte |
 |---|---|
 | `carnet.titre` | Mon carnet |
-| `carnet.intro` | Retrouve tes sessions et le temps que tu passes dans l’eau. |
+| `carnet.intro` | Tes sessions et ton temps dans l’eau. |
 | `carnet.voir` | Voir mon carnet |
 | `carnet.sans_pseudo` | Entre ton pseudo pour retrouver tes sessions. |
 | `carnet.premiere` | Démarrer ma session |
@@ -267,7 +267,7 @@ Le code les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | Clé | Texte |
 |---|---|
 | `materiel.titre` | Mon matériel |
-| `materiel.intro` | Du matériel pour surfer et pour aller au spot : la page s’adapte à chaque produit. |
+| `materiel.intro` | Du matériel choisi pour ta session. |
 | `materiel.vitrine.titre` | Les produits |
 | `materiel.vitrine.selection` | Sélection Decathlon |
 | `materiel.vitrine.photos` | Photos du produit |
