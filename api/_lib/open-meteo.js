@@ -26,6 +26,7 @@ const VARIABLES_METEO = {
   vent_direction: 'wind_direction_10m',
   rafales_noeuds: 'wind_gusts_10m',
   code_meteo: 'weather_code',
+  uv: 'uv_index',
 }
 
 const ENTREES_MARINE = Object.entries(VARIABLES_MARINE)
@@ -70,6 +71,42 @@ export function adressesOpenMeteo(position) {
   return {
     marine: adresse(URL_MARINE, position, HORAIRE_MARINE),
     meteo: adresse(URL_METEO, position, HORAIRE_METEO, { wind_speed_unit: 'kn' }),
+    // Pluie des deux derniers jours et soleil du jour : une requête à part, pour ne pas décaler les 48 heures à venir.
+    complement: `${URL_METEO}?${new URLSearchParams({
+      latitude: String(position.latitude),
+      longitude: String(position.longitude),
+      hourly: 'precipitation',
+      daily: 'sunrise,sunset',
+      timezone: 'Europe/Paris',
+      past_days: '2',
+      forecast_days: '1',
+    })}`,
+  }
+}
+
+export const HEURES_DE_PLUIE = 48
+
+/**
+ * Cumul de pluie des 48 heures avant « maintenant » et soleil du jour.
+ * Sans réponse ou sans heure : valeurs absentes (null), jamais d'erreur.
+ */
+export function lireComplement(reponse, maintenant) {
+  const absent = { pluie_48h_mm: null, soleil: null }
+  if (!reponse || !maintenant) return absent
+
+  const temps = reponse.hourly?.time ?? []
+  const pluies = reponse.hourly?.precipitation ?? []
+  const passees = []
+  for (let rang = 0; rang < temps.length; rang += 1) {
+    if (temps[rang] < maintenant && typeof pluies[rang] === 'number') passees.push(pluies[rang])
+  }
+  let cumul = 0
+  for (const pluie of passees.slice(-HEURES_DE_PLUIE)) cumul += pluie
+
+  const rangJour = (reponse.daily?.time ?? []).indexOf(maintenant.slice(0, 10))
+  return {
+    pluie_48h_mm: passees.length > 0 ? Math.round(cumul * 10) / 10 : null,
+    soleil: rangJour === -1 ? null : { lever: reponse.daily.sunrise[rangJour], coucher: reponse.daily.sunset[rangJour] },
   }
 }
 
@@ -130,12 +167,14 @@ async function lireJsonOpenMeteo(url, chercher) {
   return reponse.json()
 }
 
-/** Interroge les deux API en parallèle et renvoie les conditions fusionnées. */
+/** Interroge les API en parallèle et renvoie les conditions fusionnées. Le complément (pluie, soleil) peut manquer. */
 export async function chercherConditions(position, chercher = fetch) {
-  const { marine, meteo } = adressesOpenMeteo(position)
-  const [reponseMarine, reponseMeteo] = await Promise.all([
+  const { marine, meteo, complement } = adressesOpenMeteo(position)
+  const [reponseMarine, reponseMeteo, reponseComplement] = await Promise.all([
     lireJsonOpenMeteo(marine, chercher),
     lireJsonOpenMeteo(meteo, chercher),
+    lireJsonOpenMeteo(complement, chercher).catch(() => null),
   ])
-  return fusionnerConditions(reponseMarine, reponseMeteo)
+  const conditions = fusionnerConditions(reponseMarine, reponseMeteo)
+  return { ...conditions, ...lireComplement(reponseComplement, conditions.actuel?.heure) }
 }
