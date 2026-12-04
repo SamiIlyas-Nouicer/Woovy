@@ -556,10 +556,26 @@ describe('Mon matériel : vitrine et galerie', () => {
     ])
     expect(spot).toHaveLength(2)
     expect(spot[0]).toHaveAttribute('aria-pressed', 'true')
-    expect(spot[0]).toHaveTextContent(/Chaussettes de sport hautes rs 100.*3,79\s€.*4,76 sur 5 · 6\s927 avis.*L’essentiel, vendu par lot/)
-    expect(spot[1]).toHaveTextContent(/1\s149,99\s€ −15 %.*Fiche technique/)
+    expect(spot[0]).toHaveTextContent('Chaussettes de sport hautes rs 100')
+    expect(spot[0]).toHaveTextContent('4,76 sur 5')
+    expect(spot[1]).toHaveTextContent('−15 %')
+    // Une seule étiquette par carte : la marque. Le gabarit se lit dans la fiche.
+    expect(vitrine.queryByText('Fiche technique')).not.toBeInTheDocument()
+    expect(vitrine.queryByText('L’essentiel, vendu par lot')).not.toBeInTheDocument()
+    expect(fiche().getByText('L’essentiel, vendu par lot')).toBeInTheDocument()
     expect(spot[1].querySelector('.vitrine-photo')).toHaveAttribute('loading', 'lazy')
     expect(screen.queryByRole('group', { name: 'Produit présenté' })).not.toBeInTheDocument()
+  })
+
+  it('dessine une illustration différente selon la famille du produit', () => {
+    render(<MonMateriel />)
+    const [combinaison, creme] = within(screen.getByRole('list', { name: 'Pour surfer' })).getAllByRole('button')
+    const traces = (carte) => [...carte.querySelectorAll('.illustration path')].map((trace) => trace.getAttribute('d')).join(' ')
+
+    expect(traces(combinaison)).not.toBe(traces(creme))
+    expect(combinaison.querySelectorAll('.illustration-accent')).toHaveLength(2)
+    expect(creme.querySelector('.illustration-fond')).toBeInTheDocument()
+    expect(within(creme).getByRole('img', { name: 'Illustration : crème solaire' })).toBeInTheDocument()
   })
 
   it('signale les produits de démonstration et les illustre sans photo', () => {

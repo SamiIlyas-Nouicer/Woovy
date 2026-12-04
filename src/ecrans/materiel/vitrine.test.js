@@ -14,7 +14,6 @@ describe('vitrine', () => {
       logo: undefined,
       demonstration: true,
       remise: null,
-      gabarit: 'simple',
     })
     expect(carteProduit(CATALOGUE[0]).demonstration).toBe(false)
   })

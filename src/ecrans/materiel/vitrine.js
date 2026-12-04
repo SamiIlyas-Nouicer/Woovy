@@ -1,5 +1,5 @@
 // Vitrine de « Mon matériel » : ce que chaque carte montre, tiré des données du produit.
-import { formaterPrix, gabaritDe, remiseDe, tailleParDefaut, varianteParDefaut } from '../../../partage/produits.js'
+import { formaterPrix, remiseDe, tailleParDefaut, varianteParDefaut } from '../../../partage/produits.js'
 
 /** Carte d'un produit : photo, prix et remise de la variante et de la taille proposées par défaut. */
 export function carteProduit(produit) {
@@ -14,7 +14,6 @@ export function carteProduit(produit) {
     prix: formaterPrix(taille.prix),
     remise: remiseDe(taille),
     note: produit.note,
-    gabarit: gabaritDe(produit),
     famille: produit.famille,
     nature: produit.nature,
     logo: produit.logo_marque,
