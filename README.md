@@ -111,7 +111,7 @@ Le catalogue contient deux produits fournis par Decathlon (chaussettes, vélo) e
 
 ## Améliorations prévues
 
-- Webcam du spot : la route `GET /api/webcam` (Windy) est écrite et testée avec des réponses simulées, mais n'a pas été essayée avec une vraie clé.
+- Webcam du spot : branchée sur l'API Webcams de Windy, essayée en ligne avec la vraie clé le 4 décembre à 6 h 40 (Biarritz, Grande Plage). Ce sont des images récentes, pas un flux vidéo ; de nuit, l'image est noire.
 - Coefficient de marée : Open-Meteo ne le fournit pas ; la courbe est une estimation du niveau de la mer.
 - Note du créneau et orientation des spots : règles et valeurs approximatives, à affiner avec des surfeurs.
 - Mode hors ligne complet : non fait (le site est installable, mais il faut du réseau).
