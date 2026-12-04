@@ -21,6 +21,13 @@ afterEach(() => {
 })
 
 const titresDesSections = () => [...document.querySelectorAll('.materiel-fiche-produit h3')].map((titre) => titre.textContent)
+const ouvrir = async () => {
+  let rendu
+  await act(async () => {
+    rendu = render(<MonMateriel />)
+  })
+  return rendu
+}
 const choisir = (nom) => fireEvent.click(screen.getByRole('radio', { name: nom }))
 const voirLeVelo = () => act(async () => {
   fireEvent.click(screen.getByRole('button', { name: /Vélo gravel SRAM/ }))
@@ -544,8 +551,8 @@ describe('Mon matériel : avis clients', () => {
 })
 
 describe('Mon matériel : vitrine et galerie', () => {
-  it('montre une carte par produit, en deux groupes : pour surfer, puis pour aller au spot', () => {
-    render(<MonMateriel />)
+  it('montre une carte par produit, en deux groupes : pour surfer, puis pour aller au spot', async () => {
+    await ouvrir()
 
     const vitrine = within(screen.getByRole('heading', { level: 2, name: 'Les produits' }).closest('section'))
     expect(vitrine.getByText('Sélection Decathlon')).toBeInTheDocument()
@@ -564,8 +571,8 @@ describe('Mon matériel : vitrine et galerie', () => {
     expect(screen.queryByRole('group', { name: 'Produit présenté' })).not.toBeInTheDocument()
   })
 
-  it('signale les produits de démonstration et les illustre sans photo', () => {
-    render(<MonMateriel />)
+  it('signale les produits de démonstration et les illustre sans photo', async () => {
+    await ouvrir()
     const [combinaison] = within(screen.getByRole('list', { name: 'Pour surfer' })).getAllByRole('button')
 
     expect(combinaison).toHaveTextContent(/DÉMO OCÉAN.*119,99\s€ −20 %.*Produit et avis de démonstration/)
@@ -575,8 +582,8 @@ describe('Mon matériel : vitrine et galerie', () => {
     expect(fiche().queryByText('Produit et avis de démonstration')).not.toBeInTheDocument()
   })
 
-  it('affiche le logo de marque fourni par les données, et un badge texte sinon', () => {
-    render(<MonMateriel />)
+  it('affiche le logo de marque fourni par les données, et un badge texte sinon', async () => {
+    await ouvrir()
 
     for (const logo of screen.getAllByRole('img', { name: 'DECATHLON' })) {
       expect(logo.getAttribute('src')).toMatch(/^https:\/\/contents\.mediadecathlon\.com\//)
@@ -588,9 +595,9 @@ describe('Mon matériel : vitrine et galerie', () => {
     expect(screen.getAllByText('DÉMO OCÉAN').every((badge) => badge.classList.contains('badge'))).toBe(true)
   })
 
-  it('ouvre d’abord le premier produit pour surfer, avec ses conditions et sans lien decathlon.fr', () => {
+  it('ouvre d’abord le premier produit pour surfer, avec ses conditions et sans lien decathlon.fr', async () => {
     globalThis.location.hash = '#/materiel'
-    render(<MonMateriel />)
+    await ouvrir()
 
     expect(fiche().getByRole('heading', { level: 2, name: 'Combinaison de surf néoprène 4/3 mm, Démo Océan' })).toBeInTheDocument()
     expect(fiche().getByText('Produit et avis de démonstration')).toBeInTheDocument()
@@ -601,20 +608,20 @@ describe('Mon matériel : vitrine et galerie', () => {
     expect(screen.getByText(/Avis de démonstration, rédigés par l’équipe Woovy/)).toBeInTheDocument()
   })
 
-  it('ouvre le produit demandé par l’adresse, et ignore une demande inconnue', () => {
+  it('ouvre le produit demandé par l’adresse, et ignore une demande inconnue', async () => {
     globalThis.location.hash = '#/materiel?produit=creme-solaire-demo'
-    const { unmount } = render(<MonMateriel />)
+    const { unmount } = await ouvrir()
     expect(fiche().getByRole('heading', { level: 2 })).toHaveTextContent('Crème solaire minérale')
     expect(fiche().queryByText(/Pour quelles conditions/)).not.toBeInTheDocument()
     unmount()
 
     globalThis.location.hash = '#/materiel?produit=inconnu'
-    render(<MonMateriel />)
+    await ouvrir()
     expect(fiche().getByRole('heading', { level: 2 })).toHaveTextContent('Combinaison de surf')
   })
 
-  it('ouvre la fiche sous la vitrine d’un clic, sans changer de page', () => {
-    render(<MonMateriel />)
+  it('ouvre la fiche sous la vitrine d’un clic, sans changer de page', async () => {
+    await ouvrir()
 
     await voirLeVelo()
 
