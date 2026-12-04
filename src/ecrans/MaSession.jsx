@@ -16,6 +16,8 @@ import { TEXTES } from '../textes.js'
 import { useFormulaireSession } from './ma-session/useFormulaireSession.js'
 
 const T = TEXTES.session
+// La liste des villes ne change pas : calculée une fois, pas à chaque frappe.
+const VILLES = villesConnues()
 const BATEAUX = ['bateaux_peche', 'bateaux_loisir', 'bateaux_voile']
 const PERSONNES = ['baigneurs', 'pratiquants_nautiques']
 const CHAMPS_MILIEU = ['pollutions', 'symptomes', 'observations']
@@ -72,7 +74,7 @@ export default function MaSession() {
         <div className="rangee">
           <Champ
             libelle={T.ville}
-            suggestions={villesConnues()}
+            suggestions={VILLES}
             {...champ('ville', { type: 'text', maxLength: 80, required: true })}
           />
           <Champ

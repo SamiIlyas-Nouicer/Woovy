@@ -159,6 +159,9 @@ describe('Ma session', () => {
     const suggestions = [...container.querySelectorAll(`#${CSS.escape(spot.getAttribute('list'))} option`)]
 
     expect(suggestions.map((option) => option.value)).toEqual(['La Gravière', 'La Nord'])
+    const ville = screen.getByLabelText('Ville')
+    const villes = [...container.querySelectorAll(`#${CSS.escape(ville.getAttribute('list'))} option`)]
+    expect(villes.map((option) => option.value)).toContain('Biarritz')
   })
 
   it('présente tous les champs de la fiche Surfrider', () => {
