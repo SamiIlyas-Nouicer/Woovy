@@ -395,6 +395,10 @@ export const TEXTES = {
   webcam: {
     titre: 'Webcam en direct',
     texte: 'Emplacement réservé à la webcam du spot. Elle arrive bientôt.',
+    voir: 'Voir la webcam',
+    alt: 'Webcam : {titre}',
+    lien: 'Voir sur Windy',
+    indisponible: 'La webcam ne répond pas pour le moment.',
   },
   details: {
     titre: 'Plus de détails (facultatif)',

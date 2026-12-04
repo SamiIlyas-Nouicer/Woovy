@@ -1252,6 +1252,22 @@ a.bouton {
   color: var(--couleur-texte-discret);
 }
 
+/* Image de la webcam : jamais plus large que sa taille d'origine ni que la carte. */
+.conditions-webcam img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0.5rem auto;
+  border-radius: var(--rayon);
+}
+
+.conditions-webcam a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
 .session-envoi {
   display: grid;
   gap: var(--espace);

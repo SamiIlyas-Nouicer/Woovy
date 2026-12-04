@@ -558,6 +558,10 @@ L'accroche de l'écran d'ouverture reste `appli.accroche`.
 | `aide.astuce` | Sur iPhone, ouvre Woovy dans Safari, puis « Sur l’écran d’accueil ». Sur Android, choisis « Installer l’application ». |
 | `webcam.titre` | Webcam en direct |
 | `webcam.texte` | Emplacement réservé à la webcam du spot. Elle arrive bientôt. |
+| `webcam.voir` | Voir la webcam |
+| `webcam.alt` | Webcam : {titre} |
+| `webcam.lien` | Voir sur Windy |
+| `webcam.indisponible` | La webcam ne répond pas pour le moment. |
 | `details.titre` | Plus de détails (facultatif) |
 
 ## Raconte ta session

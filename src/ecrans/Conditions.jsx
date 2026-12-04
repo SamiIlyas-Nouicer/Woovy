@@ -1,6 +1,7 @@
 import EtatChargement from '../composants/EtatChargement.jsx'
 import Icone from '../composants/Icone.jsx'
 import { hashDe } from '../navigation.js'
+import WebcamSpot from './conditions/WebcamSpot.jsx'
 import { useSpotChoisi } from '../spot-choisi.js'
 import { TEXTES } from '../textes.js'
 import { useChargement } from '../useChargement.js'
@@ -29,7 +30,7 @@ function Carte({ titre, icone, valeur, details }) {
 }
 
 /** Mesures d'un côté ; courbe des marées et emplacement de la webcam de l'autre (côte à côte sur grand écran). */
-function Cartes({ conditions }) {
+function Cartes({ conditions, spot }) {
   return (
     <div className="conditions-grille">
       <div className="conditions-mesures">
@@ -42,10 +43,8 @@ function Cartes({ conditions }) {
       </div>
       <div className="conditions-cote">
         <CourbeMaree heures={conditions.heures} />
-        <section className="conditions-webcam" aria-labelledby="titre-webcam">
-          <h2 id="titre-webcam">{TEXTES.webcam.titre}</h2>
-          <p>{TEXTES.webcam.texte}</p>
-        </section>
+        {/* La clé remet la carte à zéro quand le spot change. */}
+        <WebcamSpot key={`${spot.ville}-${spot.spot}`} spot={spot} disponible={conditions.webcam === true} />
       </div>
     </div>
   )
@@ -63,7 +62,7 @@ export default function Conditions() {
       <p className="conditions-lieu">{`${spot.spot} — ${spot.ville}`}</p>
 
       <EtatChargement phase={phase} message={message} recharger={recharger} />
-      {phase === 'pret' && (donnees.actuel ? <Cartes conditions={donnees} /> : <p>{T.non_disponible}</p>)}
+      {phase === 'pret' && (donnees.actuel ? <Cartes conditions={donnees} spot={spot} /> : <p>{T.non_disponible}</p>)}
 
       <p className="conditions-action">
         <a className="bouton" href={hashDe('session')}>
