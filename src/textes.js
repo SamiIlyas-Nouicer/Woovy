@@ -51,6 +51,7 @@ export const TEXTES = {
     non_disponible: 'Non disponible',
     j_y_vais: 'Démarrer ma session',
     j_y_vais_aide: 'Ouvre « Ma session » avec ton spot déjà choisi.',
+    materiel: 'Ton matériel pour ce spot',
     source: 'Weather data by Open-Meteo.com',
     meteo_codes: {
       degage: 'Ciel dégagé',

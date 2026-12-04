@@ -77,6 +77,7 @@ viennent de Rémi et des maquettes.
 | `conditions.non_disponible` | Non disponible |
 | `conditions.j_y_vais` | Démarrer ma session |
 | `conditions.j_y_vais_aide` | Ouvre « Ma session » avec ton spot déjà choisi. |
+| `conditions.materiel` | Ton matériel pour ce spot |
 | `conditions.source` | Weather data by Open-Meteo.com |
 | `conditions.meteo_codes.degage` | Ciel dégagé |
 | `conditions.meteo_codes.plutot_degage` | Plutôt dégagé |

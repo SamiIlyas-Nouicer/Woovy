@@ -78,6 +78,13 @@ describe('Conditions', () => {
     expect(within(cote).getByRole('heading', { level: 2, name: 'Courbe des marées' })).toBeInTheDocument()
   })
 
+  it('mène au matériel conseillé pour le spot', async () => {
+    render(ecran())
+
+    expect(screen.getByRole('link', { name: 'Ton matériel pour ce spot' })).toHaveAttribute('href', '#/materiel')
+    await screen.findByText('Prévision pour 14 h')
+  })
+
   it('cite Open-Meteo avec un lien', async () => {
     render(ecran())
 

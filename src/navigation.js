@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
-// Les quatre onglets, dans l'ordre de la barre, puis les pages annexes.
-export const ONGLETS = ['conditions', 'session', 'carnet', 'surfrider']
-export const ECRANS = [...ONGLETS, 'eau', 'materiel', 'legerete', 'aide']
+// Les cinq onglets, dans l'ordre de la barre, puis les pages annexes.
+export const ONGLETS = ['conditions', 'session', 'carnet', 'materiel', 'surfrider']
+export const ECRANS = [...ONGLETS, 'eau', 'legerete', 'aide']
 // Écrans où l'en-tête montre la puce du spot choisi.
 export const ECRANS_AVEC_SPOT = ['conditions', 'session', 'carnet', 'eau']
 // Ouvre « Ma session » directement sur la carte « Qualité de l'eau ».

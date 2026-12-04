@@ -57,9 +57,6 @@ export default function App() {
         {ECRANS_AVEC_SPOT.includes(ecran) && <PuceSpot />}
         {/* Onglets du bas sur téléphone, navigation dans l'en-tête à partir de 900 px. */}
         <Onglets ecranActif={ecran} />
-        <a href={hashDe('materiel')} aria-current={ecran === 'materiel' ? 'page' : undefined}>
-          {TEXTES.nav.materiel}
-        </a>
       </header>
       <main id="contenu" tabIndex={-1}>
         <Suspense fallback={<p role="status">{TEXTES.appli.chargement}</p>}>
