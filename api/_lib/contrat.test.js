@@ -16,9 +16,30 @@ describe('Cohérence contrat API et base de données', () => {
       .filter((nom) => nom.endsWith('.js') && !nom.startsWith('_'))
       .map((nom) => nom.replace(/\.js$/, ''))
 
-    expect(routes.length).toBeGreaterThanOrEqual(6)
+    expect(routes.length).toBeGreaterThanOrEqual(8)
     for (const route of routes) {
       expect(docApi, `Route /api/${route} absente de docs/api.md`).toContain(`/api/${route}`)
+    }
+  })
+
+  it('documente toutes les variables d’environnement serveur dans .env.example', () => {
+    const envExemple = readFileSync(resolve(RACINE, '.env.example'), 'utf8')
+    const fichiersApi = [
+      ...readdirSync(resolve(RACINE, 'api'))
+        .filter((nom) => nom.endsWith('.js') && !nom.includes('.test.'))
+        .map((nom) => resolve(RACINE, 'api', nom)),
+      ...readdirSync(resolve(RACINE, 'api/_lib'))
+        .filter((nom) => nom.endsWith('.js') && !nom.includes('.test.'))
+        .map((nom) => resolve(RACINE, 'api/_lib', nom)),
+    ]
+    const variables = new Set(['SUPABASE_URL', 'SUPABASE_SECRET_KEY', 'ANTHROPIC_API_KEY', 'WINDY_API_KEY'])
+    for (const fichier of fichiersApi) {
+      for (const [, nom] of readFileSync(fichier, 'utf8').matchAll(/process\.env\.([A-Z0-9_]+)/g)) {
+        variables.add(nom)
+      }
+    }
+    for (const nom of variables) {
+      expect(envExemple, `Variable ${nom} absente de .env.example`).toContain(`${nom}=`)
     }
   })
 
