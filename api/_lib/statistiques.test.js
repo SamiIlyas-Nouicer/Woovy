@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
+import { decalerJours, lundiDe } from '../../partage/semaine.js'
 import { calculerStatistiques } from './statistiques.js'
 
 const PERIODE = { du: '2026-01-01', au: '2026-12-04', ville: null }
@@ -32,7 +33,10 @@ describe('calculerStatistiques', () => {
       surfeurs: 0,
       duree_totale_minutes: 0,
       duree_moyenne_minutes: 0,
+      signalements: 0,
+      sessions_avec_symptomes: 0,
       par_mois: [],
+      par_semaine: [],
       par_spot: [],
       par_spot_mois: [],
       produits: [],
@@ -136,5 +140,32 @@ describe('calculerStatistiques', () => {
     )
 
     expect(resultat.par_mois.map(({ mois }) => mois)).toEqual(['2026-09', '2026-10', '2026-12'])
+  })
+
+  it('compte par semaine (du lundi au dimanche), les signalements et les sessions avec symptômes', () => {
+    const statistiques = calculerStatistiques(
+      [
+        session({ date_session: '2026-12-03', duree_minutes: 90, pollutions: ['mousse'], symptomes: ['otite'] }),
+        session({ date_session: '2026-11-30', duree_minutes: 30, pollutions: ['dechets', 'odeur'], symptomes: [] }),
+        session({ date_session: '2026-11-29', symptomes: ['gastro', 'otite'] }),
+      ],
+      PERIODE,
+    )
+
+    expect(statistiques.par_semaine).toEqual([
+      { semaine: '2026-11-23', sessions: 1, minutes: 60 },
+      { semaine: '2026-11-30', sessions: 2, minutes: 120 },
+    ])
+    expect(statistiques.signalements).toBe(2)
+    expect(statistiques.sessions_avec_symptomes).toBe(2)
+  })
+
+  it('ramène une date au lundi de sa semaine', () => {
+    expect(lundiDe('2026-12-03')).toBe('2026-11-30')
+    expect(lundiDe('2026-11-30')).toBe('2026-11-30')
+    expect(lundiDe('2026-12-06')).toBe('2026-11-30')
+    expect(lundiDe('2027-01-01')).toBe('2026-12-28')
+    expect(decalerJours('2026-12-03', -7)).toBe('2026-11-26')
+    expect(decalerJours('2026-12-31', 1)).toBe('2027-01-01')
   })
 })

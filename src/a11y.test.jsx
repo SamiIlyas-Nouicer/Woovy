@@ -257,7 +257,10 @@ describe('Accessibilité (a11y)', () => {
       total_sessions: 2,
       surfeurs: 1,
       duree_totale_minutes: 120,
+      signalements: 0,
+      sessions_avec_symptomes: 0,
       par_mois: [{ mois: '2026-11', sessions: 2, minutes: 120 }],
+      par_semaine: [{ semaine: '2026-11-16', sessions: 2, minutes: 120 }],
       par_spot: [{ ville: 'Hossegor', spot: 'La Nord', latitude: 43.67, longitude: -1.44, sessions: 2, minutes: 120 }],
       par_spot_mois: [{ ville: 'Hossegor', spot: 'La Nord', mois: '2026-11', sessions: 2, minutes: 120 }],
     }

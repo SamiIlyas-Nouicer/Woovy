@@ -21,6 +21,7 @@ function lireDate(brut) {
   return estUneVraieDate(texte) ? { valeur: texte } : { erreur: MESSAGES.date }
 }
 
+/** Ville ou spot : texte facultatif, comparé tel quel. */
 function lireVille(brut) {
   const texte = (brut ?? '').trim()
   if (texte === '') return { valeur: null }
@@ -52,6 +53,7 @@ const lireBase = (parametres) => ({
   du: lireDate(parametres.get('du')),
   au: lireDate(parametres.get('au')),
   ville: lireVille(parametres.get('ville')),
+  spot: lireVille(parametres.get('spot')),
 })
 
 /**
@@ -65,7 +67,8 @@ export function lireFiltreStatistiques(parametres, maintenant = new Date()) {
 
   const au = lu.filtre.au ?? dateDuJourParis(maintenant)
   const du = lu.filtre.du ?? debutDesDouzeMois(au)
-  return assembler({ du: { valeur: du }, au: { valeur: au }, ville: { valeur: lu.filtre.ville } })
+  const { ville, spot } = lu.filtre
+  return assembler({ du: { valeur: du }, au: { valeur: au }, ville: { valeur: ville }, spot: { valeur: spot } })
 }
 
 /** Filtre de l'export : sans dates, aucune borne. */

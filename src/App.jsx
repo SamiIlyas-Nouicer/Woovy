@@ -14,6 +14,7 @@ const ECRANS = {
   session: lazy(() => import('./ecrans/MaSession.jsx')),
   carnet: lazy(() => import('./ecrans/MonCarnet.jsx')),
   surfrider: lazy(() => import('./ecrans/EspaceSurfrider.jsx')),
+  eau: lazy(() => import('./ecrans/QualiteEau.jsx')),
   materiel: lazy(() => import('./ecrans/MonMateriel.jsx')),
   legerete: lazy(() => import('./ecrans/Legerete.jsx')),
   aide: lazy(() => import('./ecrans/Aide.jsx')),
@@ -66,6 +67,9 @@ export default function App() {
         </Suspense>
       </main>
       <footer className="pied" aria-label={TEXTES.pied.libelle}>
+        <LienPied ecran="eau" ecranActif={ecran}>
+          {TEXTES.eau.titre}
+        </LienPied>
         <LienPied ecran="legerete" ecranActif={ecran}>
           {TEXTES.pied.legerete}
         </LienPied>

@@ -13,6 +13,12 @@ const STATISTIQUES = {
   surfeurs: 2,
   duree_totale_minutes: 185,
   duree_moyenne_minutes: 62,
+  signalements: 1,
+  sessions_avec_symptomes: 2,
+  par_semaine: [
+    { semaine: '2026-11-16', sessions: 2, minutes: 140 },
+    { semaine: '2026-11-30', sessions: 1, minutes: 45 },
+  ],
   par_mois: [{ mois: '2026-11', sessions: 3, minutes: 185 }],
   par_spot: [
     { ville: 'Hossegor', spot: 'La Gravière', latitude: 43.672, longitude: -1.444, sessions: 2, minutes: 140 },
@@ -63,25 +69,63 @@ describe('EspaceSurfrider', () => {
     await screen.findByRole('heading', { name: 'En chiffres' })
   })
 
-  it('affiche les chiffres de la période', async () => {
+  it('affiche les quatre tuiles de la période', async () => {
     render(<EspaceSurfrider />)
 
-    expect(await screen.findByText('Douze derniers mois : du 1 janvier 2026 au 4 décembre 2026')).toBeInTheDocument()
-    const chiffres = screen.getByRole('heading', { name: 'En chiffres' }).closest('section')
-    expect(within(chiffres).getByText('Temps d’exposition cumulé').nextSibling).toHaveTextContent('3 h 05')
+    expect(await screen.findByText('Du 1 janvier 2026 au 4 décembre 2026')).toBeInTheDocument()
+    const chiffres = within(screen.getByRole('heading', { name: 'En chiffres' }).closest('section'))
+    expect(chiffres.getByText('Sessions').nextSibling).toHaveTextContent('3')
+    expect(chiffres.getByText('Heures à l’eau').nextSibling).toHaveTextContent('3 h')
+    expect(chiffres.getByText('Signalements').nextSibling).toHaveTextContent('1')
+    expect(chiffres.getByText('Symptômes').nextSibling).toHaveTextContent('2')
     expect(fetch).toHaveBeenCalledWith('/api/statistiques', { method: 'GET' })
     expect(fetch).toHaveBeenCalledWith('/api/signalements', { method: 'GET' })
   })
 
-  it('groupe chiffres, carte et graphique, avec les signalements à part', async () => {
+  it('filtre par spot et par période', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-04T10:00:00Z'), toFake: ['Date'] })
+    render(<EspaceSurfrider />)
+    await screen.findByRole('heading', { name: 'En chiffres' })
+    const filtres = within(document.querySelector('.surfrider-filtres'))
+    expect(filtres.getByLabelText('Période')).toHaveDisplayValue('12 derniers mois')
+
+    fireEvent.change(filtres.getByLabelText('Spot'), { target: { value: '5' } })
+    fireEvent.change(filtres.getByLabelText('Période'), { target: { value: '30j' } })
+
+    const requete = '?du=2026-11-05&ville=Biarritz&spot=C%C3%B4te+des+Basques'
+    expect(fetch).toHaveBeenCalledWith(`/api/statistiques${requete}`, { method: 'GET' })
+    expect(fetch).toHaveBeenCalledWith(`/api/signalements${requete}`, { method: 'GET' })
+    await screen.findByRole('heading', { name: 'En chiffres' })
+
+    fireEvent.change(filtres.getByLabelText('Spot'), { target: { value: '' } })
+    expect(fetch).toHaveBeenLastCalledWith('/api/signalements?du=2026-11-05', { method: 'GET' })
+    await screen.findByRole('heading', { name: 'En chiffres' })
+    vi.useRealTimers()
+  })
+
+  it('groupe la carte et les graphiques, avec les signalements à part', async () => {
     const { container } = render(<EspaceSurfrider />)
     await screen.findByTestId('carte')
 
     const grille = within(container.querySelector('.surfrider-grille'))
-    for (const titre of ['En chiffres', 'Carte du littoral', 'Temps d’exposition par mois']) {
+    for (const titre of ['Carte du littoral', 'Sessions par semaine', 'Temps moyen à l’eau', 'Temps d’exposition par mois']) {
       expect(grille.getByRole('heading', { level: 2, name: titre })).toBeInTheDocument()
     }
-    expect(grille.queryByRole('heading', { name: 'Signalements de pollution' })).not.toBeInTheDocument()
+    expect(grille.queryByRole('heading', { name: 'Derniers signalements' })).not.toBeInTheDocument()
+  })
+
+  it('trace les sessions par semaine en courbe et le temps moyen en barres', async () => {
+    const { container } = render(<EspaceSurfrider />)
+
+    const courbe = await screen.findByRole('img', { name: /^Sessions par semaine, semaine par semaine\./ })
+    expect(courbe).toHaveAccessibleName(expect.stringContaining('16/11 : 2 ; 23/11 : 0 ; 30/11 : 1'))
+    expect(courbe.querySelectorAll('circle')).toHaveLength(8)
+    expect(courbe.querySelector('.semaines-trace')).toBeInTheDocument()
+
+    const barres = await screen.findByRole('img', { name: /^Temps moyen à l’eau, semaine par semaine\./ })
+    expect(barres).toHaveAccessibleName(expect.stringContaining('16/11 : 70 min ; 23/11 : 0 min ; 30/11 : 45 min'))
+    expect(barres.querySelectorAll('rect')).toHaveLength(8)
+    expect(container.querySelectorAll('.semaines-derniere')).toHaveLength(2)
   })
 
   it('place sur la carte les seuls spots qui ont une position, et cite les autres', async () => {
@@ -106,27 +150,29 @@ describe('EspaceSurfrider', () => {
     expect(ligneNovembre()).toHaveTextContent('45 min')
   })
 
-  it('liste les signalements de pollution, sans interpréter le texte saisi', async () => {
+  it('range les derniers signalements en tableau, sans interpréter le texte saisi', async () => {
     render(<EspaceSurfrider />)
 
-    const liste = await screen.findByRole('heading', { name: 'Signalements de pollution' })
-    const section = liste.closest('section')
-    expect(within(section).getByText('La Gravière (Hossegor)')).toBeInTheDocument()
-    expect(within(section).getByText('20 novembre 2026')).toHaveAttribute('dateTime', '2026-11-20')
-    expect(within(section).getByText('Déchets')).toBeInTheDocument()
-    expect(within(section).getByText('Hydrocarbures')).toBeInTheDocument()
-    expect(within(section).getByText('<b>Plastique</b> partout')).toBeInTheDocument()
+    const tableau = await screen.findByRole('table', { name: 'Derniers signalements' })
+    expect(within(tableau).getAllByRole('columnheader').map((cellule) => cellule.textContent)).toEqual(['Spot', 'Constat', 'Date'])
+    const ligne = within(tableau).getByRole('row', { name: /La Gravière \(Hossegor\)/ })
+    expect(within(ligne).getByText('20/11')).toHaveAttribute('dateTime', '2026-11-20')
+    expect(within(ligne).getByText('Déchets')).toBeInTheDocument()
+    expect(within(ligne).getByText('Hydrocarbures')).toBeInTheDocument()
+    expect(within(ligne).getByText('<b>Plastique</b> partout')).toBeInTheDocument()
   })
 
-  it('affiche un code de pollution inconnu tel quel', async () => {
-    vi.stubGlobal('fetch', repondre(STATISTIQUES, [{ ...SIGNALEMENT, pollutions: ['microplastiques'] }]))
-    render(<EspaceSurfrider />)
+  it('affiche un code de pollution inconnu tel quel, sans remarque vide', async () => {
+    vi.stubGlobal('fetch', repondre(STATISTIQUES, [{ ...SIGNALEMENT, pollutions: ['microplastiques'], observations: '' }]))
+    const { container } = render(<EspaceSurfrider />)
 
     expect(await screen.findByText('microplastiques')).toBeInTheDocument()
+    expect(container.querySelector('.signalement-remarque')).not.toBeInTheDocument()
   })
 
   it('l’indique quand il n’y a ni session ni signalement', async () => {
-    vi.stubGlobal('fetch', repondre({ ...STATISTIQUES, total_sessions: 0, par_spot: [], par_mois: [], par_spot_mois: [] }, []))
+    const vide = { ...STATISTIQUES, total_sessions: 0, par_spot: [], par_mois: [], par_spot_mois: [], par_semaine: [] }
+    vi.stubGlobal('fetch', repondre(vide, []))
 
     render(<EspaceSurfrider />)
 
@@ -144,7 +190,7 @@ describe('EspaceSurfrider', () => {
     vi.stubGlobal('fetch', repondre())
     fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
 
-    expect(await screen.findByText('Douze derniers mois : du 1 janvier 2026 au 4 décembre 2026')).toBeInTheDocument()
+    expect(await screen.findByText('Du 1 janvier 2026 au 4 décembre 2026')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 })

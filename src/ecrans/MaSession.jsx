@@ -1,7 +1,9 @@
+import { useEffect, useRef } from 'react'
 import { ACTIVITES, POLLUTIONS, PRODUITS, SYMPTOMES, calculerDureeMinutes, formaterDuree } from '../../partage/session.js'
 import CasesACocher from '../composants/CasesACocher.jsx'
 import Champ from '../composants/Champ.jsx'
 import { spotsDe, villesConnues } from '../donnees/spots.js'
+import { viseQualiteEau } from '../navigation.js'
 import { TEXTES } from '../textes.js'
 import Frequentation from './ma-session/Frequentation.jsx'
 import { DUREES_RAPIDES } from './ma-session/formulaire.js'
@@ -14,6 +16,12 @@ const T = TEXTES.session
 export default function MaSession() {
   const { valeurs, erreurs, etat, message, pseudoRetenu, modifier, choisirDuree, preremplir, envoyer, recommencer } =
     useFormulaireSession()
+  const eau = useRef(null)
+
+  // Arrivée par « Signaler ce que je vois » : on va droit à la qualité de l'eau.
+  useEffect(() => {
+    if (viseQualiteEau(globalThis.location.hash)) eau.current.querySelector('input').focus()
+  }, [])
 
   if (etat === 'succes') {
     return (
@@ -75,7 +83,7 @@ export default function MaSession() {
             />
             <p className="carte-session-jour">{`${T.aujourdhui} · ${valeurs.heure_debut} – ${valeurs.heure_fin}`}</p>
           </div>
-          <div className="carte-session carte-eau">
+          <div className="carte-session carte-eau" ref={eau}>
             <CasesACocher
               legende={T.qualite_eau}
               aide={T.qualite_eau_aide}

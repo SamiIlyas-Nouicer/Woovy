@@ -1404,6 +1404,149 @@ a.bouton {
   border-color: var(--couleur-primaire-fonce);
 }
 
+/* Espace Surfrider, comme la maquette : filtres, tuiles, cartes de graphiques, tableau. */
+.surfrider-filtres {
+  margin-bottom: var(--espace);
+}
+
+.tuiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: var(--espace);
+}
+
+.tuiles dt {
+  color: var(--couleur-texte);
+}
+
+.tuiles .tuile-bleu {
+  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
+  border-color: var(--couleur-secondaire);
+}
+
+.tuiles .tuile-jaune {
+  background: color-mix(in srgb, var(--couleur-accent) 45%, var(--couleur-blanc));
+  border-color: var(--couleur-accent);
+}
+
+.tuiles .tuile-violet {
+  background: color-mix(in srgb, var(--couleur-primaire) 12%, var(--couleur-blanc));
+  border-color: var(--couleur-bordure);
+}
+
+.surfrider-grille {
+  display: grid;
+  gap: var(--espace);
+  margin-bottom: var(--espace);
+}
+
+.carte-surfrider {
+  min-width: 0;
+  padding: 0.75rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: calc(var(--rayon) * 1.5);
+}
+
+.carte-surfrider h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.carte-surfrider > .intro {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.graphique-semaines {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.semaines-aire {
+  fill: color-mix(in srgb, var(--couleur-secondaire) 35%, var(--couleur-blanc));
+}
+
+.semaines-trace {
+  fill: none;
+  stroke: var(--couleur-primaire);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.semaines-point {
+  fill: var(--couleur-primaire);
+}
+
+.semaines-barre {
+  fill: var(--couleur-secondaire);
+}
+
+/* La semaine en cours ressort : point jaune, barre violette. */
+.semaines-derniere .semaines-point {
+  fill: var(--couleur-accent);
+  stroke: var(--couleur-texte);
+}
+
+.semaines-derniere .semaines-barre {
+  fill: var(--couleur-primaire);
+}
+
+.semaines-valeur,
+.semaines-axe {
+  font-size: 0.6875rem;
+  fill: var(--couleur-texte);
+}
+
+.semaines-valeur {
+  font-weight: 700;
+}
+
+.tableau-defilant {
+  overflow-x: auto;
+}
+
+.tableau-signalements th,
+.tableau-signalements td {
+  vertical-align: top;
+  text-align: left;
+}
+
+.tableau-signalements time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.export .bouton {
+  gap: 0.5rem;
+}
+
+/* Écran « Qualité de l'eau » et son badge sur Conditions. */
+.badge-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  color: var(--couleur-texte);
+  text-decoration: none;
+  background: var(--couleur-secondaire);
+}
+
+.eau-resume {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 var(--espace);
+  padding: 0.75rem;
+  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
+  border: 1px solid var(--couleur-secondaire);
+  border-radius: calc(var(--rayon) * 1.5);
+}
+
+.eau-resume strong {
+  display: block;
+}
+
 /* Responsive : mobile d'abord, mise en page large à partir de 900 px. */
 @media (min-width: 56.25em) {
   :root {
@@ -1463,14 +1606,17 @@ a.bouton {
 
   /* Espace Surfrider : chiffres, carte et graphique côte à côte. */
   .surfrider-grille {
-    display: grid;
-    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.5rem;
     align-items: start;
   }
 
-  .surfrider-grille .chiffres {
-    grid-template-columns: 1fr;
+  .tuiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .surfrider-filtres {
+    max-width: 36rem;
   }
 
   /* Ma session : essentiel | plus de détails, envoi sur toute la largeur. */

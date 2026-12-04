@@ -378,11 +378,24 @@ Le code les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 |---|---|
 | `surfrider.titre` | Espace Surfrider |
 | `surfrider.intro` | Les sessions et la qualité de l’eau, suivies sur tout le littoral. |
-| `surfrider.periode` | Douze derniers mois |
 | `surfrider.chiffres` | En chiffres |
 | `surfrider.sessions` | Sessions |
-| `surfrider.surfeurs` | Surfeurs |
-| `surfrider.exposition_totale` | Temps d’exposition cumulé |
+| `surfrider.du_au` | Du {du} au {au} |
+| `surfrider.heures` | Heures à l’eau |
+| `surfrider.tuile_signalements` | Signalements |
+| `surfrider.tuile_symptomes` | Symptômes |
+| `surfrider.filtre_periode` | Période |
+| `surfrider.periodes.30j` | 30 derniers jours |
+| `surfrider.periodes.3m` | 3 derniers mois |
+| `surfrider.periodes.12m` | 12 derniers mois |
+| `surfrider.par_semaine` | Sessions par semaine |
+| `surfrider.huit_semaines` | Les huit dernières semaines de la période. |
+| `surfrider.temps_moyen` | Temps moyen à l’eau |
+| `surfrider.temps_moyen_aide` | En minutes par session, sur les huit dernières semaines. |
+| `surfrider.graphique_libelle` | {titre}, semaine par semaine. {valeurs} |
+| `surfrider.derniers_signalements` | Derniers signalements |
+| `surfrider.constat` | Constat |
+| `surfrider.date` | Date |
 | `surfrider.aucune_session` | Pas encore de données pour cette période. |
 | `surfrider.carte` | Carte du littoral |
 | `surfrider.carte_aide` | Plus le cercle est grand, plus le temps d’exposition cumulé sur ce spot est long. |
@@ -395,7 +408,6 @@ Le code les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `surfrider.tableau` | Voir les données en tableau |
 | `surfrider.mois` | Mois |
 | `surfrider.temps` | Temps d’exposition |
-| `surfrider.signalements` | Signalements de pollution |
 | `surfrider.signalements_aide` | Les 50 plus récents, toutes périodes confondues. |
 | `surfrider.aucun_signalement` | Aucune pollution signalée pour l’instant. |
 | `surfrider.export` | Exporter en CSV |
@@ -563,6 +575,18 @@ L'accroche de l'écran d'ouverture reste `appli.accroche`.
 | `webcam.lien` | Voir sur Windy |
 | `webcam.indisponible` | La webcam ne répond pas pour le moment. |
 | `details.titre` | Plus de détails (facultatif) |
+
+## Qualité de l'eau (écran)
+
+| Clé | Texte |
+|---|---|
+| `eau.titre` | Qualité de l’eau |
+| `eau.badge` | Surfrider |
+| `eau.intro` | Signale ce que tu observes sur le spot pour protéger l’océan. |
+| `eau.resume` | {nombre} relevé(s) récent(s) sur ce spot |
+| `eau.signaler` | Signaler ce que je vois |
+| `eau.derniers` | Derniers relevés |
+| `eau.derniers_aide` | Les 10 plus récents, envoyés par les surfeurs. |
 
 ## Raconte ta session
 

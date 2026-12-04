@@ -56,7 +56,13 @@ export default function Conditions() {
 
   return (
     <section aria-labelledby="titre-ecran">
-      <h1 id="titre-ecran">{T.titre}</h1>
+      <div className="titre-avec-badge">
+        <h1 id="titre-ecran">{T.titre}</h1>
+        <a className="badge badge-lien" href={hashDe('eau')}>
+          <Icone nom="surfrider" taille={16} />
+          {TEXTES.eau.titre}
+        </a>
+      </div>
       <p className="intro">{T.intro}</p>
 
       <p className="conditions-lieu">{`${spot.spot} — ${spot.ville}`}</p>

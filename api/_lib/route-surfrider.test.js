@@ -57,7 +57,7 @@ describe('GET /api/statistiques', () => {
     })
     expect(lireSessions).toHaveBeenCalledWith(
       'client-de-test',
-      { du: '2026-11-01', au: '2026-11-30', ville: 'Hossegor' },
+      { du: '2026-11-01', au: '2026-11-30', ville: 'Hossegor', spot: null },
       expect.stringContaining('duree_minutes'),
     )
   })
@@ -96,7 +96,7 @@ describe('GET /api/signalements', () => {
 
     expect(reponse.status).toBe(200)
     await expect(reponse.json()).resolves.toEqual({ signalements: [{ id: 'abc', pollutions: ['dechets'] }] })
-    expect(lireSignalements).toHaveBeenCalledWith('client-de-test', { du: null, au: null, ville: null, limite: 10 })
+    expect(lireSignalements).toHaveBeenCalledWith('client-de-test', { du: null, au: null, ville: null, spot: null, limite: 10 })
   })
 
   it('répond 400 pour une limite invalide', async () => {
@@ -114,7 +114,7 @@ describe('GET /api/export', () => {
     expect(reponse.status).toBe(200)
     expect(reponse.headers.get('Content-Type')).toBe('text/csv; charset=utf-8')
     expect(reponse.headers.get('Content-Disposition')).toBe('attachment; filename="sessions-surfrider.csv"')
-    expect(lireSessions).toHaveBeenCalledWith('client-de-test', { du: null, au: null, ville: null })
+    expect(lireSessions).toHaveBeenCalledWith('client-de-test', { du: null, au: null, ville: null, spot: null })
 
     const octets = new Uint8Array(await reponse.clone().arrayBuffer())
     expect([...octets.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf])

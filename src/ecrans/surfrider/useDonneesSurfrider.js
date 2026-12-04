@@ -1,19 +1,20 @@
 import { appelerApi } from '../../client-api.js'
 import { useChargement } from '../../useChargement.js'
 
-async function chargerSurfrider() {
+async function chargerSurfrider(parametres) {
   const [statistiques, { signalements }] = await Promise.all([
-    appelerApi('/api/statistiques'),
-    appelerApi('/api/signalements'),
+    appelerApi('/api/statistiques', { parametres }),
+    appelerApi('/api/signalements', { parametres }),
   ])
   return { statistiques, signalements }
 }
 
 /**
- * Données de l'Espace Surfrider : statistiques des douze derniers mois et
+ * Données de l'Espace Surfrider pour les filtres choisis : statistiques et
  * derniers signalements, demandés en parallèle.
+ * @param {object} parametres objet stable (useMemo) : un nouvel objet relance le chargement
  */
-export function useDonneesSurfrider() {
-  const { donnees, ...etat } = useChargement(chargerSurfrider)
+export function useDonneesSurfrider(parametres) {
+  const { donnees, ...etat } = useChargement(chargerSurfrider, parametres)
   return { ...etat, ...donnees }
 }
