@@ -53,7 +53,8 @@ export async function lireSessions(client, filtre, colonnes = '*') {
       .order('id')
       .range(debut, debut + TAILLE_PAGE - 1)
     if (error) throw new Error(`Lecture des sessions impossible : ${error.message}`)
-    lignes.push(...data.map(heuresCourtes))
+    // Ligne par ligne : pas de tableau intermédiaire ni de page entière passée en arguments.
+    for (const ligne of data) lignes.push(heuresCourtes(ligne))
     if (data.length < TAILLE_PAGE) return lignes
   }
 }
