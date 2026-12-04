@@ -6,6 +6,9 @@ Woovy permet aux surfeurs et watermen de consulter les conditions de leur spot, 
 
 - **Dépôt GitHub** : https://github.com/SamiIlyas-Nouicer/Woovy
 - **Site déployé (Vercel)** : https://woovy.vercel.app
+- **Page produit (défi Decathlon)** : https://woovy.vercel.app/#/materiel
+- **Page Légèreté (défi Red Bull)** : https://woovy.vercel.app/#/legerete
+- **Documentation** : [`docs/`](docs/) — [API](docs/api.md), [base de données](docs/base-de-donnees.md), [textes](docs/textes.md), [Toyota](docs/toyota.md), [Decathlon](docs/decathlon.md), [Brandak](docs/brandak.md), [mémoire](docs/memoire.md), [démo](docs/demo.md) ; rapport greenskill : [`greenskill/RAPPORT.md`](greenskill/RAPPORT.md)
 
 ---
 
@@ -77,9 +80,10 @@ Schéma SQL complet dans [`docs/base-de-donnees.md`](docs/base-de-donnees.md) et
 
 **Pour le surfeur, avant la session** (`#/conditions`)
 - Houle, période, vent, eau, air et courbe des marées du spot choisi (Open-Meteo, sans clé).
-- Les douze prochaines heures en bande défilante, chacune notée sur 5, et le « meilleur créneau » (`partage/qualite-surf.js` : houle, période, vent de terre ou de mer selon l'orientation du spot, marée). C'est une indication calculée par des règles simples, pas une prévision officielle.
+- Les douze prochaines heures en bande défilante, chacune notée sur 5 par rapport à la meilleure heure de la journée, et le « meilleur moment » limité aux deux ou trois meilleures heures qui se suivent (`partage/qualite-surf.js` : houle, période, vent de terre ou de mer selon l'orientation du spot, marée). C'est une indication calculée par des règles simples, pas une prévision officielle.
 - Première et dernière lumière, rappel « crème solaire minérale » quand l'indice UV dépasse 3, combinaison conseillée selon la température de l'eau.
 - Alerte « eau après la pluie » au-dessus de 10 mm en 48 heures (seuil indicatif choisi par l'équipe), avec un lien vers la qualité de l'eau.
+- Webcam du spot (API Webcams de Windy) : des images récentes, pas un flux vidéo.
 - Spots favoris en tête de liste, bouton « Spot le plus proche » (la position reste dans le téléphone).
 
 **Pendant** (`#/session`)
