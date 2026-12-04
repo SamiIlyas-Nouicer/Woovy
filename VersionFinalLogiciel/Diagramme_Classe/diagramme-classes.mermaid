@@ -1,0 +1,437 @@
+classDiagram
+direction TB
+
+class Session {
+  <<table sessions>>
+  +uuid id
+  +timestamptz cree_le
+  +string pseudo
+  +string ville
+  +string spot
+  +double latitude
+  +double longitude
+  +date date_session
+  +time heure_debut
+  +time heure_fin
+  +int duree_minutes
+  +string activite
+  +int baigneurs
+  +int pratiquants_nautiques
+  +int bateaux_peche
+  +int bateaux_loisir
+  +int bateaux_voile
+  +string[] produits
+  +string produit_autre
+  +string[] pollutions
+  +string[] symptomes
+  +string observations
+}
+
+class ConseilIA {
+  <<table conseils_ia>>
+  +string produit_id
+  +string niveau
+  +string texte
+  +string modele
+  +timestamptz cree_le
+}
+
+class Spot {
+  <<donnée>>
+  +string ville
+  +string spot
+  +double latitude
+  +double longitude
+  +int orientation
+}
+
+class Produit {
+  <<produits.json>>
+  +string id
+  +string nom
+  +string marque
+  +string nature
+  +string usage_surf
+  +string accroche
+  +string pour_qui
+  +Note note
+  +string poids
+  +Garantie garantie
+  +string[] images
+}
+
+class Variante {
+  +string libelle
+  +Couleur couleur
+  +string image
+  +string composition
+  +bool disponible
+}
+
+class Taille {
+  +string taille
+  +number prix
+  +number prix_precedent
+  +int quantite_lot
+  +number prix_unitaire
+  +bool disponible
+}
+
+class Avis {
+  <<avis-demo.json>>
+  +string id
+  +string produit_id
+  +int note
+  +date date
+  +string auteur_niveau
+  +string texte
+}
+
+class Conditions {
+  <<Open-Meteo>>
+  +heures[48] marine
+  +heures[48] meteo
+  +Source source
+}
+
+class Webcam {
+  <<Windy>>
+  +string titre
+  +string image
+  +string lien
+}
+
+class ApiSessions {
+  <<endpoint /api/sessions>>
+  +creerSession() POST
+  +lireCarnet() GET
+}
+class ApiSaisie {
+  <<endpoint /api/saisie>>
+  +remplirFormulaire() POST
+}
+class ApiConseil {
+  <<endpoint /api/conseil>>
+  +donnerConseil() POST
+}
+class ApiConditions {
+  <<endpoint /api/conditions>>
+  +lireConditions() GET
+}
+class ApiWebcam {
+  <<endpoint /api/webcam>>
+  +lireWebcamProche() GET
+}
+class ApiStatistiques {
+  <<endpoint /api/statistiques>>
+  +lireStatistiques() GET
+}
+class ApiSignalements {
+  <<endpoint /api/signalements>>
+  +listerSignalements() GET
+}
+class ApiExport {
+  <<endpoint /api/export>>
+  +exporterSessions() GET
+}
+
+class Http {
+  <<module>>
+  +repondreJson()
+  +repondreErreur()
+  +lireCorpsJson()
+  +creerFonction()
+}
+class SupabaseClient {
+  <<module>>
+  +obtenirClient()
+  +reinitialiserClient()
+}
+class DepotSessions {
+  <<module>>
+  +enregistrerSession()
+  +listerSessions()
+  +versSession()
+}
+class DepotConseils {
+  <<module>>
+  +lireConseil()
+  +enregistrerConseil()
+}
+class DepotSurfrider {
+  <<module>>
+  +lireSessions()
+  +lireSignalements()
+}
+class ParametresSurfrider {
+  <<module>>
+  +lireFiltreStatistiques()
+  +lireFiltreExport()
+  +lireFiltreSignalements()
+}
+class Statistiques {
+  <<module>>
+  +calculerStatistiques()
+}
+class Csv {
+  <<module>>
+  +sessionsEnCsv()
+  +cellule()
+}
+class OpenMeteo {
+  <<module>>
+  +lirePosition()
+  +chercherConditions()
+  +fusionnerConditions()
+}
+class ErreurOpenMeteo
+class Windy {
+  <<module>>
+  +chercherWebcam()
+  +lireWebcam()
+}
+class ServiceConseil {
+  <<module>>
+  +lireDemandeConseil()
+  +obtenirConseil()
+}
+class ServiceSaisie {
+  <<module>>
+  +lireDemandeSaisie()
+  +obtenirChamps()
+}
+class ClientClaude {
+  <<module>>
+  +MODELE claude-haiku-5-5
+  +appelerClaude()
+}
+class ConseilIAModule {
+  <<module conseil-ia>>
+  +MAX_TOKENS 400
+  +construireEntree()
+  +demanderConseilIa()
+}
+class SaisieIA {
+  <<module>>
+  +MAX_TOKENS 300
+  +construireConsigne()
+  +demanderChampsIa()
+}
+class SaisieRegles {
+  <<module>>
+  +lireDuree()
+  +lireLieu()
+  +champsParRegles()
+}
+
+class ValidationSession {
+  <<module partage/session>>
+  +ACTIVITES
+  +PRODUITS
+  +POLLUTIONS
+  +SYMPTOMES
+  +COMPTEURS
+  +validerSession()
+  +validerChampsPartiels()
+  +validerFiltreCarnet()
+  +calculerDureeMinutes()
+  +formaterDuree()
+  +dateDuJourParis()
+}
+class Catalogue {
+  <<module partage/produits>>
+  +trouverProduit()
+  +gabaritDe()
+  +sectionsDe()
+  +groupesVitrine()
+  +remiseDe()
+}
+class ConseilRegles {
+  <<module>>
+  +NIVEAUX
+  +conseilParRegles()
+  +estNiveau()
+}
+class Accessoires {
+  <<module>>
+  +accessoiresDe()
+  +usageDe()
+}
+class GuideTailles {
+  <<module>>
+  +guideTailles()
+  +recommanderTaille()
+}
+class SecondeVie {
+  <<module>>
+  +indiceReparabilite()
+  +carboneParAnnee()
+  +gestesDurabilite()
+}
+class AvisModule {
+  <<module partage/avis>>
+  +avisDe()
+  +trierAvis()
+  +themesRecurrents()
+}
+class QualiteSurf {
+  <<module>>
+  +noterHeures()
+  +meilleurCreneau()
+}
+
+class App {
+  <<React>>
+  +useEcran()
+  +ECRANS lazy
+}
+class ClientApi {
+  <<module>>
+  +appelerApi()
+}
+class ErreurApi
+class Navigation {
+  <<module>>
+  +ONGLETS
+  +ecranDepuisHash()
+  +hashDe()
+  +useEcran()
+}
+class Favoris {
+  <<module>>
+  +lireFavoris()
+  +basculerFavori()
+  +spotLePlusProche()
+}
+class SpotChoisi {
+  <<module>>
+  +choisirSpot()
+  +useSpotChoisi()
+}
+class Conditions_ecran {
+  <<écran Conditions>>
+}
+class MaSession {
+  <<écran Ma session>>
+}
+class RaconteSession {
+  <<composant>>
+}
+class MonCarnet {
+  <<écran Mon carnet>>
+}
+class EspaceSurfrider {
+  <<écran Espace Surfrider>>
+}
+class QualiteEau {
+  <<écran Qualité de l'eau>>
+}
+class MonMateriel {
+  <<écran Mon matériel>>
+}
+class Legerete {
+  <<écran>>
+}
+class Aide {
+  <<écran>>
+}
+
+Produit "1" *-- "1..*" Variante : possède
+Variante "1" *-- "1..*" Taille : possède
+Produit "1" --> "0..*" Avis : avisDe(produit_id)
+Produit "1" --> "0..2" ConseilIA : produit_id + niveau
+Spot "1" --> "0..*" Session : ville + spot
+Spot "1" --> "0..1" Conditions : latitude, longitude
+Spot "1" --> "0..1" Webcam : rayon 30 km
+
+ApiSessions ..> ValidationSession : valide
+ApiSessions ..> DepotSessions
+ApiSaisie ..> ServiceSaisie
+ApiConseil ..> ServiceConseil
+ApiConditions ..> OpenMeteo
+ApiWebcam ..> Windy
+ApiStatistiques ..> Statistiques
+ApiStatistiques ..> DepotSurfrider
+ApiStatistiques ..> ParametresSurfrider
+ApiSignalements ..> DepotSurfrider
+ApiSignalements ..> ParametresSurfrider
+ApiExport ..> Csv
+ApiExport ..> DepotSurfrider
+ApiExport ..> DepotSessions
+ApiSessions ..> Http
+ApiSaisie ..> Http
+ApiConseil ..> Http
+ApiConditions ..> Http
+ApiWebcam ..> Http
+ApiStatistiques ..> Http
+ApiSignalements ..> Http
+ApiExport ..> Http
+
+ServiceConseil ..> DepotConseils : cache
+ServiceConseil ..> ConseilIAModule : si clé API
+ServiceConseil ..> ConseilRegles : repli sans IA
+ServiceConseil ..> Catalogue
+ConseilIAModule ..> ClientClaude
+ServiceSaisie ..> SaisieIA : si clé API
+ServiceSaisie ..> SaisieRegles : repli sans IA
+ServiceSaisie ..> ValidationSession : validerChampsPartiels
+SaisieIA ..> ClientClaude
+DepotSessions ..> SupabaseClient
+DepotConseils ..> SupabaseClient
+DepotSurfrider ..> SupabaseClient
+DepotSessions ..> Session : lit et écrit
+DepotConseils ..> ConseilIA : lit et écrit
+DepotSurfrider ..> Session : lit
+Statistiques ..> Session : agrège
+Csv ..> Session : exporte
+OpenMeteo ..> Conditions : produit
+OpenMeteo ..> ErreurOpenMeteo : lève
+Windy ..> Webcam : produit
+ValidationSession ..> Session : valide
+Catalogue ..> Produit
+Catalogue ..> Accessoires
+Catalogue ..> AvisModule
+Catalogue ..> GuideTailles
+Catalogue ..> SecondeVie
+AvisModule ..> Avis
+ErreurApi --|> Error
+ErreurOpenMeteo --|> Error
+
+App *-- Navigation
+App o-- Conditions_ecran
+App o-- MaSession
+App o-- MonCarnet
+App o-- EspaceSurfrider
+App o-- QualiteEau
+App o-- MonMateriel
+App o-- Legerete
+App o-- Aide
+MaSession *-- RaconteSession
+ClientApi ..> ErreurApi : lève
+
+Conditions_ecran ..> ClientApi : /api/conditions, /api/webcam
+Conditions_ecran ..> QualiteSurf
+Conditions_ecran ..> Accessoires
+MaSession ..> ClientApi : /api/sessions POST
+MaSession ..> ValidationSession
+RaconteSession ..> ClientApi : /api/saisie POST
+MonCarnet ..> ClientApi : /api/sessions GET
+QualiteEau ..> ClientApi : /api/signalements
+EspaceSurfrider ..> ClientApi : /api/statistiques, /api/signalements, /api/export
+MonMateriel ..> ClientApi : /api/conseil POST
+MonMateriel ..> Catalogue
+Conditions_ecran ..> SpotChoisi
+MaSession ..> SpotChoisi
+MonCarnet ..> SpotChoisi
+QualiteEau ..> SpotChoisi
+SpotChoisi ..> Favoris
+Favoris ..> Spot
+
+ClientApi ..> ApiSessions
+ClientApi ..> ApiSaisie
+ClientApi ..> ApiConseil
+ClientApi ..> ApiConditions
+ClientApi ..> ApiWebcam
+ClientApi ..> ApiStatistiques
+ClientApi ..> ApiSignalements
+ClientApi ..> ApiExport
