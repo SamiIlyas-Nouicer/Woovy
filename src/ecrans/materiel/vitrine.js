@@ -15,10 +15,20 @@ export function carteProduit(produit) {
     remise: remiseDe(taille),
     note: produit.note,
     gabarit: gabaritDe(produit),
+    famille: produit.famille,
+    nature: produit.nature,
+    logo: produit.logo_marque,
+    demonstration: produit.demonstration === true,
   }
+}
+
+/** Produit demandé par l'adresse (« #/materiel?produit=… ») s'il existe, sinon le premier de la vitrine. */
+export function produitDeDepart(hash, groupes, trouver) {
+  const demande = new URLSearchParams(String(hash).split('?')[1]).get('produit')
+  return trouver(demande)?.id ?? groupes[0].produits[0].id
 }
 
 /** Photos de la fiche : celle de la couleur choisie d'abord, puis les autres photos du produit, sans doublon. */
 export function imagesDe(produit, rangVariante) {
-  return [...new Set([produit.variantes[rangVariante].image, ...produit.images])]
+  return [...new Set([produit.variantes[rangVariante].image, ...produit.images])].filter(Boolean)
 }

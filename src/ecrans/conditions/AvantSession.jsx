@@ -1,7 +1,7 @@
 import Icone from '../../composants/Icone.jsx'
 import { hashDe } from '../../navigation.js'
 import { TEXTES, remplir } from '../../textes.js'
-import { SEUIL_PLUIE_MM, SEUIL_UV, bandeHoraire, combinaisonPour, creneauAffiche, etoiles, formaterHeureMinute } from './conseils.js'
+import { PRODUIT_COMBINAISON, PRODUIT_CREME, SEUIL_PLUIE_MM, SEUIL_UV, bandeHoraire, combinaisonPour, creneauAffiche, etoiles, formaterHeureMinute } from './conseils.js'
 
 const T = TEXTES.conditions
 
@@ -68,14 +68,14 @@ export function ApresMesures({ conditions }) {
         <div className="conseil">
           <strong>{remplir(T.uv, { uv: Math.round(actuel.uv) })}</strong>
           <p>{T.uv_rappel}</p>
-          <a href={hashDe('materiel')}>{T.uv_lien}</a>
+          <a href={`${hashDe('materiel')}?produit=${PRODUIT_CREME}`}>{T.uv_lien}</a>
         </div>
       )}
       {combinaison && (
         <div className="conseil">
           <strong>{T.combinaison_titre}</strong>
           <p>{T.combinaisons[combinaison]}</p>
-          <a href={hashDe('materiel')}>{T.combinaison_lien}</a>
+          <a href={`${hashDe('materiel')}?produit=${PRODUIT_COMBINAISON}`}>{T.combinaison_lien}</a>
         </div>
       )}
       {pluie > SEUIL_PLUIE_MM && (

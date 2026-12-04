@@ -263,6 +263,13 @@ Le code les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `materiel.vitrine.selection` | Sélection Decathlon |
 | `materiel.vitrine.photos` | Photos du produit |
 | `materiel.vitrine.photo` | Photo {rang} sur {total} |
+| `materiel.vitrine.pour_surfer` | Pour surfer |
+| `materiel.vitrine.pour_spot` | Pour aller au spot |
+| `materiel.vitrine.demo` | Produit et avis de démonstration |
+| `materiel.vitrine.illustration` | Illustration : {nature} |
+| `materiel.conditions_titre` | Pour quelles conditions ? |
+| `materiel.conditions_eau` | Eau de {min} à {max} °C. |
+| `materiel.conditions_lien` | Voir les conditions de ton spot |
 | `materiel.avis` | avis |
 | `materiel.note_sur` | sur 5 |
 | `materiel.cote_surf` | Côté surf |
