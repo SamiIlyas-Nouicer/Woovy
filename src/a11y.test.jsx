@@ -3,12 +3,17 @@ import { resolve } from 'node:path'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
+import Ouverture from './composants/Ouverture.jsx'
+import Aide from './ecrans/Aide.jsx'
 import Conditions from './ecrans/Conditions.jsx'
 import EspaceSurfrider from './ecrans/EspaceSurfrider.jsx'
 import Legerete from './ecrans/Legerete.jsx'
 import MaSession from './ecrans/MaSession.jsx'
+import RaconteSession from './ecrans/ma-session/RaconteSession.jsx'
 import MonCarnet from './ecrans/MonCarnet.jsx'
 import MonMateriel from './ecrans/MonMateriel.jsx'
+import PartageSession from './ecrans/partage/PartageSession.jsx'
+import QualiteEau from './ecrans/QualiteEau.jsx'
 
 vi.mock('./ecrans/surfrider/CarteSpots.jsx', () => ({
   default: () => <div role="region" aria-label="Carte des spots fréquentés" />,
@@ -284,6 +289,75 @@ describe('Accessibilité (a11y)', () => {
 
     verifierHierarchieTitres(container)
     verifierTableaux(container)
+  })
+
+  it('respecte la hiérarchie de titres et les liens accessibles sur Qualité de l’eau', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          signalements: [
+            {
+              id: 's1',
+              spot: 'La Gravière',
+              ville: 'Hossegor',
+              date_session: '2026-12-04',
+              pollutions: ['dechets'],
+              symptomes: [],
+              observations: 'Bouteilles sur la plage',
+            },
+          ],
+        }),
+      }),
+    )
+
+    const { container } = render(<QualiteEau />)
+    await screen.findByRole('heading', { level: 2, name: 'Derniers relevés' })
+
+    verifierHierarchieTitres(container)
+    expect(screen.getByRole('link', { name: 'Signaler ce que je vois' })).toHaveAttribute('href', '#/session?eau')
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('respecte la hiérarchie de titres et le texte alternatif du QR code sur Aide', () => {
+    const { container } = render(<Aide />)
+    verifierHierarchieTitres(container)
+    const image = screen.getByRole('img')
+    expect(image.getAttribute('alt')?.trim()).toBeTruthy()
+    expect(image).toHaveAttribute('width', '240')
+    expect(image).toHaveAttribute('height', '240')
+    expect(image).toHaveAttribute('loading', 'lazy')
+  })
+
+  it('place le focus sur le bouton Passer et gère Échap sur Ouverture', () => {
+    const onFin = vi.fn()
+    render(<Ouverture onFin={onFin} />)
+
+    const bouton = screen.getByRole('button', { name: 'Passer' })
+    expect(bouton).toHaveFocus()
+    expect(screen.getByRole('img', { name: 'Woovy' })).toBeInTheDocument()
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(onFin).toHaveBeenCalledTimes(1)
+  })
+
+  it('expose les libellés, boutons nommés et zones de statut sur RaconteSession et PartageSession', () => {
+    const { container: c1 } = render(<RaconteSession preremplir={() => []} />)
+    expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument()
+    const champ = c1.querySelector('textarea[name="recit"]')
+    expect(champ).toBeInTheDocument()
+    expect(champ).toHaveAccessibleName()
+    expect(c1.querySelector('[role="status"]')).toBeInTheDocument()
+    expect(within(c1).getByRole('button')).toBeDisabled()
+
+    const { container: c2 } = render(
+      <PartageSession session={{ spot: 'La Gravière', duree_minutes: 90, date_session: '2026-12-04' }} />,
+    )
+    const boutonPartage = within(c2).getByRole('button', { name: 'Partager ma session' })
+    expect(boutonPartage).toBeEnabled()
+    expect(boutonPartage.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(c2.querySelector('[role="status"]')).toBeInTheDocument()
   })
 
   it('expose les repères ARIA principaux et le lien d’évitement sur App', async () => {
