@@ -110,3 +110,33 @@ Relevé issu de `git log origin/main --since="2026-12-03T12:00:00+01:00" --forma
    - `src/a11y.test.jsx` : vérifie les accolades équilibrées et les contrastes WCAG AA de `src/theme.css`, les titres, tableaux, repères ARIA et la navigation de tous les écrans.
    - `api/_lib/contrat.test.js` : vérifie la cohérence entre `api/`, `docs/api.md`, `docs/base-de-donnees.md`, `.env.example`, `src/donnees/memoire.js` et `greenskill/RAPPORT.md`.
 3. **Protection du dépôt public** : toutes les PR externes non sollicitées (issues de forks extérieurs, dont `#81`, `#85`, `#86`, `#92`, `#93`) ont été refusées et fermées sans approbation de workflow ni reprise de code.
+
+## 6. Scans de la nuit
+
+Scans du classement Toyota pour l'équipe « spyder edn », relevés dans `scores-history.json` du tableau des scores (heure de Paris). Total = qualité + pente + résilience + Heijunka + bonus ou malus.
+
+| Scan | Total | Qualité | Pente | Résilience | Heijunka | Bonus / malus |
+|---|---:|---:|---:|---:|---:|---:|
+| 3 déc., 23 h 05 | 22,18 | 18 | 0 | 0 | 9,18 | -5 |
+| 4 déc., 0 h 24 | 90,2 | 60 | 20 | 2,5 | 7,7 | 0 |
+| 4 déc., 0 h 58 | 88,78 | 60 | 20 | 2,5 | 6,28 | 0 |
+| 4 déc., 1 h 34 | 85,03 | 60 | 20 | 2,5 | 7,53 | -5 |
+| 4 déc., 1 h 43 | 85,21 | 60 | 20 | 2,5 | 7,71 | -5 |
+| 4 déc., 2 h 18 | 90,19 | 60 | 20 | 2,5 | 7,69 | 0 |
+| 4 déc., 2 h 31 | 92,78 | 60 | 20 | 5 | 7,78 | 0 |
+| 4 déc., 3 h 31 | 95,87 | 60 | 20 | 7,5 | 8,37 | 0 |
+| 4 déc., 3 h 47 | 96,02 | 60 | 20 | 7,5 | 8,52 | 0 |
+| 4 déc., 4 h 03 | 95,52 | 60 | 20 | 7,5 | 8,02 | 0 |
+| 4 déc., 4 h 16 | 93,6 | 60 | 20 | 10 | 8,6 | -5 |
+| 4 déc., 4 h 32 | 93,97 | 60 | 20 | 10 | 8,97 | -5 |
+| 4 déc., 4 h 47 | 98,97 | 60 | 20 | 10 | 8,97 | 0 |
+| 4 déc., 5 h 02 | 98,96 | 60 | 20 | 10 | 8,96 | 0 |
+| 4 déc., 5 h 17 | 93,8 | 60 | 20 | 10 | 8,8 | -5 |
+| 4 déc., 5 h 47 | 94,09 | 60 | 20 | 10 | 9,09 | -5 |
+| 4 déc., 6 h 12 | 99,03 | 60 | 20 | 10 | 9,03 | 0 |
+| 4 déc., 6 h 26 | 96,71 | 60 | 20 | 7,5 | 9,21 | 0 |
+| 4 déc., 6 h 43 | 91,77 | 60 | 20 | 7,5 | 9,27 | -5 |
+| 4 déc., 6 h 58 | 91,76 | 60 | 20 | 7,5 | 9,26 | -5 |
+| 4 déc., 7 h 12 | 91,43 | 60 | 20 | 7,5 | 8,93 | -5 |
+
+Dernier scan relevé : 4 décembre à 7 h 12, total 91,43.
