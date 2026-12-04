@@ -134,6 +134,10 @@ export default function MonCarnet() {
       <h1 id="titre-ecran">{T.titre}</h1>
       <p className="intro">{T.intro}</p>
 
+      {/* Carnet pas encore ouvert : l'illustration Brandak accueille, avant le champ du pseudo. */}
+      {pseudo === '' && (
+        <img className="carnet-accueil" src={illustrationVide} alt="" width="160" height="160" decoding="async" />
+      )}
       <form className="carnet-pseudo" onSubmit={chercher}>
         <Champ
           libelle={TEXTES.session.pseudo}

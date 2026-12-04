@@ -62,6 +62,14 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { level: 1, name: titre }, { timeout: 5000 })).toBeInTheDocument()
   })
 
+  it('range les liens annexes dans une carte « Plus »', () => {
+    render(<App />)
+
+    const pied = within(screen.getByRole('contentinfo', { name: 'Pied de page' }))
+    expect(pied.getByRole('heading', { level: 2, name: 'Plus' })).toBeInTheDocument()
+    expect(pied.getAllByRole('link')).toHaveLength(3)
+  })
+
   it('fait de « Mon matériel » un onglet, sans doublon dans l’en-tête', async () => {
     render(<App />)
     expect(screen.getAllByRole('link', { name: 'Mon matériel' })).toHaveLength(1)
