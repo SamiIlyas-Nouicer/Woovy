@@ -34,55 +34,88 @@ const AVIS_PAR_PRODUIT = avisDemo.reduce((parProduit, avis) => {
   return parProduit
 }, new Map())
 
+const ENTREES_THEMES = Object.entries(THEMES)
+
 /** Avis de démonstration d'un produit (liste vide s'il n'en a pas). */
 export const avisDe = (produitId) => AVIS_PAR_PRODUIT.get(produitId) ?? []
 
 /** Racines (cinq premières lettres) des mots assez longs d'un texte. */
-const racines = (texte) =>
-  new Set(
-    texte
-      .toLowerCase()
-      .split(SEPARATEURS)
-      .filter((mot) => mot.length >= LONGUEUR_RACINE)
-      .map((mot) => mot.slice(0, LONGUEUR_RACINE)),
-  )
+function racines(texte) {
+  const ensemble = new Set()
+  for (const mot of texte.toLowerCase().split(SEPARATEURS)) {
+    if (mot.length >= LONGUEUR_RACINE) ensemble.add(mot.slice(0, LONGUEUR_RACINE))
+  }
+  return ensemble
+}
 
 /** Racines des termes techniques du produit, tirées des valeurs de ses caractéristiques. */
 export function termesTechniques(produit) {
-  const valeurs = produit.caracteristiques
-    .filter((caracteristique) => caracteristique.libelle !== LIBELLE_NIVEAU)
-    .flatMap((caracteristique) => caracteristique.valeurs)
-  return racines(valeurs.join(' '))
+  const ensemble = new Set()
+  for (const caracteristique of produit.caracteristiques) {
+    if (caracteristique.libelle === LIBELLE_NIVEAU) continue
+    for (const valeur of caracteristique.valeurs) {
+      for (const mot of valeur.toLowerCase().split(SEPARATEURS)) {
+        if (mot.length >= LONGUEUR_RACINE) ensemble.add(mot.slice(0, LONGUEUR_RACINE))
+      }
+    }
+  }
+  return ensemble
 }
 
 /** Thèmes abordés par un texte, dans l'ordre de THEMES. */
 export function themesDe(texte) {
   const minuscules = texte.toLowerCase()
-  return Object.keys(THEMES).filter((theme) => THEMES[theme].some((mot) => minuscules.includes(mot)))
+  const trouves = []
+  for (const [theme, mots] of ENTREES_THEMES) {
+    if (mots.some((mot) => minuscules.includes(mot))) trouves.push(theme)
+  }
+  return trouves
 }
 
 const enJours = (date) => Date.parse(date) / JOUR_MS
 
-/** Raisons de remonter un avis pour ce niveau : [{ code, points }]. */
-function raisonsPour(avis, niveau, contexte) {
+/** Raisons et score pour remonter un avis selon le niveau choisi. */
+function evaluerAvis(avis, jours, niveau, contexte) {
   const themes = themesDe(avis.texte)
   const raisons = []
+  let score = 0
   if (niveau === 'debutant') {
     for (const theme of THEMES_DU_DEBUTANT) {
-      if (themes.includes(theme)) raisons.push({ code: theme, points: POINTS_THEME })
+      if (themes.includes(theme)) {
+        raisons.push(theme)
+        score += POINTS_THEME
+      }
     }
   } else {
-    const techniques = [...racines(avis.texte)].filter((racine) => contexte.techniques.has(racine)).length
-    if (techniques > 0) raisons.push({ code: 'technique', points: Math.min(techniques, MAX_TECHNIQUE) })
-    if (themes.includes('durabilite')) raisons.push({ code: 'durabilite', points: 1 })
+    let techniques = 0
+    for (const racine of racines(avis.texte)) {
+      if (contexte.techniques.has(racine)) techniques += 1
+    }
+    if (techniques > 0) {
+      raisons.push('technique')
+      score += Math.min(techniques, MAX_TECHNIQUE)
+    }
+    if (themes.includes('durabilite')) {
+      raisons.push('durabilite')
+      score += 1
+    }
   }
-  if (avis.auteur_niveau === niveau) raisons.push({ code: 'auteur', points: POINTS_AUTEUR })
-  if (themes.includes('mer')) raisons.push({ code: 'mer', points: 1 })
-  if (enJours(avis.date) >= contexte.seuilRecent) raisons.push({ code: 'recent', points: 1 })
-  return raisons
+  if (avis.auteur_niveau === niveau) {
+    raisons.push('auteur')
+    score += POINTS_AUTEUR
+  }
+  if (themes.includes('mer')) {
+    raisons.push('mer')
+    score += 1
+  }
+  if (jours >= contexte.seuilRecent) {
+    raisons.push('recent')
+    score += 1
+  }
+  return { avis, raisons, score }
 }
 
-const plusRecent = (a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)
+const plusRecent = (a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : a.id.localeCompare(b.id))
 const COMPARAISONS = {
   recents: plusRecent,
   notes_basses: (a, b) => a.note - b.note || plusRecent(a, b),
@@ -99,25 +132,31 @@ export function trierAvis(avis, produit, { tri, niveau }) {
   if (tri !== 'niveau' || !niveau) {
     return avis.toSorted(COMPARAISONS[tri] ?? plusRecent).map((un) => ({ avis: un, raisons: [] }))
   }
+  const joursParAvis = avis.map((un) => enJours(un.date))
+  let maxJours = -Infinity
+  for (const j of joursParAvis) {
+    if (j > maxJours) maxJours = j
+  }
   const contexte = {
-    techniques: termesTechniques(produit),
-    seuilRecent: Math.max(...avis.map((un) => enJours(un.date))) - JOURS_RECENT,
+    techniques: niveau === 'debutant' ? null : termesTechniques(produit),
+    seuilRecent: maxJours - JOURS_RECENT,
   }
   return avis
-    .map((un) => {
-      const raisons = raisonsPour(un, niveau, contexte)
-      return { avis: un, raisons: raisons.map(({ code }) => code), score: raisons.reduce((total, { points }) => total + points, 0) }
-    })
+    .map((un, i) => evaluerAvis(un, joursParAvis[i], niveau, contexte))
     .sort((a, b) => b.score - a.score || plusRecent(a.avis, b.avis))
     .map(({ avis: un, raisons }) => ({ avis: un, raisons }))
 }
 
 /** Thèmes cités par au moins deux avis : [{ theme, nombre }], du plus cité au moins cité. */
 export function themesRecurrents(avis) {
-  const comptes = new Map(Object.keys(THEMES).map((theme) => [theme, 0]))
-  for (const theme of avis.flatMap((un) => themesDe(un.texte))) comptes.set(theme, comptes.get(theme) + 1)
-  return [...comptes]
-    .map(([theme, nombre]) => ({ theme, nombre }))
-    .filter(({ nombre }) => nombre >= MIN_RECURRENT)
-    .sort((a, b) => b.nombre - a.nombre)
+  const comptes = new Map()
+  for (const un of avis) {
+    for (const theme of themesDe(un.texte)) comptes.set(theme, (comptes.get(theme) ?? 0) + 1)
+  }
+  const resultats = []
+  for (const [theme] of ENTREES_THEMES) {
+    const nombre = comptes.get(theme) ?? 0
+    if (nombre >= MIN_RECURRENT) resultats.push({ theme, nombre })
+  }
+  return resultats.sort((a, b) => b.nombre - a.nombre)
 }
