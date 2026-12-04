@@ -37,7 +37,6 @@ export function bandeHoraire(heures, orientation) {
     heure: formaterHeure(heure.heure),
     note: notes[rang],
     houle: formaterMesure(heure.houle_m, 'm'),
-    periode: formaterMesure(heure.houle_periode_s, 's', 0),
     vent: formaterMesure(heure.vent_noeuds, 'nds', 0),
     direction: heure.vent_direction,
     cardinal: pointCardinal(heure.vent_direction),

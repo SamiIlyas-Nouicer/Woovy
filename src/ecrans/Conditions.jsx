@@ -7,7 +7,7 @@ import WebcamSpot from './conditions/WebcamSpot.jsx'
 import { useSpotChoisi } from '../spot-choisi.js'
 import { TEXTES } from '../textes.js'
 import { useChargement } from '../useChargement.js'
-import { cartesConditions, formaterHeure } from './conditions/calculs.js'
+import { cartesConditions } from './conditions/calculs.js'
 import CourbeMaree from './conditions/CourbeMaree.jsx'
 import { chargerConditions } from './conditions/charger.js'
 
@@ -38,7 +38,6 @@ function Cartes({ conditions, spot }) {
       <AvantSession conditions={conditions} spot={spot} />
       <div className="conditions-grille">
       <div className="conditions-mesures">
-        <p className="intro">{`${T.prevision} ${formaterHeure(conditions.actuel.heure)}`}</p>
         <dl className="chiffres conditions-cartes">
           {cartesConditions(conditions).map((carte) => (
             <Carte key={carte.titre} {...carte} />
@@ -71,7 +70,8 @@ export default function Conditions() {
       </div>
       <p className="intro">{T.intro}</p>
 
-      <p className="conditions-lieu">{`${spot.spot} — ${spot.ville}`}</p>
+      {/* Le spot se lit dans la puce de l'en-tête : ici, seulement pour les lecteurs d'écran. */}
+      <p className="visuellement-cache">{`${spot.spot} — ${spot.ville}`}</p>
       <ChoixRapide spot={spot} onSpot={choisir} />
 
       <EtatChargement phase={phase} message={message} recharger={recharger} />
