@@ -38,6 +38,7 @@ export default function Vitrine({ groupes, idChoisi, onChoix }) {
         <h2 id="titre-vitrine">{T.vitrine.titre}</h2>
         <span className="badge">{T.vitrine.selection}</span>
       </div>
+      <div className="vitrine-groupes">
       {groupes.map((groupe) => (
         <div key={groupe.cle}>
           <h3 id={`vitrine-${groupe.cle}`}>{T.vitrine[groupe.cle]}</h3>
@@ -53,6 +54,7 @@ export default function Vitrine({ groupes, idChoisi, onChoix }) {
           </ul>
         </div>
       ))}
+      </div>
     </section>
   )
 }

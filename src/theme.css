@@ -17,7 +17,8 @@
   --couleur-primaire-fonce: color-mix(in srgb, var(--couleur-primaire) 70%, var(--couleur-texte));
   --couleur-sur-primaire: var(--couleur-blanc);
   --couleur-sur-accent: var(--couleur-texte);
-  --couleur-bordure: color-mix(in srgb, var(--couleur-primaire) 28%, var(--couleur-blanc));
+  /* Bordure des cartes de la maquette (#E4DEFB). */
+  --couleur-bordure: color-mix(in srgb, var(--couleur-primaire) 21%, var(--couleur-blanc));
   --couleur-erreur: #a4161a;
   --couleur-succes: #1b6b3a;
   --couleur-focus: var(--couleur-texte);
@@ -25,7 +26,9 @@
   --couleur-entete: color-mix(in srgb, var(--couleur-secondaire) 28%, var(--couleur-blanc));
 
   --police: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --rayon: 0.75rem;
+  /* Cartes de la maquette : rayon de 16 px ; bouton principal : 14 px. */
+  --rayon: 1rem;
+  --rayon-bouton: 0.875rem;
   --espace: 1rem;
   --hauteur-onglets: 4.25rem;
   --largeur-max: 40rem;
@@ -64,7 +67,7 @@ a {
 }
 
 h1 {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   line-height: 1.2;
   margin: 0 0 var(--espace);
 }
@@ -337,7 +340,7 @@ main:focus {
   color: var(--couleur-sur-primaire);
   background: var(--couleur-primaire);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--rayon-bouton);
   cursor: pointer;
 }
 
@@ -1370,9 +1373,9 @@ a.bouton {
   cursor: pointer;
 }
 
-/* Pastille choisie : texte foncé sur bleu clair (10,4:1), jaune pour la durée (12,8:1). */
+/* Pastille choisie : texte foncé sur jaune (12,8:1), comme sur la maquette. */
 .pastilles label:has(input:checked) {
-  background: var(--couleur-secondaire);
+  background: var(--couleur-accent);
   border-color: var(--couleur-texte);
   font-weight: 700;
 }
@@ -1868,10 +1871,94 @@ a.bouton {
   text-decoration: none;
 }
 
+/* Ma session : « Dicter ma session » ouvre le bloc Raconte ta session ; récapitulatif réservé aux grands écrans. */
+.dicter summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+}
+
+.dicter summary::-webkit-details-marker {
+  display: none;
+}
+
+.dicter[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+.dicter .raconte {
+  margin-block-end: 0;
+}
+
+.recapitulatif {
+  display: none;
+  gap: 0.75rem;
+  padding: var(--espace);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.recapitulatif h2,
+.recapitulatif p {
+  margin: 0;
+}
+
+.recapitulatif dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.recapitulatif dt {
+  font-size: 0.8125rem;
+  color: var(--couleur-texte-discret);
+}
+
+.recapitulatif dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.apercu-carte {
+  display: grid;
+  gap: 0.375rem;
+  justify-items: start;
+  aspect-ratio: 4 / 5;
+  max-width: 15rem;
+  padding: 1.25rem;
+  align-content: center;
+  font-weight: 700;
+  color: var(--couleur-sur-primaire);
+  background: var(--couleur-primaire-fonce);
+  border-radius: var(--rayon);
+}
+
+.apercu-carte strong {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--couleur-accent);
+}
+
+.apercu-pastille {
+  padding: 0.125rem 0.625rem;
+  font-size: 0.875rem;
+  color: var(--couleur-texte);
+  background: var(--couleur-blanc);
+  border-radius: 999px;
+}
+
+.apercu-carte small {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+}
+
 /* Responsive : mobile d'abord, mise en page large à partir de 900 px. */
 @media (min-width: 56.25em) {
   :root {
-    --largeur-max: 72rem;
+    /* Contenu centré sur 1100 px. */
+    --largeur-max: 68.75rem;
   }
 
   /* Les onglets du bas deviennent la navigation de l'en-tête. */
@@ -1886,9 +1973,14 @@ a.bouton {
     border: 0;
   }
 
+  .entete {
+    flex-wrap: nowrap;
+  }
+
   .entete .onglets ul {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
     gap: 0.25rem;
     max-width: none;
   }
@@ -1898,8 +1990,10 @@ a.bouton {
     gap: 0.375rem;
     min-height: 2.75rem;
     margin: 0;
-    padding: 0 0.875rem;
-    font-size: 1rem;
+    /* Cinq onglets sur une seule ligne dans 1100 px. */
+    padding: 0 0.625rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
     font-weight: 700;
     color: var(--couleur-texte);
     border-radius: 999px;
@@ -1926,16 +2020,8 @@ a.bouton {
     gap: 2rem;
   }
 
-  /* Conditions : mesures | marée et webcam. */
-  .conditions-grille {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 1.5rem;
-    align-items: start;
-  }
-
-  .conditions-cote {
-    padding-top: 2.25rem;
+  .conditions-cartes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   /* Espace Surfrider : chiffres, carte et graphique côte à côte. */
@@ -1954,13 +2040,79 @@ a.bouton {
   }
 
   /* Ma session : essentiel | plus de détails, envoi sur toute la largeur. */
-  .session-formulaire {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--espace) 2rem;
+  /* Ma session : formulaire à gauche, récapitulatif vivant à droite. */
+  .session-page {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 2rem;
     align-items: start;
   }
 
-  .session-envoi {
+  .recapitulatif {
+    display: grid;
+    position: sticky;
+    top: var(--espace);
+  }
+
+  /* Conditions : quatre mesures en ligne, marée et webcam côte à côte, conseils en trois colonnes. */
+  .conditions-cote {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .conseils {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .bande-horaire ol {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .bande-horaire li {
+    flex: 1 0 5.5rem;
+  }
+
+  /* Mon matériel : les deux groupes côte à côte, soit quatre cartes par ligne. */
+  .vitrine-groupes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .vitrine-groupes .vitrine-liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Mon carnet : chiffres en ligne, graphiques à gauche et liste à droite. */
+  .carnet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: dense;
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  .carnet > * {
     grid-column: 1 / -1;
+  }
+
+  .carnet > section[aria-labelledby='titre-semaines'],
+  .carnet > section[aria-labelledby='titre-exposition'] {
+    grid-column: 1;
+  }
+
+  .carnet > section[aria-labelledby='titre-liste'] {
+    grid-column: 2;
+    grid-row: span 2;
+  }
+
+  .carnet .chiffres {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   }
 }

@@ -151,6 +151,7 @@ viennent de Rémi et des maquettes.
 | `session.symptomes` | Symptômes après la session |
 | `session.observations` | Remarques |
 | `session.enregistrer` | Enregistrer ma session |
+| `session.dicter` | Dicter ma session |
 | `session.envoi` | Enregistrement… |
 | `session.succes` | Merci ! Ta session est bien envoyée à Surfrider. Chaque réponse aide l’océan. |
 | `session.nouvelle` | Enregistrer une autre session |
@@ -623,6 +624,12 @@ L'accroche de l'écran d'ouverture reste `appli.accroche`.
 | `webcam.lien` | Voir sur Windy |
 | `webcam.indisponible` | La webcam ne répond pas pour le moment. |
 | `details.titre` | Plus de détails (facultatif) |
+| `recapitulatif.titre` | Ta session en cours |
+| `recapitulatif.spot_vide` | Spot à choisir |
+| `recapitulatif.duree_vide` | Durée à choisir |
+| `recapitulatif.minutes` | {duree} min |
+| `recapitulatif.rien` | Rien à signaler |
+| `recapitulatif.apercu` | Aperçu de la carte à partager |
 
 ## Qualité de l'eau (écran)
 

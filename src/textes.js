@@ -126,6 +126,7 @@ export const TEXTES = {
     symptomes: 'Symptômes après la session',
     observations: 'Remarques',
     enregistrer: 'Enregistrer ma session',
+    dicter: 'Dicter ma session',
     envoi: 'Enregistrement…',
     succes: 'Merci ! Ta session est bien envoyée à Surfrider. Chaque réponse aide l’océan.',
     nouvelle: 'Enregistrer une autre session',
@@ -486,6 +487,14 @@ export const TEXTES = {
   },
   details: {
     titre: 'Plus de détails (facultatif)',
+  },
+  recapitulatif: {
+    titre: 'Ta session en cours',
+    spot_vide: 'Spot à choisir',
+    duree_vide: 'Durée à choisir',
+    minutes: '{duree} min',
+    rien: 'Rien à signaler',
+    apercu: 'Aperçu de la carte à partager',
   },
   raconte: {
     titre: 'Raconte ta session',
