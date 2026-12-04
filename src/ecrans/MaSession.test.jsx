@@ -194,7 +194,9 @@ describe('Ma session : fréquentation, produits et milieu', () => {
     const essentiel = within(container.querySelector('.session-essentiel'))
     expect(essentiel.getByRole('group', { name: 'Combien de temps ?' })).toBeInTheDocument()
     expect(essentiel.getByRole('group', { name: /^Qualité de l’eau/ })).toBeInTheDocument()
-    expect(essentiel.getByLabelText('Pseudo')).toBeInTheDocument()
+    // Le pseudo ne coupe plus le parcours : il est rangé avec le reste de la fiche.
+    expect(essentiel.queryByLabelText('Pseudo')).not.toBeInTheDocument()
+    expect(within(container.querySelector('.session-details')).getByLabelText('Pseudo')).toBeInTheDocument()
     expect(essentiel.getByRole('heading', { name: 'Raconte ta session' })).toBeInTheDocument()
     expect(screen.getByText('30 sec')).toBeInTheDocument()
 
