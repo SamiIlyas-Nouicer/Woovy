@@ -56,21 +56,23 @@ viennent de Rémi et des maquettes.
 | `conditions.intro` | Houle, vent et marée de ton spot, au même endroit. Plus besoin de jongler entre cinq sites. |
 | `conditions.choix_spot` | Spot |
 | `conditions.prevision` | Prévision pour |
+| `conditions.hauteur` | Hauteur |
 | `conditions.houle` | Houle |
 | `conditions.vagues` | Vagues |
 | `conditions.periode` | Période |
 | `conditions.direction` | Direction |
 | `conditions.vent` | Vent |
 | `conditions.rafales` | Rafales |
-| `conditions.meteo` | Météo |
 | `conditions.air` | Air |
 | `conditions.eau` | Eau |
-| `conditions.maree` | Marée |
 | `conditions.mer_monte` | Marée montante |
 | `conditions.mer_descend` | Marée descendante |
 | `conditions.mer_etale` | Mer étale |
-| `conditions.pleine_mer` | Pleine mer vers |
-| `conditions.basse_mer` | Basse mer vers |
+| `conditions.pleine_mer` | Pleine mer |
+| `conditions.basse_mer` | Basse mer |
+| `conditions.vers` | vers {heure} |
+| `conditions.courbe_marees` | Courbe des marées |
+| `conditions.courbe_libelle` | Niveau de la mer sur les prochaines 24 heures |
 | `conditions.maree_aide` | Estimation du niveau de la mer. Ce n’est pas un annuaire officiel des marées. |
 | `conditions.non_disponible` | Non disponible |
 | `conditions.j_y_vais` | Démarrer ma session |
@@ -556,6 +558,10 @@ L'accroche de l'écran d'ouverture reste `appli.accroche`.
 | `aide.astuce` | Sur iPhone, ouvre Woovy dans Safari, puis « Sur l’écran d’accueil ». Sur Android, choisis « Installer l’application ». |
 | `webcam.titre` | Webcam en direct |
 | `webcam.texte` | Emplacement réservé à la webcam du spot. Elle arrive bientôt. |
+| `webcam.voir` | Voir la webcam |
+| `webcam.alt` | Webcam : {titre} |
+| `webcam.lien` | Voir sur Windy |
+| `webcam.indisponible` | La webcam ne répond pas pour le moment. |
 | `details.titre` | Plus de détails (facultatif) |
 
 ## Raconte ta session

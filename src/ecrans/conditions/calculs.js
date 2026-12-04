@@ -72,19 +72,6 @@ export function tendanceMer(heures) {
   return ecart > 0 ? 'monte' : 'descend'
 }
 
-/** Prochaine pleine ou basse mer dans les heures prévues, ou null. */
-export function prochainExtreme(heures) {
-  for (let rang = 1; rang < heures.length - 1; rang += 1) {
-    const avant = heures[rang - 1].niveau_mer_m
-    const ici = heures[rang].niveau_mer_m
-    const apres = heures[rang + 1].niveau_mer_m
-    if (avant == null || ici == null || apres == null) continue
-    if (ici >= avant && ici > apres) return { type: 'haute', heure: heures[rang].heure }
-    if (ici <= avant && ici < apres) return { type: 'basse', heure: heures[rang].heure }
-  }
-  return null
-}
-
 /** Spot affiché à l'ouverture : celui de la dernière session s'il est connu, sinon le premier. */
 export function spotDeDepart(stockage) {
   const { ville, spot } = lireMemoire(stockage)
@@ -101,33 +88,24 @@ export function formaterDirection(degres) {
   return degres == null ? T.non_disponible : `${pointCardinal(degres)} (${Math.round(degres)}°)`
 }
 
-const TEXTES_TENDANCE = { monte: T.mer_monte, descend: T.mer_descend, etale: T.mer_etale }
-
-function lignesMaree(heures) {
-  const extreme = prochainExtreme(heures)
-  const details = []
-  if (extreme) {
-    const libelle = extreme.type === 'haute' ? T.pleine_mer : T.basse_mer
-    details.push(`${libelle} ${formaterHeure(extreme.heure)}`)
-  }
-  details.push(T.maree_aide)
-  return { titre: T.maree, valeur: TEXTES_TENDANCE[tendanceMer(heures)] ?? T.non_disponible, details }
-}
-
-/** Contenu des cartes de l'écran : un titre, la valeur principale et ses détails. */
-export function cartesConditions({ actuel, heures }) {
+/** Les quatre cartes de la maquette : un titre, une icône, la valeur principale et ses détails. */
+export function cartesConditions({ actuel }) {
   return [
     {
-      titre: T.houle,
+      titre: T.hauteur,
+      icone: 'conditions',
       valeur: formaterMesure(actuel.houle_m, 'm'),
-      details: [
-        `${T.periode} : ${formaterMesure(actuel.houle_periode_s, 's', 0)}`,
-        `${T.direction} : ${formaterDirection(actuel.houle_direction)}`,
-        `${T.vagues} : ${formaterMesure(actuel.vagues_m, 'm')}`,
-      ],
+      details: [`${T.vagues} : ${formaterMesure(actuel.vagues_m, 'm')}`],
+    },
+    {
+      titre: T.periode,
+      icone: 'horloge',
+      valeur: formaterMesure(actuel.houle_periode_s, 's', 0),
+      details: [`${T.houle} : ${formaterDirection(actuel.houle_direction)}`],
     },
     {
       titre: T.vent,
+      icone: 'vent',
       valeur: formaterMesure(actuel.vent_noeuds, 'nœuds', 0),
       details: [
         `${T.rafales} : ${formaterMesure(actuel.rafales_noeuds, 'nœuds', 0)}`,
@@ -135,19 +113,10 @@ export function cartesConditions({ actuel, heures }) {
       ],
     },
     {
-      titre: T.meteo,
-      valeur: texteMeteo(actuel.code_meteo),
-      details: [`${T.air} : ${formaterMesure(actuel.air_c, '°C')}`],
+      titre: T.eau,
+      icone: 'thermometre',
+      valeur: formaterMesure(actuel.eau_c, '°C'),
+      details: [`${T.air} : ${formaterMesure(actuel.air_c, '°C')}`, texteMeteo(actuel.code_meteo)],
     },
-    { titre: T.eau, valeur: formaterMesure(actuel.eau_c, '°C'), details: [] },
-    lignesMaree(heures),
   ]
-}
-
-/** Sépare la carte de la marée des mesures : elle a sa propre colonne sur grand écran. */
-export function separerMaree(cartes) {
-  return {
-    mesures: cartes.filter(({ titre }) => titre !== T.maree),
-    maree: cartes.find(({ titre }) => titre === T.maree),
-  }
 }

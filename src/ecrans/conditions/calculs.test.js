@@ -7,8 +7,6 @@ import {
   formaterMesure,
   pointCardinal,
   preparerSession,
-  prochainExtreme,
-  separerMaree,
   spotDeDepart,
   tendanceMer,
   texteMeteo,
@@ -89,22 +87,6 @@ describe('tendanceMer', () => {
   })
 })
 
-describe('prochainExtreme', () => {
-  it('trouve la prochaine pleine mer', () => {
-    expect(prochainExtreme(niveaux(0.1, 0.8, 1.4, 1.1))).toEqual({ type: 'haute', heure: '2026-12-04T02:00' })
-  })
-
-  it('trouve la prochaine basse mer', () => {
-    expect(prochainExtreme(niveaux(0.6, 0.23, -0.31, -0.9, -0.5))).toEqual({ type: 'basse', heure: '2026-12-04T03:00' })
-  })
-
-  it('ignore les trous et renvoie null sans extrême', () => {
-    expect(prochainExtreme(niveaux(0.1, null, 1.4, 1.1))).toBeNull()
-    expect(prochainExtreme(niveaux(0.1, 0.2, 0.3))).toBeNull()
-    expect(prochainExtreme([])).toBeNull()
-  })
-})
-
 describe('spotDeDepart', () => {
   it('reprend le spot de la dernière session', () => {
     const stockage = stockageDeTest({ 'woovy.surfeur': JSON.stringify({ pseudo: 'lea', ville: 'biarritz', spot: 'grande plage' }) })
@@ -144,42 +126,18 @@ describe('cartesConditions', () => {
     code_meteo: 0,
   }
 
-  it('décrit houle, vent, météo, eau et marée', () => {
-    const heures = [ACTUEL, ...niveaux(0.6, 0.23, -0.31, -0.9, -0.5).slice(1)]
-    expect(cartesConditions({ actuel: ACTUEL, heures })).toEqual([
-      { titre: 'Houle', valeur: '1,5 m', details: ['Période : 9 s', 'Direction : ONO (299°)', 'Vagues : 1,5 m'] },
-      { titre: 'Vent', valeur: '7 nœuds', details: ['Rafales : 8 nœuds', 'Direction : ESE (119°)'] },
-      { titre: 'Météo', valeur: 'Ciel dégagé', details: ['Air : 7,4 °C'] },
-      { titre: 'Eau', valeur: '15,1 °C', details: [] },
-      {
-        titre: 'Marée',
-        valeur: 'Marée descendante',
-        details: ['Basse mer vers 3 h', 'Estimation du niveau de la mer. Ce n’est pas un annuaire officiel des marées.'],
-      },
+  it('décrit hauteur, période, vent et eau, chacune avec son icône', () => {
+    expect(cartesConditions({ actuel: ACTUEL })).toEqual([
+      { titre: 'Hauteur', icone: 'conditions', valeur: '1,5 m', details: ['Vagues : 1,5 m'] },
+      { titre: 'Période', icone: 'horloge', valeur: '9 s', details: ['Houle : ONO (299°)'] },
+      { titre: 'Vent', icone: 'vent', valeur: '7 nœuds', details: ['Rafales : 8 nœuds', 'Direction : ESE (119°)'] },
+      { titre: 'Eau', icone: 'thermometre', valeur: '15,1 °C', details: ['Air : 7,4 °C', 'Ciel dégagé'] },
     ])
   })
 
   it('reste lisible quand des mesures manquent', () => {
     const vide = Object.fromEntries(Object.keys(ACTUEL).map((cle) => [cle, null]))
-    const cartes = cartesConditions({ actuel: vide, heures: [vide] })
 
-    expect(cartes[0].details[1]).toBe('Direction : Non disponible')
-    expect(cartes[4]).toMatchObject({ valeur: 'Non disponible', details: [expect.stringContaining('Estimation')] })
-  })
-
-  it('annonce la pleine mer', () => {
-    const heures = niveaux(0.1, 0.8, 1.4, 1.1)
-    expect(cartesConditions({ actuel: { ...ACTUEL, ...heures[0] }, heures })[4].details[0]).toBe('Pleine mer vers 2 h')
-  })
-})
-
-describe('separerMaree', () => {
-  it('met la marée à part et garde l’ordre des mesures', () => {
-    const maree = { titre: 'Marée', valeur: 'Mer étale', details: [] }
-    const houle = { titre: 'Houle', valeur: '1 m', details: [] }
-    const vent = { titre: 'Vent', valeur: '5 nœuds', details: [] }
-
-    expect(separerMaree([houle, maree, vent])).toEqual({ mesures: [houle, vent], maree })
-    expect(separerMaree([houle]).maree).toBeUndefined()
+    expect(cartesConditions({ actuel: vide })[1].details[0]).toBe('Houle : Non disponible')
   })
 })

@@ -527,6 +527,10 @@ a.bouton {
 }
 
 .chiffres dt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   font-size: 0.875rem;
   color: var(--couleur-texte-discret);
 }
@@ -938,14 +942,94 @@ a.bouton {
   font-weight: 700;
 }
 
+/* Quatre cartes bleu clair, deux par ligne, comme la maquette. */
 .conditions-cartes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-bottom: var(--espace);
 }
 
-/* La marée a sa propre colonne : sa carte prend toute la largeur. */
-.conditions-maree {
-  grid-template-columns: 1fr;
+.conditions-cartes div {
+  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
+  border-color: var(--couleur-secondaire);
+}
+
+.conditions-cartes dt {
+  color: var(--couleur-texte);
+}
+
+/* Courbe des marées : carte bleu clair, tracé violet, pleine mer en jaune. */
+.conditions-courbe {
   margin-bottom: var(--espace);
+  padding: 0.75rem;
+  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
+  border: 1px solid var(--couleur-secondaire);
+  border-radius: var(--rayon);
+}
+
+.conditions-courbe h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.conditions-tendance {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--couleur-texte-discret);
+}
+
+.conditions-courbe svg {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  margin-top: 0.5rem;
+  border-bottom: 1px solid var(--couleur-secondaire);
+}
+
+.maree-aire {
+  fill: color-mix(in srgb, var(--couleur-secondaire) 55%, var(--couleur-blanc));
+}
+
+.maree-trace {
+  fill: none;
+  stroke: var(--couleur-primaire);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.maree-repere {
+  stroke: var(--couleur-texte);
+  stroke-width: 1;
+}
+
+.maree-haute {
+  fill: var(--couleur-accent);
+}
+
+.maree-basse {
+  fill: var(--couleur-texte);
+}
+
+.maree-maintenant {
+  fill: var(--couleur-primaire);
+}
+
+.conditions-extremes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.conditions-extremes dt {
+  font-size: 0.875rem;
+  color: var(--couleur-texte-discret);
+}
+
+.conditions-extremes dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
 .chiffres .conditions-detail {
@@ -1166,6 +1250,22 @@ a.bouton {
 .conditions-webcam p {
   margin: 0;
   color: var(--couleur-texte-discret);
+}
+
+/* Image de la webcam : jamais plus large que sa taille d'origine ni que la carte. */
+.conditions-webcam img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0.5rem auto;
+  border-radius: var(--rayon);
+}
+
+.conditions-webcam a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 .session-envoi {
