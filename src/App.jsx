@@ -1,7 +1,9 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import Onglets from './composants/Onglets.jsx'
 import Ouverture from './composants/Ouverture.jsx'
-import { hashDe, useEcran } from './navigation.js'
+import PuceSpot from './composants/PuceSpot.jsx'
+import logo from '../package_design/Brandak/logo_woovy_rond.png'
+import { ECRANS_AVEC_SPOT, hashDe, useEcran } from './navigation.js'
 import { ouvertureAMontrer, retenirOuverture } from './ouverture.js'
 import { TEXTES } from './textes.js'
 
@@ -47,7 +49,11 @@ export default function App() {
         {TEXTES.appli.aller_au_contenu}
       </a>
       <header className="entete">
-        <p className="entete-nom">{TEXTES.appli.nom}</p>
+        <p className="entete-nom">
+          <img src={logo} alt="" width="36" height="36" decoding="async" />
+          {TEXTES.appli.nom}
+        </p>
+        {ECRANS_AVEC_SPOT.includes(ecran) && <PuceSpot />}
         {/* Onglets du bas sur téléphone, navigation dans l'en-tête à partir de 900 px. */}
         <Onglets ecranActif={ecran} />
         <a href={hashDe('materiel')} aria-current={ecran === 'materiel' ? 'page' : undefined}>

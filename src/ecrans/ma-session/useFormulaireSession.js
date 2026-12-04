@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { validerSession } from '../../../partage/session.js'
 import { appelerApi } from '../../client-api.js'
+import { ecouterSpot } from '../../spot-choisi.js'
 import { TEXTES } from '../../textes.js'
 import { avecCoordonnees, ecrireMemoire, lireMemoire, valeursInitiales } from './formulaire.js'
 import { appliquerChamps } from './raconte.js'
@@ -13,6 +14,9 @@ export function useFormulaireSession() {
   const [erreurs, setErreurs] = useState({})
   const [etat, setEtat] = useState('saisie')
   const [message, setMessage] = useState('')
+
+  // Le spot choisi dans l'en-tête remplit la ville et le spot du formulaire.
+  useEffect(() => ecouterSpot(({ ville, spot }) => setValeurs((avant) => ({ ...avant, ville, spot }))), [])
 
   const modifier = (champ, valeur) => setValeurs((avant) => ({ ...avant, [champ]: valeur }))
 

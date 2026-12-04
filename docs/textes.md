@@ -35,6 +35,12 @@ viennent de Rémi et des maquettes.
 | `nav.materiel` | Mon matériel |
 | `nav.legerete` | Légèreté |
 
+## En-tête
+
+| Clé | Texte |
+|---|---|
+| `entete.spot` | Spot choisi |
+
 ## Pied de page
 
 | Clé | Texte |

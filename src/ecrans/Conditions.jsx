@@ -1,10 +1,9 @@
-import { useState } from 'react'
-import ChoixSpot from '../composants/ChoixSpot.jsx'
 import EtatChargement from '../composants/EtatChargement.jsx'
 import { hashDe } from '../navigation.js'
+import { useSpotChoisi } from '../spot-choisi.js'
 import { TEXTES } from '../textes.js'
 import { useChargement } from '../useChargement.js'
-import { cartesConditions, formaterHeure, preparerSession, separerMaree, spotDeDepart } from './conditions/calculs.js'
+import { cartesConditions, formaterHeure, separerMaree } from './conditions/calculs.js'
 import { chargerConditions } from './conditions/charger.js'
 
 const T = TEXTES.conditions
@@ -51,7 +50,7 @@ function Cartes({ conditions }) {
 }
 
 export default function Conditions() {
-  const [spot, setSpot] = useState(() => spotDeDepart(globalThis.localStorage))
+  const [spot] = useSpotChoisi()
   const { phase, donnees, message, recharger } = useChargement(chargerConditions, spot)
 
   return (
@@ -59,13 +58,13 @@ export default function Conditions() {
       <h1 id="titre-ecran">{T.titre}</h1>
       <p className="intro">{T.intro}</p>
 
-      <ChoixSpot libelle={T.choix_spot} spot={spot} onChoix={setSpot} className="champ conditions-spot" />
+      <p className="conditions-lieu">{`${spot.spot} — ${spot.ville}`}</p>
 
       <EtatChargement phase={phase} message={message} recharger={recharger} />
       {phase === 'pret' && (donnees.actuel ? <Cartes conditions={donnees} /> : <p>{T.non_disponible}</p>)}
 
       <p className="conditions-action">
-        <a className="bouton" href={hashDe('session')} onClick={() => preparerSession(globalThis.localStorage, spot)}>
+        <a className="bouton" href={hashDe('session')}>
           {T.j_y_vais}
         </a>
         <span className="intro">{T.j_y_vais_aide}</span>

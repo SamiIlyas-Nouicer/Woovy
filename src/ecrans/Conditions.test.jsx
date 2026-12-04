@@ -1,7 +1,16 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { lireMemoire } from './ma-session/formulaire.js'
+import PuceSpot from '../composants/PuceSpot.jsx'
 import Conditions from './Conditions.jsx'
+
+// Le spot se choisit dans la puce de l'en-tête : on la rend avec l'écran.
+const ecran = () => (
+  <>
+    <PuceSpot />
+    <Conditions />
+  </>
+)
 
 const ACTUEL = {
   heure: '2026-12-04T14:00',
@@ -41,13 +50,13 @@ afterEach(() => {
 
 describe('Conditions', () => {
   it('affiche houle, vent, météo, eau et marée du premier spot', async () => {
-    render(<Conditions />)
+    render(ecran())
 
     expect(screen.getByRole('heading', { level: 1, name: 'Conditions' })).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Chargement…')
     expect(await screen.findByText('Prévision pour 14 h')).toBeInTheDocument()
 
-    expect(screen.getByLabelText('Spot')).toHaveDisplayValue('Hossegor — La Gravière')
+    expect(screen.getByLabelText('Spot choisi')).toHaveDisplayValue('La Gravière — Hossegor')
     expect(fetch).toHaveBeenCalledWith('/api/conditions?latitude=43.672&longitude=-1.444', { method: 'GET' })
     expect(screen.getByText('Houle').nextSibling).toHaveTextContent('1,5 m')
     expect(screen.getByText('Direction : ONO (299°)')).toBeInTheDocument()
@@ -58,7 +67,7 @@ describe('Conditions', () => {
   })
 
   it('range la marée à côté des mesures, avec l’emplacement de la webcam', async () => {
-    const { container } = render(<Conditions />)
+    const { container } = render(ecran())
     await screen.findByText('Prévision pour 14 h')
 
     const cote = container.querySelector('.conditions-cote')
@@ -68,7 +77,7 @@ describe('Conditions', () => {
   })
 
   it('cite Open-Meteo avec un lien', async () => {
-    render(<Conditions />)
+    render(ecran())
 
     expect(screen.getByRole('link', { name: 'Weather data by Open-Meteo.com' })).toHaveAttribute(
       'href',
@@ -79,14 +88,15 @@ describe('Conditions', () => {
 
   it('part du spot de la dernière session et recharge quand on change de spot', async () => {
     localStorage.setItem('woovy.surfeur', JSON.stringify({ pseudo: 'lea', ville: 'Plomeur', spot: 'La Torche' }))
-    render(<Conditions />)
-    const choix = screen.getByLabelText('Spot')
-    expect(choix).toHaveDisplayValue('Plomeur — La Torche')
+    render(ecran())
+    const choix = screen.getByLabelText('Spot choisi')
+    expect(choix).toHaveDisplayValue('La Torche — Plomeur')
     await screen.findByText('Prévision pour 14 h')
 
     fireEvent.change(choix, { target: { value: '5' } })
 
-    expect(choix).toHaveDisplayValue('Biarritz — Côte des Basques')
+    expect(choix).toHaveDisplayValue('Côte des Basques — Biarritz')
+    expect(screen.getByText('Côte des Basques — Biarritz', { selector: 'p' })).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Chargement…')
     await screen.findByText('Prévision pour 14 h')
     expect(fetch).toHaveBeenLastCalledWith('/api/conditions?latitude=43.478&longitude=-1.567', { method: 'GET' })
@@ -94,8 +104,8 @@ describe('Conditions', () => {
 
   it('« Démarrer ma session » ouvre Ma session avec le spot choisi, sans perdre le pseudo', async () => {
     localStorage.setItem('woovy.surfeur', JSON.stringify({ pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord', activite: 'nage' }))
-    render(<Conditions />)
-    fireEvent.change(screen.getByLabelText('Spot'), { target: { value: '13' } })
+    render(ecran())
+    fireEvent.change(screen.getByLabelText('Spot choisi'), { target: { value: '13' } })
 
     const bouton = screen.getByRole('link', { name: 'Démarrer ma session' })
     expect(bouton).toHaveAttribute('href', '#/session')
@@ -107,7 +117,7 @@ describe('Conditions', () => {
 
   it('affiche l’erreur et réessaie', async () => {
     fetch.mockResolvedValueOnce(reponse({ erreur: 'Les conditions sont indisponibles pour le moment.' }, false, 502))
-    render(<Conditions />)
+    render(ecran())
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Les conditions sont indisponibles pour le moment.')
     fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
@@ -118,7 +128,7 @@ describe('Conditions', () => {
 
   it('signale des conditions non disponibles quand Open-Meteo ne renvoie aucune heure', async () => {
     fetch.mockResolvedValueOnce(reponse({ ...CONDITIONS, actuel: null, heures: [] }))
-    render(<Conditions />)
+    render(ecran())
 
     expect(await screen.findByText('Non disponible')).toBeInTheDocument()
     expect(screen.queryByText('Houle')).not.toBeInTheDocument()

@@ -5,14 +5,10 @@
   "lang": "fr",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f8fa",
-  "theme_color": "#0b4f6c",
+  "background_color": "#7E64E8",
+  "theme_color": "#7E64E8",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

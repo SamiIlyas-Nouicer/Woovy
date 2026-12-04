@@ -18,6 +18,9 @@ export const TEXTES = {
     materiel: 'Mon matériel',
     legerete: 'Légèreté',
   },
+  entete: {
+    spot: 'Spot choisi',
+  },
   pied: {
     libelle: 'Pied de page',
     legerete: 'Légèreté et mémoire (< 300 Mo)',
