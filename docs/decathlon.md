@@ -38,7 +38,8 @@ dans `partage/avis-demo.json` ; les dates y sont ajoutées par l'équipe (les fi
 n'en donnent pas).
 
 Pour les chaussettes et le vélo, `logo_marque` reprend le `brandLogoUrl` fourni
-par Decathlon : c'est cette image qui est affichée, aucun logo n'est dessiné.
+par Decathlon, demandé en 120 px de large (1 à 2 Ko au lieu de 11 à 25 Ko) : c'est cette
+image qui est affichée, aucun logo n'est dessiné.
 
 La vitrine range les produits d'après les sports de la fiche : « Pour surfer »
 (le sport « surf » est cité), puis « Pour aller au spot ».
