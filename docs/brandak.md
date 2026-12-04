@@ -50,6 +50,15 @@ Dans l'appli, le spot, la durée et la date viennent de la session enregistrée.
 - `logo_pages_woovy.png` : le cercle intérieur est déformé sur les bords. On utilise la version `.jpg`.
 - Ancienne version des maquettes (3 écrans) : textes périmés.
 
-## Captures à faire (sur le site en ligne)
+## Captures
 
-Une capture par design en place : accueil, écran vide, aperçu du lien dans un message, page d'aide avec le QR code, carte de session partagée.
+Captures prises sur le site en ligne (https://woovy.vercel.app) le 4 décembre vers 6 h 40. Elles sont jointes au dépôt du défi (dossier « captures » des rendus), pas dans ce dépôt Git. Si l'appli change, elles sont à refaire : une capture doit montrer l'appli telle qu'elle est en ligne.
+
+| Fichier | Écran | Design montré |
+|---|---|---|
+| `1-ecran-ouverture.jpg` | Écran d'ouverture | `ecran_ouverture_woovy.png` |
+| `2-ecran-vide-mon-carnet.jpg` | Mon carnet, sans session | `ecran_vide_woovy.svg` |
+| `3-aide-qr-code.jpg` | Page « Besoin d'aide ? » | `qr_aide_woovy.png` |
+| `4-conditions-webcam.jpg` | Conditions, webcam du spot ouverte | Thème du pack (couleurs et cartes) |
+| `5-carte-de-session-pc.jpg` | Carte de session à partager, aperçu sur PC | `carte_session_woovy.png` (le détournement) |
+| `6-apercu-du-lien.png` | Aperçu du lien partagé | `apercu_lien_woovy.png` |
