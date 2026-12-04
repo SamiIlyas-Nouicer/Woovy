@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
+import Aide from './ecrans/Aide.jsx'
 import Conditions from './ecrans/Conditions.jsx'
 import EspaceSurfrider from './ecrans/EspaceSurfrider.jsx'
 import Legerete from './ecrans/Legerete.jsx'
@@ -309,6 +310,16 @@ describe('Accessibilité (a11y)', () => {
     verifierHierarchieTitres(container)
     expect(screen.getByRole('link', { name: 'Signaler ce que je vois' })).toHaveAttribute('href', '#/session?eau')
     expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('respecte la hiérarchie de titres et le texte alternatif du QR code sur Aide', () => {
+    const { container } = render(<Aide />)
+    verifierHierarchieTitres(container)
+    const image = screen.getByRole('img')
+    expect(image.getAttribute('alt')?.trim()).toBeTruthy()
+    expect(image).toHaveAttribute('width', '240')
+    expect(image).toHaveAttribute('height', '240')
+    expect(image).toHaveAttribute('loading', 'lazy')
   })
 
   it('expose les repères ARIA principaux et le lien d’évitement sur App', async () => {
