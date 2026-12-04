@@ -191,7 +191,7 @@ describe('Accessibilité (a11y)', () => {
     verifierTableaux(container)
   })
 
-  it('respecte la hiérarchie de titres et le label spot sur Conditions', async () => {
+  it('respecte la hiérarchie de titres et le nom du spot sur Conditions', async () => {
     const actuel = {
       heure: '2026-12-04T14:00',
       vagues_m: 1.5,
@@ -217,7 +217,7 @@ describe('Accessibilité (a11y)', () => {
     await screen.findByText('Prévision pour 14 h')
 
     verifierHierarchieTitres(container)
-    expect(screen.getByLabelText('Spot')).toBeInTheDocument()
+    expect(screen.getByText('La Gravière — Hossegor')).toBeInTheDocument()
   })
 
   it('respecte la hiérarchie de titres et le formulaire pseudo sur Mon carnet', async () => {
