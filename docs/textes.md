@@ -252,13 +252,21 @@ Le code les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `carnet.liste` | Mes sessions |
 | `carnet.pollutions` | Pollution vue |
 | `carnet.symptomes` | Symptômes |
+| `carnet.serie` | Semaines d’affilée |
+| `carnet.mois` | Ce mois-ci |
+| `carnet.record` | Plus longue session |
+| `carnet.favori` | Spot favori |
+| `carnet.semaines` | Mes 8 dernières semaines |
+| `carnet.semaines_titre` | Minutes dans l’eau par semaine |
+| `carnet.exporter` | Exporter mes sessions |
+| `carnet.exporter_aide` | Fichier CSV de tes sessions, à ouvrir dans un tableur. |
 
 ## Mon matériel
 
 | Clé | Texte |
 |---|---|
 | `materiel.titre` | Mon matériel |
-| `materiel.intro` | Deux équipements Decathlon pour ta session : la page s’adapte à chaque produit. |
+| `materiel.intro` | Du matériel pour surfer et pour aller au spot : la page s’adapte à chaque produit. |
 | `materiel.vitrine.titre` | Les produits |
 | `materiel.vitrine.selection` | Sélection Decathlon |
 | `materiel.vitrine.photos` | Photos du produit |

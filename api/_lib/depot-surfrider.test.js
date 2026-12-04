@@ -52,6 +52,14 @@ describe('lireSessions', () => {
     ])
   })
 
+  it('ne lit que les sessions d’un surfeur quand un pseudo est donné', async () => {
+    const { client, appels } = fauxClient({ data: [], error: null })
+
+    await lireSessions(client, { pseudo: 'lea_40' })
+
+    expect(appels).toContainEqual(['eq', 'pseudo', 'lea_40'])
+  })
+
   it('n’applique aucun filtre absent et lit toutes les colonnes par défaut', async () => {
     const { client, appels } = fauxClient({ data: [], error: null })
 

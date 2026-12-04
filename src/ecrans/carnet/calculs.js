@@ -1,5 +1,6 @@
 // Calculs de « Mon carnet » : bilan d'un surfeur à partir de ses sessions.
 // Fonctions pures, sans React.
+import { decalerJours, lundiDe } from '../../../partage/semaine.js'
 
 const MOIS_AFFICHES = 12
 const comparerMois = (a, b) => (a.mois < b.mois ? -1 : 1)
@@ -62,6 +63,42 @@ export function bilanCarnet(sessions, aujourdhui) {
     par_spot_mois: [...parSpotMois.values()],
   }
 }
+
+/**
+ * Repères du surfeur sur toutes ses sessions : semaines d'affilée avec au moins une
+ * session, plus longue session, total du mois en cours et détail par semaine
+ * (même forme que GET /api/statistiques, pour le graphique des huit semaines).
+ */
+export function reperesCarnet(sessions, aujourdhui) {
+  const parSemaine = new Map()
+  const moisCourant = aujourdhui.slice(0, 7)
+  const mois = { sessions: 0, minutes: 0 }
+  let record = null
+
+  for (const session of sessions) {
+    const { date_session: date, duree_minutes: duree } = session
+    const semaine = lundiDe(date)
+    const groupe = parSemaine.get(semaine)
+    if (groupe) incrementer(groupe, duree)
+    else parSemaine.set(semaine, { semaine, sessions: 1, minutes: duree })
+    if (date.startsWith(moisCourant)) incrementer(mois, duree)
+    if (record === null || duree > record.duree_minutes) record = session
+  }
+
+  // La série reste en cours tant que la semaine d'avant a eu sa session.
+  let semaine = lundiDe(aujourdhui)
+  if (!parSemaine.has(semaine)) semaine = decalerJours(semaine, -7)
+  let serie = 0
+  while (parSemaine.has(semaine)) {
+    serie += 1
+    semaine = decalerJours(semaine, -7)
+  }
+
+  return { serie_semaines: serie, record, mois, par_semaine: [...parSemaine.values()], periode: { au: aujourdhui } }
+}
+
+/** Adresse du CSV des sessions d'un surfeur (GET /api/export?pseudo=). */
+export const adresseExportSurfeur = (pseudo) => `/api/export?${new URLSearchParams({ pseudo })}`
 
 /** « 08:15:00 » et « 09:45 » → « 08:15 – 09:45 ». */
 export function libelleHoraires({ heure_debut: debut, heure_fin: fin }) {

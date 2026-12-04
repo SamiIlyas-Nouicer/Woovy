@@ -7,13 +7,15 @@ import EtatChargement from '../composants/EtatChargement.jsx'
 import { hashDe } from '../navigation.js'
 import { TEXTES } from '../textes.js'
 import { useChargement } from '../useChargement.js'
-import { bilanCarnet } from './carnet/calculs.js'
+import Icone from '../composants/Icone.jsx'
+import { adresseExportSurfeur, bilanCarnet, reperesCarnet } from './carnet/calculs.js'
 import ListeSessions from './carnet/ListeSessions.jsx'
 import { ecrireMemoire, lireMemoire } from './ma-session/formulaire.js'
-import { formaterNombre, formaterTemps } from './surfrider/calculs.js'
+import { formaterNombre, formaterTemps, serieHebdomadaire } from './surfrider/calculs.js'
 
 // Le graphique n'est téléchargé que si le carnet contient des sessions.
 const GraphiqueExposition = lazy(() => import('./surfrider/GraphiqueExposition.jsx'))
+const GraphiqueSemaines = lazy(() => import('./surfrider/GraphiqueSemaines.jsx'))
 
 const T = TEXTES.carnet
 const LIMITE = 200
@@ -27,6 +29,8 @@ async function chargerCarnet(pseudo) {
 
 function Bilan({ sessions }) {
   const bilan = useMemo(() => bilanCarnet(sessions, dateDuJourParis()), [sessions])
+  const reperes = useMemo(() => reperesCarnet(sessions, dateDuJourParis()), [sessions])
+  const favori = bilan.par_spot[0]
 
   return (
     <>
@@ -46,7 +50,33 @@ function Bilan({ sessions }) {
             <dt>{T.spots}</dt>
             <dd>{formaterNombre(bilan.par_spot.length)}</dd>
           </div>
+          <div>
+            <dt>{T.serie}</dt>
+            <dd>{formaterNombre(reperes.serie_semaines)}</dd>
+          </div>
+          <div>
+            <dt>{T.mois}</dt>
+            <dd>{formaterTemps(reperes.mois.minutes)}</dd>
+          </div>
+          <div>
+            <dt>{T.record}</dt>
+            <dd>{formaterTemps(reperes.record.duree_minutes)}</dd>
+            <dd className="conditions-detail">{reperes.record.spot}</dd>
+          </div>
+          {favori && (
+            <div>
+              <dt>{T.favori}</dt>
+              <dd className="carnet-favori">{favori.spot}</dd>
+              <dd className="conditions-detail">{favori.ville}</dd>
+            </div>
+          )}
         </dl>
+      </section>
+      <section aria-labelledby="titre-semaines">
+        <h2 id="titre-semaines">{T.semaines}</h2>
+        <Suspense fallback={<p role="status">{TEXTES.appli.chargement}</p>}>
+          <GraphiqueSemaines serie={serieHebdomadaire(reperes)} cle="minutes" forme="barres" titre={T.semaines_titre} unite=" min" />
+        </Suspense>
       </section>
       {bilan.total_sessions > 0 && (
         <section aria-labelledby="titre-exposition">
@@ -128,6 +158,13 @@ export default function MonCarnet() {
           <section aria-labelledby="titre-liste">
             <h2 id="titre-liste">{T.liste}</h2>
             <ListeSessions sessions={sessions} />
+            <p className="export">
+              <a className="bouton-secondaire carnet-export" href={adresseExportSurfeur(pseudo)} download>
+                <Icone nom="telecharger" taille={18} />
+                {T.exporter}
+              </a>
+              <span className="intro">{T.exporter_aide}</span>
+            </p>
           </section>
         </>
       )}

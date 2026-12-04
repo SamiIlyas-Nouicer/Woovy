@@ -106,6 +106,12 @@ export function parametresApi({ spot, periode }, aujourdhui) {
   }
 }
 
+/** Adresse de l'export CSV avec les filtres choisis (GET /api/export?du=&ville=&spot=). */
+export function adresseExport(parametres) {
+  const choisis = Object.entries(parametres).filter(([, valeur]) => valeur !== undefined)
+  return choisis.length === 0 ? '/api/export' : `/api/export?${new URLSearchParams(choisis)}`
+}
+
 const SEMAINES_AFFICHEES = 8
 
 /**

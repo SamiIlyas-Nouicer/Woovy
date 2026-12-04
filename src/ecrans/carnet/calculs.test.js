@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bilanCarnet, libelleCodes, libelleHoraires, periodeDuBilan } from './calculs.js'
+import { adresseExportSurfeur, reperesCarnet, bilanCarnet, libelleCodes, libelleHoraires, periodeDuBilan } from './calculs.js'
 
 const session = (date, minutes, ville = 'Hossegor', spot = 'La Nord') => ({
   date_session: date,
@@ -85,5 +85,42 @@ describe('libellés d’une session', () => {
 
     expect(libelleCodes(['dechets', 'mousse', 'nouveau'], libelles)).toBe('Déchets, Mousse, nouveau')
     expect(libelleCodes([], libelles)).toBe('')
+  })
+})
+
+describe('repères du carnet', () => {
+  const seance = (date, duree, spot = 'La Nord') => ({ date_session: date, duree_minutes: duree, ville: 'Hossegor', spot })
+  // Le 4 décembre 2026 est un vendredi : sa semaine commence le lundi 30 novembre.
+  const AUJOURDHUI = '2026-12-04'
+
+  it('compte les semaines d’affilée, le mois en cours et la plus longue session', () => {
+    const sessions = [seance('2026-12-02', 60), seance('2026-12-01', 30), seance('2026-11-25', 120, 'La Gravière'), seance('2026-11-17', 45), seance('2026-10-28', 90)]
+    const reperes = reperesCarnet(sessions, AUJOURDHUI)
+
+    expect(reperes.serie_semaines).toBe(3)
+    expect(reperes.mois).toEqual({ sessions: 2, minutes: 90 })
+    expect(reperes.record).toBe(sessions[2])
+    expect(reperes.periode).toEqual({ au: AUJOURDHUI })
+    expect(reperes.par_semaine).toContainEqual({ semaine: '2026-11-30', sessions: 2, minutes: 90 })
+    expect(reperes.par_semaine).toHaveLength(4)
+  })
+
+  it('garde la série en cours quand la semaine actuelle n’a pas encore de session', () => {
+    expect(reperesCarnet([seance('2026-11-25', 60), seance('2026-11-18', 60)], AUJOURDHUI).serie_semaines).toBe(2)
+    expect(reperesCarnet([seance('2026-11-18', 60)], AUJOURDHUI).serie_semaines).toBe(0)
+  })
+
+  it('reste vide sans session', () => {
+    expect(reperesCarnet([], AUJOURDHUI)).toEqual({
+      serie_semaines: 0,
+      record: null,
+      mois: { sessions: 0, minutes: 0 },
+      par_semaine: [],
+      periode: { au: AUJOURDHUI },
+    })
+  })
+
+  it('écrit l’adresse de l’export du surfeur', () => {
+    expect(adresseExportSurfeur('léa 40')).toBe('/api/export?pseudo=l%C3%A9a+40')
   })
 })

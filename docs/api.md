@@ -188,7 +188,7 @@ aucune borne de date. `limite` : 1 à 200, 50 par défaut.
 
 Triés de la plus récente à la plus ancienne. Le pseudo n'est pas renvoyé.
 
-### `GET /api/export?du=&au=&ville=&spot=` : export CSV
+### `GET /api/export?du=&au=&ville=&spot=&pseudo=` : export CSV
 
 Mêmes filtres que les statistiques, à une différence près : sans dates, l'export
 contient toutes les sessions, sans borne de date. Sessions triées par date puis
@@ -196,6 +196,9 @@ heure de début croissantes.
 
 - `200`, `Content-Type: text/csv; charset=utf-8`,
   `Content-Disposition: attachment; filename="sessions-surfrider.csv"`.
+- Avec `pseudo` (facultatif, 30 caractères au plus, comparé en minuscules), l'export ne contient que
+  les sessions de ce surfeur : c'est le bouton « Exporter mes sessions » de Mon carnet. Le fichier
+  s'appelle alors `mes-sessions-woovy.csv`. Même format, mêmes protections.
 - Une ligne d'en-tête puis une ligne par session, colonnes dans l'ordre de l'objet
   `session`. Séparateur `;`, BOM UTF-8 (ouverture directe dans un tableur),
   listes jointes par `|`.

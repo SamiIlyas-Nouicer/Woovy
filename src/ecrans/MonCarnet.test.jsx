@@ -67,7 +67,16 @@ describe('Mon carnet', () => {
     expect(bilan.getByText('Temps dans l’eau').nextElementSibling).toHaveTextContent('2 h 15')
     expect(bilan.getByText('Spots fréquentés').nextElementSibling).toHaveTextContent('2')
 
+    expect(bilan.getByText('Semaines d’affilée').nextElementSibling).toHaveTextContent('1')
+    expect(bilan.getByText('Ce mois-ci').nextElementSibling).toHaveTextContent('2 h 15')
+    expect(bilan.getByText('Plus longue session').parentElement).toHaveTextContent(/1 h 30.*La Nord/)
+    expect(bilan.getByText('Spot favori').parentElement).toHaveTextContent(/La Nord.*Hossegor|Grande Plage.*Biarritz/)
+    expect(await screen.findByRole('img', { name: /^Minutes dans l’eau par semaine/ })).toBeInTheDocument()
+
     const liste = within(screen.getByRole('heading', { name: 'Mes sessions' }).closest('section'))
+    const exporter = liste.getByRole('link', { name: 'Exporter mes sessions' })
+    expect(exporter).toHaveAttribute('href', '/api/export?pseudo=lea_40')
+    expect(exporter).toHaveAttribute('download')
     const cartes = liste.getAllByRole('listitem')
     expect(cartes).toHaveLength(2)
     expect(within(cartes[0]).getByRole('heading', { name: 'La Nord · Hossegor' })).toBeInTheDocument()

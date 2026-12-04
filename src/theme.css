@@ -1857,6 +1857,17 @@ a.bouton {
   font-size: 1rem;
 }
 
+.carnet-favori {
+  font-size: 1.125rem;
+}
+
+.carnet-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  text-decoration: none;
+}
+
 /* Responsive : mobile d'abord, mise en page large à partir de 900 px. */
 @media (min-width: 56.25em) {
   :root {
