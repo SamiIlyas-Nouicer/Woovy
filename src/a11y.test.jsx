@@ -117,6 +117,9 @@ describe('Accessibilité (a11y)', () => {
       ['couleur-primaire-fonce', 'couleur-surface'],
       ['couleur-sur-primaire', 'couleur-texte-discret'],
       ['couleur-texte', 'couleur-accent'],
+      ['couleur-texte', 'couleur-secondaire'],
+      ['couleur-sur-primaire', 'couleur-primaire-fonce'],
+      ['couleur-accent', 'couleur-primaire-fonce'],
       ['couleur-erreur', 'couleur-surface'],
       ['couleur-succes', 'couleur-surface'],
     ]
