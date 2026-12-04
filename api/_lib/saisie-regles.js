@@ -4,14 +4,17 @@
 import { SPOTS, normaliser } from '../../src/donnees/spots.js'
 
 const NOMBRES = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6 }
+const EN_PLUS = { demie: 30, quart: 15 }
 const NOMBRE = String.raw`(\d{1,2}|${Object.keys(NOMBRES).join('|')})`
 const HEURE = String.raw`(\d{1,2})\s*h\s*(\d{2})?`
 
 const PLAGE = new RegExp(String.raw`\b(?:de|entre)\s+${HEURE}\s+(?:a|et)\s+${HEURE}`)
+const HEURE_GLOBALE = new RegExp(String.raw`\b${HEURE}\b`, 'g')
 const HEURES_LETTRES = new RegExp(String.raw`\b${NOMBRE}\s+heures?(?:\s+et\s+(demie|quart))?\b`)
 const MINUTES = /\b(\d{1,3})\s*(?:min|minutes?)\b/
 const TROIS_QUARTS = /\btrois\s+quarts?\s+d\s*heure\b/
 const DEMI_HEURE = /\bdemi\s+heure\b/
+const MOMENT_AVANT = /\b(?:a|vers|des)\s+$/
 
 const enNombre = (mot) => NOMBRES[mot] ?? Number(mot)
 const enHeure = (heures, minutes) => `${heures.padStart(2, '0')}:${(minutes ?? '00').padStart(2, '0')}`
@@ -28,12 +31,11 @@ const LIEUX = SPOTS.map((lieu) => ({ ...lieu, motsSpot: ` ${mots(lieu.spot)} `, 
 
 /** Heure précédée de « à », « vers » ou « dès » : un moment, pas une durée. */
 function estUnMoment(texte, index) {
-  return /\b(?:a|vers|des)\s+$/.test(texte.slice(0, index))
+  return MOMENT_AVANT.test(texte.slice(0, index))
 }
 
 function dureeEnChiffres(texte) {
-  const heures = new RegExp(String.raw`\b${HEURE}\b`, 'g')
-  for (const trouve of texte.matchAll(heures)) {
+  for (const trouve of texte.matchAll(HEURE_GLOBALE)) {
     if (!estUnMoment(texte, trouve.index)) return Number(trouve[1]) * 60 + Number(trouve[2] ?? 0)
   }
   return null
@@ -53,7 +55,7 @@ export function lireDuree(texte) {
 
   const heures = HEURES_LETTRES.exec(texte)
   if (heures) {
-    const enPlus = { demie: 30, quart: 15 }[heures[2]] ?? 0
+    const enPlus = EN_PLUS[heures[2]] ?? 0
     return enNombre(heures[1]) * 60 + enPlus
   }
   if (TROIS_QUARTS.test(texte)) return 45
@@ -63,11 +65,18 @@ export function lireDuree(texte) {
 /** Ville et spot de la liste cités dans le texte (texte déjà passé par mots()) : toujours les deux, ou rien. */
 export function lireLieu(texte) {
   const entoure = ` ${texte} `
-  const spots = LIEUX.filter(({ motsSpot }) => entoure.includes(motsSpot))
-  const villes = LIEUX.filter(({ motsVille }) => entoure.includes(motsVille))
-  // Le spot cité dans la ville citée, sinon le premier spot cité, sinon le premier spot de la ville citée.
-  const dansLaVille = spots.find(({ ville }) => villes.some((connue) => connue.ville === ville))
-  const lieu = dansLaVille ?? spots[0] ?? villes[0]
+  let premierSpot = null
+  let premiereVille = null
+  for (const lieu of LIEUX) {
+    const aSpot = entoure.includes(lieu.motsSpot)
+    if (aSpot) {
+      if (entoure.includes(lieu.motsVille)) return { ville: lieu.ville, spot: lieu.spot }
+      if (!premierSpot) premierSpot = lieu
+    } else if (!premiereVille && entoure.includes(lieu.motsVille)) {
+      premiereVille = lieu
+    }
+  }
+  const lieu = premierSpot ?? premiereVille
   return lieu ? { ville: lieu.ville, spot: lieu.spot } : {}
 }
 

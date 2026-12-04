@@ -35,20 +35,23 @@ const ecart = (position, lieu) =>
  * ou null si aucune n'a une image et un lien venant bien de Windy.
  */
 export function lireWebcam(corps, position) {
-  const candidates = (Array.isArray(corps?.webcams) ? corps.webcams : []).filter(
-    (webcam) => estAdresseWindy(webcam?.images?.current?.preview) && estAdresseWindy(webcam?.urls?.detail),
-  )
-  if (candidates.length === 0) return null
-
-  const proche = candidates.reduce((meilleure, webcam) =>
-    ecart(position, webcam.location) < ecart(position, meilleure.location) ? webcam : meilleure,
-  )
-  const taille = { ...TAILLE_PAR_DEFAUT, ...proche.images.sizes?.preview }
+  if (!Array.isArray(corps?.webcams)) return null
+  let proche = null
+  let meilleurEcart = Infinity
+  for (const webcam of corps.webcams) {
+    const distance = ecart(position, webcam?.location)
+    if (proche && distance >= meilleurEcart) continue
+    if (!estAdresseWindy(webcam?.images?.current?.preview) || !estAdresseWindy(webcam?.urls?.detail)) continue
+    proche = webcam
+    meilleurEcart = distance
+  }
+  if (!proche) return null
+  const taille = proche.images.sizes?.preview
   return {
     titre: String(proche.title ?? ''),
     image: proche.images.current.preview,
-    largeur: taille.width,
-    hauteur: taille.height,
+    largeur: taille?.width ?? TAILLE_PAR_DEFAUT.width,
+    hauteur: taille?.height ?? TAILLE_PAR_DEFAUT.height,
     lien: proche.urls.detail,
   }
 }

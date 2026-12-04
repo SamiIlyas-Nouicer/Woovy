@@ -7,6 +7,7 @@ const CLES_COMPTEURS = Object.keys(COMPTEURS)
 const COMPARATEUR_FR = new Intl.Collator('fr')
 const comparerTexte = (a, b) => COMPARATEUR_FR.compare(a, b)
 const comparerMois = (a, b) => (a.mois < b.mois ? -1 : 1)
+const comparerSemaine = (a, b) => (a.semaine < b.semaine ? -1 : 1)
 
 function ajouterTemps(entree, minutes) {
   entree.sessions += 1
@@ -116,10 +117,10 @@ export function calculerStatistiques(sessions, periode) {
     signalements,
     sessions_avec_symptomes: avecSymptomes,
     par_mois: [...parMois.values()].sort(comparerMois),
-    par_semaine: [...parSemaine.values()].sort((a, b) => comparerTexte(a.semaine, b.semaine)),
+    par_semaine: [...parSemaine.values()].sort(comparerSemaine),
     par_spot: [...parSpot.values()].sort(parSessionsPuisNom(libelleSpot)),
     par_spot_mois: [...parSpotMois.values()].sort(
-      (a, b) => comparerTexte(a.ville, b.ville) || comparerTexte(a.spot, b.spot) || comparerTexte(a.mois, b.mois),
+      (a, b) => comparerTexte(a.ville, b.ville) || comparerTexte(a.spot, b.spot) || comparerMois(a, b),
     ),
     produits: codesTries(produits),
     pollutions: codesTries(pollutions),

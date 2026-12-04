@@ -24,30 +24,45 @@ const arrondir = (nombre) => Math.round(nombre * 10) / 10
  * @returns {{ trace: string, aire: string, maintenant: {x, y}, reperes: {type, heure, x, y}[] } | null}
  */
 export function courbeMaree(heures, { largeur = 320, hauteur = 110, marge = 14 } = {}) {
-  const connues = heures
-    .slice(0, HEURES_AFFICHEES + 1)
-    .map(({ niveau_mer_m: niveau }, rang) => ({ niveau, rang }))
-    .filter(({ niveau }) => niveau != null)
+  const limite = Math.min(heures.length, HEURES_AFFICHEES + 1)
+  const connues = []
+  let bas = Infinity
+  let haut = -Infinity
+  for (let rang = 0; rang < limite; rang += 1) {
+    const niveau = heures[rang].niveau_mer_m
+    if (niveau == null) continue
+    connues.push({ niveau, rang })
+    if (niveau < bas) bas = niveau
+    if (niveau > haut) haut = niveau
+  }
   if (connues.length < 2) return null
 
-  const niveaux = connues.map(({ niveau }) => niveau)
-  const bas = Math.min(...niveaux)
-  const amplitude = Math.max(...niveaux) - bas || 1
-  const placer = ({ niveau, rang }) => ({
-    x: arrondir((rang / HEURES_AFFICHEES) * largeur),
-    y: arrondir(hauteur - marge - ((niveau - bas) / amplitude) * (hauteur - 2 * marge)),
+  const amplitude = haut - bas || 1
+  const echelleX = largeur / HEURES_AFFICHEES
+  const baseY = hauteur - marge
+  const echelleY = (hauteur - 2 * marge) / amplitude
+  const placer = (niveau, rang) => ({
+    x: arrondir(rang * echelleX),
+    y: arrondir(baseY - (niveau - bas) * echelleY),
   })
-  const points = connues.map(placer)
-  const trace = points.map(({ x, y }, rang) => `${rang === 0 ? 'M' : 'L'}${x} ${y}`).join(' ')
+
+  const maintenant = placer(connues[0].niveau, connues[0].rang)
+  let trace = `M${maintenant.x} ${maintenant.y}`
+  let dernierX = maintenant.x
+  for (let i = 1; i < connues.length; i += 1) {
+    const point = placer(connues[i].niveau, connues[i].rang)
+    trace += ` L${point.x} ${point.y}`
+    dernierX = point.x
+  }
 
   return {
     trace,
-    aire: `${trace} L${points.at(-1).x} ${hauteur} L${points[0].x} ${hauteur} Z`,
-    maintenant: points[0],
+    aire: `${trace} L${dernierX} ${hauteur} L${maintenant.x} ${hauteur} Z`,
+    maintenant,
     reperes: extremesMaree(heures).map(({ type, heure, rang }) => ({
       type,
       heure,
-      ...placer({ niveau: heures[rang].niveau_mer_m, rang }),
+      ...placer(heures[rang].niveau_mer_m, rang),
     })),
   }
 }
