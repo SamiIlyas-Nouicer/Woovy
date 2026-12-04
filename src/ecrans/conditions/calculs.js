@@ -72,19 +72,6 @@ export function tendanceMer(heures) {
   return ecart > 0 ? 'monte' : 'descend'
 }
 
-/** Prochaine pleine ou basse mer dans les heures prévues, ou null. */
-export function prochainExtreme(heures) {
-  for (let rang = 1; rang < heures.length - 1; rang += 1) {
-    const avant = heures[rang - 1].niveau_mer_m
-    const ici = heures[rang].niveau_mer_m
-    const apres = heures[rang + 1].niveau_mer_m
-    if (avant == null || ici == null || apres == null) continue
-    if (ici >= avant && ici > apres) return { type: 'haute', heure: heures[rang].heure }
-    if (ici <= avant && ici < apres) return { type: 'basse', heure: heures[rang].heure }
-  }
-  return null
-}
-
 /** Spot affiché à l'ouverture : celui de la dernière session s'il est connu, sinon le premier. */
 export function spotDeDepart(stockage) {
   const { ville, spot } = lireMemoire(stockage)
@@ -99,20 +86,6 @@ export function preparerSession(stockage, { ville, spot }) {
 /** 299 → « ONO (299°) ». */
 export function formaterDirection(degres) {
   return degres == null ? T.non_disponible : `${pointCardinal(degres)} (${Math.round(degres)}°)`
-}
-
-const TEXTES_TENDANCE = { monte: T.mer_monte, descend: T.mer_descend, etale: T.mer_etale }
-
-/** Carte de la marée : sens, prochaine pleine ou basse mer, et rappel que c'est une estimation. */
-export function carteMaree(heures) {
-  const extreme = prochainExtreme(heures)
-  const details = []
-  if (extreme) {
-    const libelle = extreme.type === 'haute' ? T.pleine_mer : T.basse_mer
-    details.push(`${libelle} ${formaterHeure(extreme.heure)}`)
-  }
-  details.push(T.maree_aide)
-  return { titre: T.maree, valeur: TEXTES_TENDANCE[tendanceMer(heures)] ?? T.non_disponible, details }
 }
 
 /** Les quatre cartes de la maquette : un titre, une icône, la valeur principale et ses détails. */

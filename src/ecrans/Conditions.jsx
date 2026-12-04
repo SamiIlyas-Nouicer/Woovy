@@ -4,7 +4,8 @@ import { hashDe } from '../navigation.js'
 import { useSpotChoisi } from '../spot-choisi.js'
 import { TEXTES } from '../textes.js'
 import { useChargement } from '../useChargement.js'
-import { carteMaree, cartesConditions, formaterHeure } from './conditions/calculs.js'
+import { cartesConditions, formaterHeure } from './conditions/calculs.js'
+import CourbeMaree from './conditions/CourbeMaree.jsx'
 import { chargerConditions } from './conditions/charger.js'
 
 const T = TEXTES.conditions
@@ -27,7 +28,7 @@ function Carte({ titre, icone, valeur, details }) {
   )
 }
 
-/** Mesures d'un côté ; marée et emplacement de la webcam de l'autre (côte à côte sur grand écran). */
+/** Mesures d'un côté ; courbe des marées et emplacement de la webcam de l'autre (côte à côte sur grand écran). */
 function Cartes({ conditions }) {
   return (
     <div className="conditions-grille">
@@ -40,9 +41,7 @@ function Cartes({ conditions }) {
         </dl>
       </div>
       <div className="conditions-cote">
-        <dl className="chiffres conditions-maree">
-          <Carte {...carteMaree(conditions.heures)} />
-        </dl>
+        <CourbeMaree heures={conditions.heures} />
         <section className="conditions-webcam" aria-labelledby="titre-webcam">
           <h2 id="titre-webcam">{TEXTES.webcam.titre}</h2>
           <p>{TEXTES.webcam.texte}</p>

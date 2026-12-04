@@ -2,13 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { SPOTS } from '../../donnees/spots.js'
 import { lireMemoire } from '../ma-session/formulaire.js'
 import {
-  carteMaree,
   cartesConditions,
   formaterHeure,
   formaterMesure,
   pointCardinal,
   preparerSession,
-  prochainExtreme,
   spotDeDepart,
   tendanceMer,
   texteMeteo,
@@ -89,22 +87,6 @@ describe('tendanceMer', () => {
   })
 })
 
-describe('prochainExtreme', () => {
-  it('trouve la prochaine pleine mer', () => {
-    expect(prochainExtreme(niveaux(0.1, 0.8, 1.4, 1.1))).toEqual({ type: 'haute', heure: '2026-12-04T02:00' })
-  })
-
-  it('trouve la prochaine basse mer', () => {
-    expect(prochainExtreme(niveaux(0.6, 0.23, -0.31, -0.9, -0.5))).toEqual({ type: 'basse', heure: '2026-12-04T03:00' })
-  })
-
-  it('ignore les trous et renvoie null sans extrême', () => {
-    expect(prochainExtreme(niveaux(0.1, null, 1.4, 1.1))).toBeNull()
-    expect(prochainExtreme(niveaux(0.1, 0.2, 0.3))).toBeNull()
-    expect(prochainExtreme([])).toBeNull()
-  })
-})
-
 describe('spotDeDepart', () => {
   it('reprend le spot de la dernière session', () => {
     const stockage = stockageDeTest({ 'woovy.surfeur': JSON.stringify({ pseudo: 'lea', ville: 'biarritz', spot: 'grande plage' }) })
@@ -157,11 +139,5 @@ describe('cartesConditions', () => {
     const vide = Object.fromEntries(Object.keys(ACTUEL).map((cle) => [cle, null]))
 
     expect(cartesConditions({ actuel: vide })[1].details[0]).toBe('Houle : Non disponible')
-    expect(carteMaree([vide])).toMatchObject({ valeur: 'Non disponible', details: [expect.stringContaining('Estimation')] })
-  })
-
-  it('annonce la marée et son prochain extrême', () => {
-    expect(carteMaree(niveaux(0.1, 0.8, 1.4, 1.1))).toMatchObject({ valeur: 'Marée montante', details: ['Pleine mer vers 2 h', expect.any(String)] })
-    expect(carteMaree(niveaux(0.6, 0.23, -0.31, -0.9, -0.5)).details[0]).toBe('Basse mer vers 3 h')
   })
 })

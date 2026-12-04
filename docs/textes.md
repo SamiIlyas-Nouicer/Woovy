@@ -65,12 +65,14 @@ viennent de Rémi et des maquettes.
 | `conditions.rafales` | Rafales |
 | `conditions.air` | Air |
 | `conditions.eau` | Eau |
-| `conditions.maree` | Marée |
 | `conditions.mer_monte` | Marée montante |
 | `conditions.mer_descend` | Marée descendante |
 | `conditions.mer_etale` | Mer étale |
-| `conditions.pleine_mer` | Pleine mer vers |
-| `conditions.basse_mer` | Basse mer vers |
+| `conditions.pleine_mer` | Pleine mer |
+| `conditions.basse_mer` | Basse mer |
+| `conditions.vers` | vers {heure} |
+| `conditions.courbe_marees` | Courbe des marées |
+| `conditions.courbe_libelle` | Niveau de la mer sur les prochaines 24 heures |
 | `conditions.maree_aide` | Estimation du niveau de la mer. Ce n’est pas un annuaire officiel des marées. |
 | `conditions.non_disponible` | Non disponible |
 | `conditions.j_y_vais` | Démarrer ma session |

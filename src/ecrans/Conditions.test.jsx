@@ -75,7 +75,7 @@ describe('Conditions', () => {
     const cote = container.querySelector('.conditions-cote')
     expect(within(cote).getByText('Marée montante')).toBeInTheDocument()
     expect(within(cote).getByRole('heading', { level: 2, name: 'Webcam en direct' })).toBeInTheDocument()
-    expect(within(container.querySelector('.conditions-mesures')).queryByText('Marée')).not.toBeInTheDocument()
+    expect(within(cote).getByRole('heading', { level: 2, name: 'Courbe des marées' })).toBeInTheDocument()
   })
 
   it('cite Open-Meteo avec un lien', async () => {
