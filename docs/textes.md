@@ -588,6 +588,18 @@ L'accroche de l'écran d'ouverture reste `appli.accroche`.
 | `eau.derniers` | Derniers relevés |
 | `eau.derniers_aide` | Les 10 plus récents, envoyés par les surfeurs. |
 
+## Carte de session à partager
+
+| Clé | Texte |
+|---|---|
+| `partage.bouton` | Partager ma session |
+| `partage.annonce` | Je surfe à |
+| `partage.duree` | {duree} dans l’eau |
+| `partage.signature` | Je prends soin de l’eau avec Woovy |
+| `partage.titre` | Ma session avec Woovy |
+| `partage.telechargee` | Carte enregistrée dans tes téléchargements. |
+| `partage.erreur` | Le partage n’a pas marché. Réessaie dans un instant. |
+
 ## Raconte ta session
 
 En haut de Ma session. Le surfeur raconte sa session en quelques mots, à la voix

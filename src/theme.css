@@ -1547,6 +1547,21 @@ a.bouton {
   display: block;
 }
 
+/* Bouton « Partager ma session ». */
+.partage {
+  margin-top: 0.5rem;
+}
+
+.partage .bouton-secondaire {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.partage p:empty {
+  display: none;
+}
+
 /* Responsive : mobile d'abord, mise en page large à partir de 900 px. */
 @media (min-width: 56.25em) {
   :root {

@@ -409,6 +409,15 @@ export const TEXTES = {
     derniers: 'Derniers relevés',
     derniers_aide: 'Les 10 plus récents, envoyés par les surfeurs.',
   },
+  partage: {
+    bouton: 'Partager ma session',
+    annonce: 'Je surfe à',
+    duree: '{duree} dans l’eau',
+    signature: 'Je prends soin de l’eau avec Woovy',
+    titre: 'Ma session avec Woovy',
+    telechargee: 'Carte enregistrée dans tes téléchargements.',
+    erreur: 'Le partage n’a pas marché. Réessaie dans un instant.',
+  },
   aide: {
     titre: 'Besoin d’aide ?',
     texte: 'Scanne ce code pour retrouver Woovy sur ton téléphone.',
