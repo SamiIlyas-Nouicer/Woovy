@@ -50,6 +50,8 @@ export function resumeVocal(produit, choix, conseil = null) {
   const taille = produit.variantes[choix.variante].tailles.find((candidate) => candidate.taille === choix.taille)
   const atouts = produit.atouts.slice(0, ATOUTS_EPURES).map(({ titre, texte }) => `${titre} : ${texte.replace(/\.$/, '')}`)
   const morceaux = [
+    // Le résumé écrit pour la voix, quand la fiche en fournit un, passe en premier.
+    produit.resume_audio ?? null,
     remplir(L.resume_nom, produit),
     remplir(L.resume_prix, { prix: formaterPrix(taille.prix), taille: taille.taille }),
     remplir(L.resume_note, { note: produit.note.moyenne, avis: produit.note.nombre }),

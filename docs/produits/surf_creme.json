@@ -1,0 +1,658 @@
+{
+  "demonstration": true,
+  "freshness": {
+    "loaderUpdateDate": "2026-12-04T01:30:00.000Z",
+    "expiryDate": null
+  },
+  "supermodelId": "990002",
+  "availableColors": [
+    {
+      "channels": [
+        "APP",
+        "WEB",
+        "ULTIMATE",
+        "CUBE_IN_STORE"
+      ],
+      "values": [
+        {
+          "id": "2",
+          "label": "blanc",
+          "hexa": "#FFFFFF"
+        }
+      ]
+    }
+  ],
+  "availableOnline": true,
+  "brandId": "990",
+  "brandLabel": "DÉMO OCÉAN",
+  "brandLogoId": "",
+  "brandLogoUrl": "",
+  "brandType": "passion",
+  "brandUrl": "brands/demo-ocean",
+  "careSymbols": [],
+  "careInstructions": [
+    {
+      "id": "9911",
+      "name": "Bien refermer le flacon après chaque utilisation. Conserver à l'abri de la chaleur et du soleil direct."
+    }
+  ],
+  "catchline": "Une protection minérale SPF 30 qui résiste à l'eau, pensée pour les sessions au bord de l'océan.\nProduit de démonstration.",
+  "categories": [
+    "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+    "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+    "4debde1c-44fb-579b-9ba2-3992848bd42d",
+    "fa6f2092-3502-5dbe-8807-77bbe5ca9c9b",
+    "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+    "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+  ],
+  "categoriesNames": [
+    [
+      "Tous les sports"
+    ],
+    [
+      "Tous les sports",
+      "Surf"
+    ],
+    [
+      "Tous les sports",
+      "Surf",
+      "Soins et protection"
+    ],
+    [
+      "Tous les sports",
+      "Surf",
+      "Soins et protection",
+      "Crèmes solaires"
+    ],
+    [
+      "Marques"
+    ],
+    [
+      "Marques",
+      "Démo Océan"
+    ]
+  ],
+  "categoryLocationTriggers": [
+    "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+    "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+    "4debde1c-44fb-579b-9ba2-3992848bd42d"
+  ],
+  "commercialProductNature": {
+    "id": "90002",
+    "label": "crèmes solaires"
+  },
+  "communicationWeight": "0.12 kg",
+  "description": "<p>Cette crème solaire minérale est une fiche de démonstration créée pour l'application Woovy. Sa formule minérale, sans filtres chimiques, est pensée pour les baigneurs et les surfeurs qui veulent protéger leur peau tout en limitant ce qu'ils laissent dans l'eau.</p>",
+  "designedFor": "le surfeur ou le baigneur qui cherche une protection solaire minérale, résistante à l'eau, pour le visage et le corps.",
+  "eligible": true,
+  "functionalities": [
+    {
+      "functionalityTitle": "Filtres minéraux",
+      "functionalityValue": "La protection repose sur des filtres minéraux (oxyde de zinc), sans filtres chimiques. Elle protège dès l'application."
+    },
+    {
+      "functionalityTitle": "Résistante à l'eau",
+      "functionalityValue": "Testée pour tenir pendant une session en mer. Il faut quand même en remettre après chaque baignade prolongée et toutes les deux heures."
+    },
+    {
+      "functionalityTitle": "Un flacon pour l'océan",
+      "functionalityValue": "Formule courte, flacon facile à glisser dans le sac de plage. Un voile blanc peut rester visible sur la peau."
+    }
+  ],
+  "genders": [
+    {
+      "genderId": "3",
+      "genderLabel": "MIXTE"
+    }
+  ],
+  "genderSuitabilities": [
+    {
+      "id": "0e353897-fca5-528a-b904-aac153f05642",
+      "name": "Mixte"
+    }
+  ],
+  "guarantee": "2\nGarantie légale de conformité de 2 ans (produit de démonstration).",
+  "isOnlyInStores": false,
+  "isSupermodelAvailable": true,
+  "labTests": "Produit de démonstration : aucun test réel. Pour une vraie fiche, on indiquerait ici l'indice de protection mesuré et le test de résistance à l'eau.",
+  "mainParentCategory": "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+  "maintenanceAdv": "Bien refermer le flacon après chaque utilisation. Conserver à l'abri de la chaleur et du soleil direct.",
+  "marketplace": false,
+  "models": [
+    {
+      "availableOnline": true,
+      "modelId": "9900200",
+      "colors": [
+        {
+          "colorId": "2",
+          "colorLabel": "blanc",
+          "colorHexa": "#FFFFFF"
+        }
+      ],
+      "genericColors": [
+        {
+          "colorId": "2",
+          "colorLabel": "blanc",
+          "colorHexa": "#FFFFFF"
+        }
+      ],
+      "composition": "Oxyde de zinc: 18.0%, Autres ingrédients: 82.0%",
+      "eligible": true,
+      "marketplace": false,
+      "medias": {
+        "images": {
+          "context": [],
+          "product": []
+        }
+      },
+      "isModelAvailable": true,
+      "sellableOnline": true,
+      "webLabel": "Crème solaire minérale pour l'océan SPF 30, Démo Océan",
+      "url": "p/creme-solaire-minerale-ocean-demo/990002/c2m9900200",
+      "sparePartsUrl": "",
+      "skus": [
+        {
+          "skuId": "eb17bba0-745a-5321-91d1-b05326fdc797",
+          "skuCode": "910011",
+          "availability": true,
+          "availableInStores": [
+            "00072",
+            "00033",
+            "00110",
+            "00205",
+            "00318"
+          ],
+          "availableOnline": true,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "4debde1c-44fb-579b-9ba2-3992848bd42d",
+            "fa6f2092-3502-5dbe-8807-77bbe5ca9c9b",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Soins et protection"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Soins et protection",
+              "Crèmes solaires"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "4debde1c-44fb-579b-9ba2-3992848bd42d"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountType": "NONE",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009100111",
+            "99900009100112"
+          ],
+          "informativePrices": [],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": true,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": true,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "price": 9.99,
+          "priceStart": "2026-09-01T22:00:00.000Z",
+          "priceWithoutTaxes": 8.325,
+          "primaryGtins": [
+            "99900009100111"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "100 ml",
+          "sizeGridId": "Z401",
+          "sizeGridValue": "100 ml",
+          "sizeValueLabel": "100 ml",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 910011,
+                  "label": "100 ml",
+                  "order": 11
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Crème solaire minérale pour l'océan SPF 30, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 0.12
+          }
+        },
+        {
+          "skuId": "ff62feda-73f7-570b-957d-47eee3a530c3",
+          "skuCode": "910021",
+          "availability": true,
+          "availableInStores": [
+            "00072",
+            "00033"
+          ],
+          "availableOnline": true,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "4debde1c-44fb-579b-9ba2-3992848bd42d",
+            "fa6f2092-3502-5dbe-8807-77bbe5ca9c9b",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Soins et protection"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Soins et protection",
+              "Crèmes solaires"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "4debde1c-44fb-579b-9ba2-3992848bd42d"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountType": "NONE",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009100211",
+            "99900009100212"
+          ],
+          "informativePrices": [],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": true,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": true,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "price": 16.99,
+          "priceStart": "2026-09-01T22:00:00.000Z",
+          "priceWithoutTaxes": 14.158,
+          "primaryGtins": [
+            "99900009100211"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "200 ml",
+          "sizeGridId": "Z402",
+          "sizeGridValue": "200 ml",
+          "sizeValueLabel": "200 ml",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 910021,
+                  "label": "200 ml",
+                  "order": 21
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Crème solaire minérale pour l'océan SPF 30, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 0.23
+          }
+        }
+      ],
+      "rankings": [
+        {
+          "rankingName": "e5724579-05ff-58b0-b227-9846cd7030a6",
+          "rankingOrigin": "demo",
+          "rankingType": "rankingScore",
+          "rankingValue": 9999000,
+          "computed": false
+        }
+      ],
+      "leadTimes": [
+        {
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "values": [
+            {
+              "id": "ud-0-48"
+            }
+          ]
+        }
+      ],
+      "varianceCode": "c2m9900200"
+    }
+  ],
+  "natureLabel": "crème solaire",
+  "productBenefits": [
+    {
+      "productBenefitId": "9911",
+      "productBenefitLabel": "indice de protection",
+      "productBenefitValue": "SPF 30, protection UVA et UVB.",
+      "productBenefitPicto": ""
+    },
+    {
+      "productBenefitId": "9912",
+      "productBenefitLabel": "résistance à l'eau",
+      "productBenefitValue": "Résistante à l'eau et à la transpiration.",
+      "productBenefitPicto": ""
+    },
+    {
+      "productBenefitId": "9913",
+      "productBenefitLabel": "formule minérale",
+      "productBenefitValue": "Filtres minéraux, sans filtres chimiques.",
+      "productBenefitPicto": ""
+    }
+  ],
+  "parentProductNatureLabel": "MATERIEL",
+  "productNatureId": "990002",
+  "productNatureGroupLevel1": {
+    "id": "140",
+    "label": "Soins"
+  },
+  "productNatureGroupLevel2": {
+    "id": "991",
+    "label": "protection solaire"
+  },
+  "productNatureType": {
+    "id": "1",
+    "label": "produit"
+  },
+  "productOrigin": [
+    "DEMO"
+  ],
+  "rankings": [
+    {
+      "rankingName": "f1326560-d0d9-51d5-bf14-69c28a11573b",
+      "rankingOrigin": "demo",
+      "rankingType": "rankingScore",
+      "rankingValue": 9999000,
+      "computed": false
+    }
+  ],
+  "reviews": {
+    "notation": 4.17,
+    "count": 6,
+    "items": [
+      {
+        "id": 1,
+        "note": 5,
+        "profil": "débutant",
+        "texte": "Elle ne pique pas les yeux et s'étale bien. Elle laisse un léger voile blanc, mais ça ne me gêne pas pour surfer."
+      },
+      {
+        "id": 2,
+        "note": 4,
+        "profil": "expert",
+        "texte": "Elle tient après deux heures de session. Il faut en remettre après plusieurs bains, comme toute crème minérale."
+      },
+      {
+        "id": 3,
+        "note": 3,
+        "profil": "débutant",
+        "texte": "Un peu épaisse à étaler, surtout quand il fait froid. Le voile blanc se voit sur ma peau foncée."
+      },
+      {
+        "id": 4,
+        "note": 5,
+        "profil": "expert",
+        "texte": "Bonne tenue dans l'eau, rien dans les yeux même après une chute. Je l'utilise sur le visage toute la saison."
+      },
+      {
+        "id": 5,
+        "note": 4,
+        "profil": "débutant",
+        "texte": "Pas d'odeur forte, le flacon passe facilement dans mon sac. Je prendrais bien le grand format."
+      },
+      {
+        "id": 6,
+        "note": 4,
+        "profil": "expert",
+        "texte": "J'aime la formule courte et les filtres minéraux. Dommage que ça marque un peu la lycra blanche."
+      }
+    ]
+  },
+  "sellableOnline": true,
+  "sportGroups": [
+    {
+      "sportGroupId": "9901",
+      "sportGroupLabel": "surf"
+    }
+  ],
+  "sports": [
+    {
+      "sportId": 9901,
+      "sportLabel": "surf"
+    }
+  ],
+  "sportDisciplines": [
+    {
+      "id": "d77c8181-3675-5d99-9c6b-3901b3a3a8de",
+      "name": "Surf"
+    }
+  ],
+  "storageAdv": "Conserver à l'abri de la chaleur et du soleil direct. Ne pas laisser dans une voiture en été.",
+  "structurationValues": [
+    {
+      "structurationValueStructurationTypeId": "6",
+      "structurationTypeLabel": "niveau de pratique",
+      "structurationValueId": "4",
+      "structurationValueLabel": "tous niveaux"
+    },
+    {
+      "structurationValueStructurationTypeId": "994",
+      "structurationTypeLabel": "indice de protection",
+      "structurationValueId": "9911",
+      "structurationValueLabel": "SPF 30"
+    },
+    {
+      "structurationValueStructurationTypeId": "995",
+      "structurationTypeLabel": "type de filtre",
+      "structurationValueId": "9912",
+      "structurationValueLabel": "minéral"
+    },
+    {
+      "structurationValueStructurationTypeId": "996",
+      "structurationTypeLabel": "résistance à l'eau",
+      "structurationValueId": "9913",
+      "structurationValueLabel": "résistante à l'eau"
+    }
+  ],
+  "supermodelPath": "creme-solaire-minerale-ocean-demo/_/R-p-990002",
+  "types": [
+    "demo_product"
+  ],
+  "url": "p/creme-solaire-minerale-ocean-demo/990002/c2m9900200",
+  "usageRestriction": "Ne pas appliquer sur une peau abîmée. Éviter le contact avec les yeux. Ne remplace pas l'ombre ni les vêtements couvrants.",
+  "varianceCodes": [
+    {
+      "type": "colors",
+      "count": 1,
+      "channel": "ALL"
+    }
+  ],
+  "variantType": "color",
+  "webLabel": "Crème solaire minérale pour l'océan SPF 30, Démo Océan",
+  "climateImpactKgCO2e": {
+    "endOfLife": "0.05",
+    "production": "0.62",
+    "total": "0.75",
+    "transport": "0.08",
+    "use": "0"
+  },
+  "notice": "",
+  "texte_debutant": "Cette crème protège ta peau du soleil avec des filtres minéraux, sans filtres chimiques. Elle protège dès que tu l'appliques et résiste à l'eau. Remets-en après chaque baignade un peu longue et environ toutes les deux heures. Elle peut laisser un léger voile blanc sur la peau, et elle ne remplace ni l'ombre ni les vêtements couverts. Évite le contact avec les yeux. Produit de démonstration.",
+  "texte_expert": "Crème solaire minérale, indice de protection 30 (SPF 30), protection UVA et UVB, résistante à l'eau et à la transpiration. Filtre minéral : oxyde de zinc (environ 18 % de la formule), sans filtres chimiques. Deux formats : 100 ml (0,12 kg) et 200 ml (0,23 kg). Niveau : tous niveaux. Réapplication conseillée après chaque baignade prolongée et toutes les deux heures. Voile blanc possible sur la peau. Précautions : ne pas appliquer sur une peau abîmée, éviter les yeux, ne remplace pas l'ombre ni les vêtements couvrants. Conservation : à l'abri de la chaleur et du soleil direct, flacon bien refermé, ne pas laisser dans une voiture en été. Garantie légale de conformité de 2 ans. Impact carbone de démonstration : 0,75 kg CO₂e (production 0,62, transport 0,08, fin de vie 0,05). Fiche de démonstration : composition, indice mesuré, prix et chiffres sont fictifs.",
+  "resume_audio": "Cette crème solaire minérale d'indice trente protège contre les UVA et les UVB avec de l'oxyde de zinc. Elle résiste à l'eau, mais il faut en remettre toutes les deux heures et après chaque baignade longue. C'est un produit de démonstration, vendu en flacons de cent et deux cents millilitres."
+}

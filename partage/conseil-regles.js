@@ -95,6 +95,9 @@ const REGLES = {
  */
 export function conseilParRegles(produit, niveau) {
   if (!estNiveau(niveau)) throw new Error(`Niveau inconnu : ${niveau}`)
+  // Une fiche qui fournit déjà son texte par niveau (texte_debutant, texte_expert) est citée telle quelle.
+  const fourni = produit[`texte_${niveau}`]
+  if (fourni) return fourni
   return REGLES[niveau]
     .map((regle) => regle(produit))
     .filter(Boolean)

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { bandeHoraire, combinaisonPour, creneauAffiche, etoiles, formaterHeureMinute } from './conseils.js'
+import { trouverProduit } from '../../../partage/produits.js'
+import { PRODUIT_COMBINAISON, PRODUIT_CREME, bandeHoraire, combinaisonPour, creneauAffiche, etoiles, formaterHeureMinute } from './conseils.js'
 
 const heure = (rang, modif = {}) => ({
   heure: `2026-12-04T${String(8 + rang).padStart(2, '0')}:00`,
@@ -53,5 +54,10 @@ describe('conseils d’avant session', () => {
     const heures = [heure(0, { vent_direction: 270, niveau_mer_m: 2 }), heure(1, { niveau_mer_m: 1 }), heure(2, { niveau_mer_m: 1.5 })]
     expect(creneauAffiche(heures, 270)).toEqual({ debut: '9 h', fin: '10 h', note: 5 })
     expect(creneauAffiche([], 270)).toBeNull()
+  })
+
+  it('renvoie vers des fiches qui existent dans Mon matériel', () => {
+    expect(trouverProduit(PRODUIT_CREME).nature).toBe('crème solaire')
+    expect(trouverProduit(PRODUIT_COMBINAISON).nature).toBe('combinaison de surf')
   })
 })

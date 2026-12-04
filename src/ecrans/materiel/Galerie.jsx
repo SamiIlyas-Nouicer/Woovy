@@ -1,11 +1,20 @@
 import { useState } from 'react'
 import { TEXTES, remplir } from '../../textes.js'
+import Illustration from './Illustration.jsx'
 
 const V = TEXTES.materiel.vitrine
 
 /** Photo du produit en 480 px, et ses autres photos en vignettes s'il y en a. Seule la première n'est pas différée. */
-export default function Galerie({ images, alt }) {
+export default function Galerie({ images, alt, produit }) {
   const [rang, setRang] = useState(0)
+  // Pas de photo dans les données : une illustration, jamais une photo inventée.
+  if (images.length === 0) {
+    return (
+      <div className="galerie">
+        <Illustration famille={produit.famille} nature={produit.nature} taille={240} />
+      </div>
+    )
+  }
 
   return (
     <div className="galerie">

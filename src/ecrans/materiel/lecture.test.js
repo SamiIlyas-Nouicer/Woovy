@@ -99,4 +99,11 @@ describe('resumeVocal', () => {
     expect(resumeVocal(velo, { variante: 0, taille: 'L' }, 'Règle la selle.')).toMatch(/ Conseil pour ton niveau : Règle la selle\.$/)
     expect(resumeVocal(velo, { variante: 0, taille: 'L' })).not.toContain('Conseil')
   })
+
+  it('lit d’abord le résumé écrit pour la voix quand la fiche en fournit un', () => {
+    const creme = CATALOGUE[3]
+    const resume = resumeVocal(creme, { variante: 0, taille: '100 ml' })
+    expect(resume.startsWith(creme.resume_audio)).toBe(true)
+    expect(resume).toContain('Crème solaire minérale')
+  })
 })

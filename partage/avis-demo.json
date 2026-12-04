@@ -94,5 +94,101 @@
     "date": "2026-07-18",
     "auteur_niveau": "expert",
     "texte": "Géométrie polyvalente et pneus larges qui passent bien sur la piste côtière. Un peu lourd chargé avec la planche, mais solide."
+  },
+  {
+    "id": "combinaison-1",
+    "produit_id": "combinaison-surf-demo",
+    "note": 5,
+    "date": "2026-11-28",
+    "auteur_niveau": "debutant",
+    "texte": "Ma première combinaison. Je prends la taille M, elle tient bien. Eau à 14 °C en Bretagne, j'ai tenu 1h30 sans trembler."
+  },
+  {
+    "id": "combinaison-2",
+    "produit_id": "combinaison-surf-demo",
+    "note": 4,
+    "date": "2026-11-19",
+    "auteur_niveau": "expert",
+    "texte": "Néoprène souple, bonne amplitude aux bras. Les coutures tiennent après huit mois de sessions. Un peu juste aux épaules en M."
+  },
+  {
+    "id": "combinaison-3",
+    "produit_id": "combinaison-surf-demo",
+    "note": 3,
+    "date": "2026-11-10",
+    "auteur_niveau": "debutant",
+    "texte": "Difficile à enfiler seul au début, il faut prendre le coup. Une fois dedans, elle est vraiment chaude."
+  },
+  {
+    "id": "combinaison-4",
+    "produit_id": "combinaison-surf-demo",
+    "note": 5,
+    "date": "2026-11-01",
+    "auteur_niveau": "expert",
+    "texte": "Elle sèche vite et ne bride pas la rame. Bon rapport qualité-prix pour une 4/3."
+  },
+  {
+    "id": "combinaison-5",
+    "produit_id": "combinaison-surf-demo",
+    "note": 4,
+    "date": "2026-10-23",
+    "auteur_niveau": "debutant",
+    "texte": "Confortable et le zip dans le dos est simple à fermer. J'aurais aimé une petite poche pour la clé."
+  },
+  {
+    "id": "combinaison-6",
+    "produit_id": "combinaison-surf-demo",
+    "note": 2,
+    "date": "2026-10-14",
+    "auteur_niveau": "expert",
+    "texte": "Un peu d'eau rentre au col dans les gros jours. J'ai dû reprendre une taille en dessous pour que ça colle mieux."
+  },
+  {
+    "id": "creme-1",
+    "produit_id": "creme-solaire-demo",
+    "note": 5,
+    "date": "2026-11-28",
+    "auteur_niveau": "debutant",
+    "texte": "Elle ne pique pas les yeux et s'étale bien. Elle laisse un léger voile blanc, mais ça ne me gêne pas pour surfer."
+  },
+  {
+    "id": "creme-2",
+    "produit_id": "creme-solaire-demo",
+    "note": 4,
+    "date": "2026-11-19",
+    "auteur_niveau": "expert",
+    "texte": "Elle tient après deux heures de session. Il faut en remettre après plusieurs bains, comme toute crème minérale."
+  },
+  {
+    "id": "creme-3",
+    "produit_id": "creme-solaire-demo",
+    "note": 3,
+    "date": "2026-11-10",
+    "auteur_niveau": "debutant",
+    "texte": "Un peu épaisse à étaler, surtout quand il fait froid. Le voile blanc se voit sur ma peau foncée."
+  },
+  {
+    "id": "creme-4",
+    "produit_id": "creme-solaire-demo",
+    "note": 5,
+    "date": "2026-11-01",
+    "auteur_niveau": "expert",
+    "texte": "Bonne tenue dans l'eau, rien dans les yeux même après une chute. Je l'utilise sur le visage toute la saison."
+  },
+  {
+    "id": "creme-5",
+    "produit_id": "creme-solaire-demo",
+    "note": 4,
+    "date": "2026-10-23",
+    "auteur_niveau": "debutant",
+    "texte": "Pas d'odeur forte, le flacon passe facilement dans mon sac. Je prendrais bien le grand format."
+  },
+  {
+    "id": "creme-6",
+    "produit_id": "creme-solaire-demo",
+    "note": 4,
+    "date": "2026-10-14",
+    "auteur_niveau": "expert",
+    "texte": "J'aime la formule courte et les filtres minéraux. Dommage que ça marque un peu la lycra blanche."
   }
 ]

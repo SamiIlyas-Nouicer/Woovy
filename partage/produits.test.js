@@ -4,6 +4,8 @@ import {
   estVenduParLot,
   formaterPrix,
   gabaritDe,
+  groupesVitrine,
+  plageEau,
   remiseDe,
   sectionsDe,
   tailleParDefaut,
@@ -39,8 +41,8 @@ const detail = { titre: 'Composant', texte: 'Description' }
 
 describe('catalogue', () => {
   it('contient les deux produits Decathlon avec les champs attendus', () => {
-    expect(CATALOGUE.map(({ id }) => id)).toEqual(['chaussettes-rs-100', 'velo-gravel-grvl-af'])
-    for (const article of CATALOGUE) {
+    expect(CATALOGUE.map(({ id }) => id)).toEqual(['chaussettes-rs-100', 'velo-gravel-grvl-af', 'combinaison-surf-demo', 'creme-solaire-demo'])
+    for (const article of CATALOGUE.slice(0, 2)) {
       expect(article.nom).not.toBe('')
       expect(article.usage_surf).not.toBe('')
       expect(article.variantes.length).toBeGreaterThan(0)
@@ -59,7 +61,7 @@ describe('catalogue', () => {
   })
 
   it('donne un gabarit différent aux deux produits fournis', () => {
-    expect(CATALOGUE.map(gabaritDe)).toEqual(['lot', 'technique'])
+    expect(CATALOGUE.map(gabaritDe)).toEqual(['lot', 'technique', 'simple', 'simple'])
   })
 })
 
@@ -147,7 +149,7 @@ describe('sectionsDe', () => {
   })
 
   it('ajoute le guide des tailles, les accessoires et la Seconde Vie aux deux produits fournis', () => {
-    for (const sections of CATALOGUE.map(sectionsDe)) {
+    for (const sections of CATALOGUE.slice(0, 2).map(sectionsDe)) {
       expect(sections).toEqual(expect.arrayContaining(['guide', 'accessoires', 'seconde_vie']))
     }
   })
@@ -182,5 +184,45 @@ describe('prix et choix par défaut', () => {
 
     expect(tailleParDefaut({ tailles })).toBe('M')
     expect(tailleParDefaut({ tailles: [tailles[0]] })).toBe('S')
+  })
+})
+
+describe('produits de démonstration pour surfer', () => {
+  const [chaussettes, velo, combinaison, creme] = CATALOGUE
+
+  it('garde les textes fournis, sans photo ni lien, et le dit', () => {
+    for (const article of [combinaison, creme]) {
+      expect(article.demonstration).toBe(true)
+      expect(article.marque).toBe('DÉMO OCÉAN')
+      expect(article.images).toEqual([])
+      expect(article.source).toBeNull()
+      expect(article.logo_marque).toBeUndefined()
+      expect(article.texte_debutant).toContain('Produit de démonstration')
+      expect(article.texte_expert).not.toBe('')
+      expect(article.resume_audio).toContain('produit de démonstration')
+      expect(article.variantes.every((variante) => variante.image === null)).toBe(true)
+    }
+    expect(new Set(combinaison.variantes.map(({ libelle }) => libelle)).size).toBe(2)
+  })
+
+  it('garde le logo de marque fourni par Decathlon pour les deux autres', () => {
+    for (const article of [chaussettes, velo]) {
+      expect(article.logo_marque).toMatch(/^https:\/\/contents\.mediadecathlon\.com\/b\d+\//)
+      expect(article.demonstration).toBeUndefined()
+    }
+  })
+
+  it('range la vitrine d’après les sports de la fiche', () => {
+    expect(groupesVitrine(CATALOGUE).map(({ cle, produits }) => [cle, produits.map(({ id }) => id)])).toEqual([
+      ['pour_surfer', ['combinaison-surf-demo', 'creme-solaire-demo']],
+      ['pour_spot', ['chaussettes-rs-100', 'velo-gravel-grvl-af']],
+    ])
+    expect(groupesVitrine([velo]).map(({ cle }) => cle)).toEqual(['pour_spot'])
+  })
+
+  it('lit les températures d’eau couvertes dans les points forts', () => {
+    expect(plageEau(combinaison)).toEqual({ min: 11, max: 15 })
+    expect(plageEau(creme)).toBeNull()
+    expect(plageEau({ atouts: [{ texte: 'Pour une eau de 18 à 22 °C.' }] })).toEqual({ min: 18, max: 22 })
   })
 })

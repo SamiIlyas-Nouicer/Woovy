@@ -2,6 +2,10 @@
 import { HEURES_CRENEAU, meilleurCreneau, noterHeures } from '../../../partage/qualite-surf.js'
 import { formaterHeure, formaterMesure, pointCardinal, tendanceMer } from './calculs.js'
 
+// Fiches de Mon matériel vers lesquelles renvoient les conseils (un test vérifie qu'elles existent).
+export const PRODUIT_CREME = 'creme-solaire-demo'
+export const PRODUIT_COMBINAISON = 'combinaison-surf-demo'
+
 /** Au-dessus de cet indice UV, on rappelle la crème solaire. */
 export const SEUIL_UV = 3
 /** Cumul de pluie en 48 heures au-dessus duquel on prévient (seuil indicatif de l'équipe). */

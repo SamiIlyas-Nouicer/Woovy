@@ -1,0 +1,2111 @@
+{
+  "demonstration": true,
+  "freshness": {
+    "loaderUpdateDate": "2026-12-04T01:30:00.000Z",
+    "expiryDate": null
+  },
+  "supermodelId": "990001",
+  "availableColors": [
+    {
+      "channels": [
+        "APP",
+        "WEB",
+        "ULTIMATE",
+        "CUBE_IN_STORE"
+      ],
+      "values": [
+        {
+          "id": "1",
+          "label": "noir",
+          "hexa": "#000000"
+        }
+      ]
+    },
+    {
+      "channels": [
+        "APP",
+        "WEB",
+        "ULTIMATE",
+        "CUBE_IN_STORE"
+      ],
+      "values": [
+        {
+          "id": "40",
+          "label": "bleu marine",
+          "hexa": "#1B2A49"
+        }
+      ]
+    }
+  ],
+  "availableOnline": true,
+  "brandId": "990",
+  "brandLabel": "DÉMO OCÉAN",
+  "brandLogoId": "",
+  "brandLogoUrl": "",
+  "brandType": "passion",
+  "brandUrl": "brands/demo-ocean",
+  "careSymbols": [
+    {
+      "careSymbolId": "13",
+      "careSymbolLabel": "Ne pas nettoyer à sec.",
+      "careSymbolPicto": "82499"
+    },
+    {
+      "careSymbolId": "19",
+      "careSymbolLabel": "Ne pas repasser.",
+      "careSymbolPicto": "82507"
+    },
+    {
+      "careSymbolId": "23",
+      "careSymbolLabel": "Ne pas sécher en sèche-linge à tambour rotatif.",
+      "careSymbolPicto": "82506"
+    }
+  ],
+  "careInstructions": [
+    {
+      "id": "9901",
+      "name": "Rincer à l'eau douce après chaque session. Faire sécher à l'envers, à l'ombre, sur un cintre large. Ne pas laisser au soleil ni dans une voiture."
+    }
+  ],
+  "catchline": "Une combinaison chaude et souple pour surfer toute l'année, de l'eau fraîche de l'Atlantique aux sessions d'hiver.\nProduit de démonstration.",
+  "categories": [
+    "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+    "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+    "def1ac82-4acd-5dc3-ad7d-a294904864c0",
+    "d9bb4802-063d-5378-ba4b-59d3b36bdb14",
+    "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+    "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+  ],
+  "categoriesNames": [
+    [
+      "Tous les sports"
+    ],
+    [
+      "Tous les sports",
+      "Surf"
+    ],
+    [
+      "Tous les sports",
+      "Surf",
+      "Combinaisons de surf"
+    ],
+    [
+      "Tous les sports",
+      "Surf",
+      "Combinaisons de surf",
+      "Combinaisons intégrales"
+    ],
+    [
+      "Marques"
+    ],
+    [
+      "Marques",
+      "Démo Océan"
+    ]
+  ],
+  "categoryLocationTriggers": [
+    "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+    "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+    "def1ac82-4acd-5dc3-ad7d-a294904864c0"
+  ],
+  "commercialProductNature": {
+    "id": "90001",
+    "label": "combinaisons de surf"
+  },
+  "communicationWeight": "1.8 kg",
+  "description": "<p>Cette combinaison intégrale en néoprène 4/3 mm est une fiche de démonstration créée pour l'application Woovy. Elle est pensée pour surfer quand l'eau est entre 11 et 15 °C : 4 mm au torse, 3 mm aux bras et aux jambes pour rester souple à la rame.</p>",
+  "designedFor": "le surfeur, débutant ou confirmé, qui veut rester longtemps dans l'eau fraîche sans perdre en liberté de mouvement.",
+  "eligible": true,
+  "functionalities": [
+    {
+      "functionalityTitle": "4/3 mm, chaud et souple",
+      "functionalityValue": "4 mm sur le torse et le dos pour garder la chaleur, 3 mm sur les bras et les jambes pour ramer sans se fatiguer."
+    },
+    {
+      "functionalityTitle": "Coutures collées-cousues",
+      "functionalityValue": "Les coutures sont collées puis cousues à l'intérieur pour limiter les entrées d'eau et résister aux sessions répétées."
+    },
+    {
+      "functionalityTitle": "Zip dorsal",
+      "functionalityValue": "Fermeture dans le dos avec une liaison élastique au col, pour enfiler la combinaison sans effort et réduire la circulation d'eau."
+    }
+  ],
+  "genders": [
+    {
+      "genderId": "3",
+      "genderLabel": "MIXTE"
+    }
+  ],
+  "genderSuitabilities": [
+    {
+      "id": "0e353897-fca5-528a-b904-aac153f05642",
+      "name": "Mixte"
+    }
+  ],
+  "guarantee": "2\nGarantie 2 ans contre les défauts de fabrication (produit de démonstration).",
+  "isOnlyInStores": false,
+  "isSupermodelAvailable": true,
+  "labTests": "Produit de démonstration : aucun test réel. Pour une vraie fiche, on indiquerait ici les tests de résistance à l'étirement des coutures et de séchage.",
+  "mainParentCategory": "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+  "maintenanceAdv": "Rincer à l'eau douce après chaque session. Faire sécher à l'envers, à l'ombre, sur un cintre large.",
+  "marketplace": false,
+  "models": [
+    {
+      "availableOnline": true,
+      "modelId": "9900100",
+      "colors": [
+        {
+          "colorId": "1",
+          "colorLabel": "noir",
+          "colorHexa": "#000000"
+        }
+      ],
+      "genericColors": [
+        {
+          "colorId": "1",
+          "colorLabel": "noir",
+          "colorHexa": "#000000"
+        }
+      ],
+      "composition": "Néoprène: 85.0% Polychloroprène, 10.0% Polyester, 5.0% Élasthanne",
+      "eligible": true,
+      "marketplace": false,
+      "medias": {
+        "images": {
+          "context": [],
+          "product": []
+        }
+      },
+      "isModelAvailable": true,
+      "sellableOnline": true,
+      "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+      "url": "p/combinaison-surf-neoprene-4-3-demo/990001/c1m9900100",
+      "sparePartsUrl": "",
+      "skus": [
+        {
+          "skuId": "3b087567-8100-5942-a8ce-f2e82f0c9c8d",
+          "skuCode": "901001",
+          "availability": true,
+          "availableInStores": [
+            "00072",
+            "00033",
+            "00110"
+          ],
+          "availableOnline": true,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0",
+            "d9bb4802-063d-5378-ba4b-59d3b36bdb14",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf",
+              "Combinaisons intégrales"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountEndDate": "2026-12-31T23:00:00.000Z",
+          "discountRate": 20,
+          "discountStartDate": "2026-11-26T23:00:00.000Z",
+          "discountType": "DAY_TO_DAY_PROMOTION",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009010011",
+            "99900009010012"
+          ],
+          "informativePrices": [
+            {
+              "value": 149.99,
+              "type": "INITIAL"
+            }
+          ],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": true,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": true,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "previousPrice": 149.99,
+          "previousPriceWithoutTaxes": 124.992,
+          "price": 119.99,
+          "priceEnd": "2026-12-31T23:00:00.000Z",
+          "priceStart": "2026-11-26T23:00:00.000Z",
+          "priceWithoutTaxes": 99.992,
+          "primaryGtins": [
+            "99900009010011"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "S",
+          "sizeGridId": "Z301",
+          "sizeGridValue": "S",
+          "sizeValueLabel": "S",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 901001,
+                  "label": "S",
+                  "order": 1
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 1.8
+          }
+        },
+        {
+          "skuId": "7ea53a99-eab9-5fcc-9b42-552589c9134e",
+          "skuCode": "901011",
+          "availability": true,
+          "availableInStores": [
+            "00072",
+            "00033",
+            "00110",
+            "00205"
+          ],
+          "availableOnline": true,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0",
+            "d9bb4802-063d-5378-ba4b-59d3b36bdb14",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf",
+              "Combinaisons intégrales"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountEndDate": "2026-12-31T23:00:00.000Z",
+          "discountRate": 20,
+          "discountStartDate": "2026-11-26T23:00:00.000Z",
+          "discountType": "DAY_TO_DAY_PROMOTION",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009010111",
+            "99900009010112"
+          ],
+          "informativePrices": [
+            {
+              "value": 149.99,
+              "type": "INITIAL"
+            }
+          ],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": true,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": true,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "previousPrice": 149.99,
+          "previousPriceWithoutTaxes": 124.992,
+          "price": 119.99,
+          "priceEnd": "2026-12-31T23:00:00.000Z",
+          "priceStart": "2026-11-26T23:00:00.000Z",
+          "priceWithoutTaxes": 99.992,
+          "primaryGtins": [
+            "99900009010111"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "M",
+          "sizeGridId": "Z302",
+          "sizeGridValue": "M",
+          "sizeValueLabel": "M",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 901011,
+                  "label": "M",
+                  "order": 11
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 1.8
+          }
+        },
+        {
+          "skuId": "d9672a29-4012-56dc-966c-10091ef4d5e3",
+          "skuCode": "901021",
+          "availability": true,
+          "availableInStores": [
+            "00072",
+            "00110"
+          ],
+          "availableOnline": true,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0",
+            "d9bb4802-063d-5378-ba4b-59d3b36bdb14",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf",
+              "Combinaisons intégrales"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountEndDate": "2026-12-31T23:00:00.000Z",
+          "discountRate": 20,
+          "discountStartDate": "2026-11-26T23:00:00.000Z",
+          "discountType": "DAY_TO_DAY_PROMOTION",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009010211",
+            "99900009010212"
+          ],
+          "informativePrices": [
+            {
+              "value": 149.99,
+              "type": "INITIAL"
+            }
+          ],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": true,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": true,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "previousPrice": 149.99,
+          "previousPriceWithoutTaxes": 124.992,
+          "price": 119.99,
+          "priceEnd": "2026-12-31T23:00:00.000Z",
+          "priceStart": "2026-11-26T23:00:00.000Z",
+          "priceWithoutTaxes": 99.992,
+          "primaryGtins": [
+            "99900009010211"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "L",
+          "sizeGridId": "Z303",
+          "sizeGridValue": "L",
+          "sizeValueLabel": "L",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 901021,
+                  "label": "L",
+                  "order": 21
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 1.8
+          }
+        },
+        {
+          "skuId": "0687f0b7-ed65-511c-8e40-e9ad2c120bfb",
+          "skuCode": "901031",
+          "availability": false,
+          "availableInStores": [
+            "00205"
+          ],
+          "availableOnline": false,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0",
+            "d9bb4802-063d-5378-ba4b-59d3b36bdb14",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf",
+              "Combinaisons intégrales"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountEndDate": "2026-12-31T23:00:00.000Z",
+          "discountRate": 20,
+          "discountStartDate": "2026-11-26T23:00:00.000Z",
+          "discountType": "DAY_TO_DAY_PROMOTION",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009010311",
+            "99900009010312"
+          ],
+          "informativePrices": [
+            {
+              "value": 149.99,
+              "type": "INITIAL"
+            }
+          ],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": false,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": false,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "previousPrice": 149.99,
+          "previousPriceWithoutTaxes": 124.992,
+          "price": 119.99,
+          "priceEnd": "2026-12-31T23:00:00.000Z",
+          "priceStart": "2026-11-26T23:00:00.000Z",
+          "priceWithoutTaxes": 99.992,
+          "primaryGtins": [
+            "99900009010311"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "XL",
+          "sizeGridId": "Z304",
+          "sizeGridValue": "XL",
+          "sizeValueLabel": "XL",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 901031,
+                  "label": "XL",
+                  "order": 31
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 1.8
+          },
+          "outOfStock": true
+        },
+        {
+          "skuId": "e3f00d75-c2dc-5c43-80c8-4c17b5a5fba0",
+          "skuCode": "901041",
+          "availability": false,
+          "availableInStores": [],
+          "availableOnline": false,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0",
+            "d9bb4802-063d-5378-ba4b-59d3b36bdb14",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf",
+              "Combinaisons intégrales"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountEndDate": "2026-12-31T23:00:00.000Z",
+          "discountRate": 20,
+          "discountStartDate": "2026-11-26T23:00:00.000Z",
+          "discountType": "DAY_TO_DAY_PROMOTION",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009010411",
+            "99900009010412"
+          ],
+          "informativePrices": [
+            {
+              "value": 149.99,
+              "type": "INITIAL"
+            }
+          ],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": false,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": false,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "previousPrice": 149.99,
+          "previousPriceWithoutTaxes": 124.992,
+          "price": 119.99,
+          "priceEnd": "2026-12-31T23:00:00.000Z",
+          "priceStart": "2026-11-26T23:00:00.000Z",
+          "priceWithoutTaxes": 99.992,
+          "primaryGtins": [
+            "99900009010411"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "XXL",
+          "sizeGridId": "Z305",
+          "sizeGridValue": "XXL",
+          "sizeValueLabel": "XXL",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 901041,
+                  "label": "XXL",
+                  "order": 41
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 1.8
+          },
+          "outOfStock": true
+        }
+      ],
+      "rankings": [
+        {
+          "rankingName": "c2d6c8df-ecbe-50c1-ab68-250ecf60ad56",
+          "rankingOrigin": "demo",
+          "rankingType": "rankingScore",
+          "rankingValue": 9999000,
+          "computed": false
+        }
+      ],
+      "leadTimes": [
+        {
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "values": [
+            {
+              "id": "ud-0-48"
+            }
+          ]
+        }
+      ],
+      "varianceCode": "c1m9900100"
+    },
+    {
+      "availableOnline": true,
+      "modelId": "9900101",
+      "colors": [
+        {
+          "colorId": "40",
+          "colorLabel": "bleu marine",
+          "colorHexa": "#1B2A49"
+        }
+      ],
+      "genericColors": [
+        {
+          "colorId": "5",
+          "colorLabel": "bleu",
+          "colorHexa": "#2A5CAA"
+        }
+      ],
+      "composition": "Néoprène: 85.0% Polychloroprène, 10.0% Polyester, 5.0% Élasthanne",
+      "eligible": true,
+      "marketplace": false,
+      "medias": {
+        "images": {
+          "context": [],
+          "product": []
+        }
+      },
+      "isModelAvailable": true,
+      "sellableOnline": true,
+      "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+      "url": "p/combinaison-surf-neoprene-4-3-demo/990001/c40m9900101",
+      "sparePartsUrl": "",
+      "skus": [
+        {
+          "skuId": "25bda16d-8784-5e83-b696-f8685f9362a7",
+          "skuCode": "902001",
+          "availability": true,
+          "availableInStores": [
+            "00072",
+            "00033",
+            "00110"
+          ],
+          "availableOnline": true,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0",
+            "d9bb4802-063d-5378-ba4b-59d3b36bdb14",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf",
+              "Combinaisons intégrales"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountEndDate": "2026-12-31T23:00:00.000Z",
+          "discountRate": 20,
+          "discountStartDate": "2026-11-26T23:00:00.000Z",
+          "discountType": "DAY_TO_DAY_PROMOTION",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009020011",
+            "99900009020012"
+          ],
+          "informativePrices": [
+            {
+              "value": 149.99,
+              "type": "INITIAL"
+            }
+          ],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": true,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": true,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "previousPrice": 149.99,
+          "previousPriceWithoutTaxes": 124.992,
+          "price": 119.99,
+          "priceEnd": "2026-12-31T23:00:00.000Z",
+          "priceStart": "2026-11-26T23:00:00.000Z",
+          "priceWithoutTaxes": 99.992,
+          "primaryGtins": [
+            "99900009020011"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "S",
+          "sizeGridId": "Z301",
+          "sizeGridValue": "S",
+          "sizeValueLabel": "S",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 902001,
+                  "label": "S",
+                  "order": 1
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 1.8
+          }
+        },
+        {
+          "skuId": "3d1bb207-c026-504d-8cdf-7ec8904b0038",
+          "skuCode": "902011",
+          "availability": true,
+          "availableInStores": [
+            "00072",
+            "00033",
+            "00110",
+            "00205"
+          ],
+          "availableOnline": true,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0",
+            "d9bb4802-063d-5378-ba4b-59d3b36bdb14",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf",
+              "Combinaisons intégrales"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountEndDate": "2026-12-31T23:00:00.000Z",
+          "discountRate": 20,
+          "discountStartDate": "2026-11-26T23:00:00.000Z",
+          "discountType": "DAY_TO_DAY_PROMOTION",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009020111",
+            "99900009020112"
+          ],
+          "informativePrices": [
+            {
+              "value": 149.99,
+              "type": "INITIAL"
+            }
+          ],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": true,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": true,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "previousPrice": 149.99,
+          "previousPriceWithoutTaxes": 124.992,
+          "price": 119.99,
+          "priceEnd": "2026-12-31T23:00:00.000Z",
+          "priceStart": "2026-11-26T23:00:00.000Z",
+          "priceWithoutTaxes": 99.992,
+          "primaryGtins": [
+            "99900009020111"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "M",
+          "sizeGridId": "Z302",
+          "sizeGridValue": "M",
+          "sizeValueLabel": "M",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 902011,
+                  "label": "M",
+                  "order": 11
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 1.8
+          }
+        },
+        {
+          "skuId": "757f3ca1-177a-5308-8728-a0ada1858fc7",
+          "skuCode": "902021",
+          "availability": true,
+          "availableInStores": [
+            "00072",
+            "00110"
+          ],
+          "availableOnline": true,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0",
+            "d9bb4802-063d-5378-ba4b-59d3b36bdb14",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf",
+              "Combinaisons intégrales"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountEndDate": "2026-12-31T23:00:00.000Z",
+          "discountRate": 20,
+          "discountStartDate": "2026-11-26T23:00:00.000Z",
+          "discountType": "DAY_TO_DAY_PROMOTION",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009020211",
+            "99900009020212"
+          ],
+          "informativePrices": [
+            {
+              "value": 149.99,
+              "type": "INITIAL"
+            }
+          ],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": true,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": true,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "previousPrice": 149.99,
+          "previousPriceWithoutTaxes": 124.992,
+          "price": 119.99,
+          "priceEnd": "2026-12-31T23:00:00.000Z",
+          "priceStart": "2026-11-26T23:00:00.000Z",
+          "priceWithoutTaxes": 99.992,
+          "primaryGtins": [
+            "99900009020211"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "L",
+          "sizeGridId": "Z303",
+          "sizeGridValue": "L",
+          "sizeValueLabel": "L",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 902021,
+                  "label": "L",
+                  "order": 21
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 1.8
+          }
+        },
+        {
+          "skuId": "d628c14f-b783-5dc5-89a3-8bbacdbad645",
+          "skuCode": "902031",
+          "availability": false,
+          "availableInStores": [
+            "00205"
+          ],
+          "availableOnline": false,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0",
+            "d9bb4802-063d-5378-ba4b-59d3b36bdb14",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf",
+              "Combinaisons intégrales"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountEndDate": "2026-12-31T23:00:00.000Z",
+          "discountRate": 20,
+          "discountStartDate": "2026-11-26T23:00:00.000Z",
+          "discountType": "DAY_TO_DAY_PROMOTION",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009020311",
+            "99900009020312"
+          ],
+          "informativePrices": [
+            {
+              "value": 149.99,
+              "type": "INITIAL"
+            }
+          ],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": false,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": false,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "previousPrice": 149.99,
+          "previousPriceWithoutTaxes": 124.992,
+          "price": 119.99,
+          "priceEnd": "2026-12-31T23:00:00.000Z",
+          "priceStart": "2026-11-26T23:00:00.000Z",
+          "priceWithoutTaxes": 99.992,
+          "primaryGtins": [
+            "99900009020311"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "XL",
+          "sizeGridId": "Z304",
+          "sizeGridValue": "XL",
+          "sizeValueLabel": "XL",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 902031,
+                  "label": "XL",
+                  "order": 31
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 1.8
+          },
+          "outOfStock": true
+        },
+        {
+          "skuId": "cddf4e7f-dafb-517f-9266-187be8559567",
+          "skuCode": "902041",
+          "availability": false,
+          "availableInStores": [],
+          "availableOnline": false,
+          "categories": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0",
+            "d9bb4802-063d-5378-ba4b-59d3b36bdb14",
+            "f26b9ac5-c25b-5d36-99ab-9606f2bcce18",
+            "a2d0e67b-f451-585b-b176-f7ee71e7ffd1"
+          ],
+          "categoriesNames": [
+            [
+              "Tous les sports"
+            ],
+            [
+              "Tous les sports",
+              "Surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf"
+            ],
+            [
+              "Tous les sports",
+              "Surf",
+              "Combinaisons de surf",
+              "Combinaisons intégrales"
+            ],
+            [
+              "Marques"
+            ],
+            [
+              "Marques",
+              "Démo Océan"
+            ]
+          ],
+          "categoryLocationTriggers": [
+            "dac6622b-ac65-5e8c-9bb7-e66f20a5c411",
+            "261662a7-5ec6-55d3-8d44-253a33dd2c80",
+            "def1ac82-4acd-5dc3-ad7d-a294904864c0"
+          ],
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "channelOffers": [
+            {
+              "channels": [
+                "APP",
+                "WEB",
+                "ULTIMATE",
+                "CUBE_IN_STORE"
+              ],
+              "fulfiller": {
+                "id": "demo-fulfiller",
+                "name": "Démo"
+              },
+              "partner": {
+                "id": "DemoPartner"
+              },
+              "partnerIds": [
+                "DemoPartner"
+              ],
+              "sameFulfillerSeller": true,
+              "seller": {
+                "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+                "name": "Démo",
+                "type": "FIRST_PARTY"
+              },
+              "skuCondition": "NEW"
+            }
+          ],
+          "commercialMessages": [],
+          "currency": "EUR",
+          "discountEndDate": "2026-12-31T23:00:00.000Z",
+          "discountRate": 20,
+          "discountStartDate": "2026-11-26T23:00:00.000Z",
+          "discountType": "DAY_TO_DAY_PROMOTION",
+          "eligible": true,
+          "fulfiller": {
+            "id": "demo-fulfiller",
+            "name": "Démo"
+          },
+          "gtins": [
+            "99900009020411",
+            "99900009020412"
+          ],
+          "informativePrices": [
+            {
+              "value": 149.99,
+              "type": "INITIAL"
+            }
+          ],
+          "isOfferPriceUniform": true,
+          "isSkuAvailable": false,
+          "marketplace": false,
+          "mainParentCategory": "4d04ebc9-555e-4cb5-9840-57a54b39ef14",
+          "onlineAvailability": false,
+          "partner": {
+            "id": "DemoPartner"
+          },
+          "partnerIds": [
+            "DemoPartner"
+          ],
+          "previousPrice": 149.99,
+          "previousPriceWithoutTaxes": 124.992,
+          "price": 119.99,
+          "priceEnd": "2026-12-31T23:00:00.000Z",
+          "priceStart": "2026-11-26T23:00:00.000Z",
+          "priceWithoutTaxes": 99.992,
+          "primaryGtins": [
+            "99900009020411"
+          ],
+          "provider": "DEMO",
+          "sales": {
+            "J-1": {},
+            "J-15": {},
+            "J-30": {}
+          },
+          "sameFulfillerSeller": true,
+          "sellableOnline": true,
+          "seller": {
+            "id": "4be4922f-b162-5457-8a28-bd55ebe467cf",
+            "name": "Démo",
+            "type": "FIRST_PARTY"
+          },
+          "size": "XXL",
+          "sizeGridId": "Z305",
+          "sizeGridValue": "XXL",
+          "sizeValueLabel": "XXL",
+          "sizeValueSortOrder": "41",
+          "sizeGroups": [
+            {
+              "id": 99,
+              "label": "taille",
+              "sizeGroupItems": [
+                {
+                  "id": 902041,
+                  "label": "XXL",
+                  "order": 41
+                }
+              ]
+            }
+          ],
+          "stickers": [],
+          "skuCondition": "NEW",
+          "skuOffersConditions": [
+            "NEW"
+          ],
+          "state": "ACTIVE",
+          "vat": 0.2,
+          "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+          "weight": {
+            "unitText": "kg",
+            "value": 1.8
+          },
+          "outOfStock": true
+        }
+      ],
+      "rankings": [
+        {
+          "rankingName": "b8731280-d924-5a5b-9b85-a359d92504c7",
+          "rankingOrigin": "demo",
+          "rankingType": "rankingScore",
+          "rankingValue": 9999000,
+          "computed": false
+        }
+      ],
+      "leadTimes": [
+        {
+          "channels": [
+            "APP",
+            "WEB",
+            "ULTIMATE",
+            "CUBE_IN_STORE"
+          ],
+          "values": [
+            {
+              "id": "ud-0-48"
+            }
+          ]
+        }
+      ],
+      "varianceCode": "c40m9900101"
+    }
+  ],
+  "natureLabel": "combinaison de surf",
+  "productBenefits": [
+    {
+      "productBenefitId": "9901",
+      "productBenefitLabel": "isolation thermique",
+      "productBenefitValue": "Néoprène 4/3 mm pour des eaux de 11 à 15 °C.",
+      "productBenefitPicto": ""
+    },
+    {
+      "productBenefitId": "9902",
+      "productBenefitLabel": "liberté de mouvement",
+      "productBenefitValue": "Bras et jambes en 3 mm, panneaux extensibles pour ramer longtemps.",
+      "productBenefitPicto": ""
+    },
+    {
+      "productBenefitId": "9903",
+      "productBenefitLabel": "étanchéité",
+      "productBenefitValue": "Coutures collées-cousues et zip dorsal avec liaison élastique.",
+      "productBenefitPicto": ""
+    }
+  ],
+  "parentProductNatureLabel": "HABILLEMENT",
+  "productNatureId": "990001",
+  "productNatureGroupLevel1": {
+    "id": "112",
+    "label": "Textile"
+  },
+  "productNatureGroupLevel2": {
+    "id": "990",
+    "label": "combinaisons"
+  },
+  "productNatureType": {
+    "id": "1",
+    "label": "produit"
+  },
+  "productOrigin": [
+    "DEMO"
+  ],
+  "rankings": [
+    {
+      "rankingName": "f1326560-d0d9-51d5-bf14-69c28a11573b",
+      "rankingOrigin": "demo",
+      "rankingType": "rankingScore",
+      "rankingValue": 9999000,
+      "computed": false
+    }
+  ],
+  "reviews": {
+    "notation": 3.83,
+    "count": 6,
+    "items": [
+      {
+        "id": 1,
+        "note": 5,
+        "profil": "débutant",
+        "texte": "Ma première combinaison. Je prends la taille M, elle tient bien. Eau à 14 °C en Bretagne, j'ai tenu 1h30 sans trembler."
+      },
+      {
+        "id": 2,
+        "note": 4,
+        "profil": "expert",
+        "texte": "Néoprène souple, bonne amplitude aux bras. Les coutures tiennent après huit mois de sessions. Un peu juste aux épaules en M."
+      },
+      {
+        "id": 3,
+        "note": 3,
+        "profil": "débutant",
+        "texte": "Difficile à enfiler seul au début, il faut prendre le coup. Une fois dedans, elle est vraiment chaude."
+      },
+      {
+        "id": 4,
+        "note": 5,
+        "profil": "expert",
+        "texte": "Elle sèche vite et ne bride pas la rame. Bon rapport qualité-prix pour une 4/3."
+      },
+      {
+        "id": 5,
+        "note": 4,
+        "profil": "débutant",
+        "texte": "Confortable et le zip dans le dos est simple à fermer. J'aurais aimé une petite poche pour la clé."
+      },
+      {
+        "id": 6,
+        "note": 2,
+        "profil": "expert",
+        "texte": "Un peu d'eau rentre au col dans les gros jours. J'ai dû reprendre une taille en dessous pour que ça colle mieux."
+      }
+    ]
+  },
+  "sellableOnline": true,
+  "sportGroups": [
+    {
+      "sportGroupId": "9901",
+      "sportGroupLabel": "surf"
+    }
+  ],
+  "sports": [
+    {
+      "sportId": 9901,
+      "sportLabel": "surf"
+    }
+  ],
+  "sportDisciplines": [
+    {
+      "id": "d77c8181-3675-5d99-9c6b-3901b3a3a8de",
+      "name": "Surf"
+    }
+  ],
+  "storageAdv": "Ranger la combinaison à plat ou sur un cintre large, à l'abri du soleil et de la chaleur.",
+  "structurationValues": [
+    {
+      "structurationValueStructurationTypeId": "6",
+      "structurationTypeLabel": "niveau de pratique",
+      "structurationValueId": "4",
+      "structurationValueLabel": "tous niveaux"
+    },
+    {
+      "structurationValueStructurationTypeId": "990",
+      "structurationTypeLabel": "épaisseur du néoprène",
+      "structurationValueId": "9901",
+      "structurationValueLabel": "4/3 mm"
+    },
+    {
+      "structurationValueStructurationTypeId": "991",
+      "structurationTypeLabel": "matière principale",
+      "structurationValueId": "9902",
+      "structurationValueLabel": "néoprène"
+    },
+    {
+      "structurationValueStructurationTypeId": "992",
+      "structurationTypeLabel": "fermeture",
+      "structurationValueId": "9903",
+      "structurationValueLabel": "zip dorsal"
+    },
+    {
+      "structurationValueStructurationTypeId": "993",
+      "structurationTypeLabel": "coutures",
+      "structurationValueId": "9904",
+      "structurationValueLabel": "collées-cousues"
+    }
+  ],
+  "supermodelPath": "combinaison-surf-neoprene-4-3-demo/_/R-p-990001",
+  "types": [
+    "demo_product"
+  ],
+  "url": "p/combinaison-surf-neoprene-4-3-demo/990001/c1m9900100",
+  "usageRestriction": "Ne pas utiliser comme gilet de sauvetage : une combinaison ne remplace pas un équipement de flottaison.",
+  "varianceCodes": [
+    {
+      "type": "colors",
+      "count": 2,
+      "channel": "ALL"
+    }
+  ],
+  "variantType": "color",
+  "webLabel": "Combinaison de surf néoprène 4/3 mm, Démo Océan",
+  "climateImpactKgCO2e": {
+    "endOfLife": "0.8",
+    "production": "31.2",
+    "total": "36.0",
+    "transport": "2.1",
+    "use": "1.9"
+  },
+  "notice": "",
+  "texte_debutant": "Cette combinaison te garde au chaud quand l'eau est fraîche, autour de 11 à 15 degrés. Elle est plus épaisse sur le torse (4 mm) pour la chaleur, et plus fine sur les bras et les jambes (3 mm) pour ramer sans te fatiguer. Les coutures sont collées puis cousues pour laisser peu d'eau entrer, et le zip dans le dos se ferme facilement. Après chaque session, rince-la à l'eau douce et fais-la sécher à l'envers, à l'ombre. Elle ne remplace pas un gilet de sauvetage. Produit de démonstration.",
+  "texte_expert": "Combinaison intégrale en néoprène 4/3 mm : 4 mm sur le torse et le dos, 3 mm sur les bras et les jambes. Composition : 85 % polychloroprène, 10 % polyester, 5 % élasthanne. Coutures collées-cousues. Zip dorsal avec liaison élastique au col pour limiter la circulation d'eau. Usage prévu : eau de 11 à 15 °C, tous niveaux. Coloris : noir, bleu marine. Tailles S à XXL. Poids : environ 1,8 kg. Garantie : 2 ans contre les défauts de fabrication. Entretien : rinçage à l'eau douce après chaque session, séchage à l'envers, à l'ombre, sur un cintre large ; ni soleil, ni voiture ; pas de nettoyage à sec ni de repassage. Impact carbone de démonstration : 36,0 kg CO₂e (production 31,2, transport 2,1, utilisation 1,9, fin de vie 0,8). Ne remplace pas un équipement de flottaison. Fiche de démonstration : prix, tests et chiffres sont fictifs.",
+  "resume_audio": "Cette combinaison de surf en néoprène de quatre millimètres sur le torse et trois sur les bras et les jambes garde au chaud dans l'eau fraîche. Ses coutures collées-cousues et son zip dans le dos limitent les entrées d'eau. Rince-la à l'eau douce après chaque session ; c'est un produit de démonstration."
+}

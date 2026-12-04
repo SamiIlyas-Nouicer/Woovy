@@ -2,21 +2,28 @@ import { useMemo, useState } from 'react'
 import {
   CATALOGUE,
   gabaritDe,
+  groupesVitrine,
+  plageEau,
   sectionsDe,
   tailleParDefaut,
   trouverProduit,
   varianteParDefaut,
 } from '../../partage/produits.js'
-import { TEXTES } from '../textes.js'
+import { TEXTES, remplir } from '../textes.js'
 import BarreLecture from './materiel/BarreLecture.jsx'
 import Galerie from './materiel/Galerie.jsx'
+import Marque, { MentionDemo } from './materiel/Marque.jsx'
+import { hashDe } from '../navigation.js'
 import ConseilNiveau from './materiel/ConseilNiveau.jsx'
 import { ecrireNiveau, lireNiveau } from './materiel/conseil.js'
 import { ecrirePreferences, lirePreferences, sectionsAffichees } from './materiel/lecture.js'
 import { SECTIONS } from './materiel/Sections.jsx'
 import { useConseil } from './materiel/useConseil.js'
 import Vitrine from './materiel/Vitrine.jsx'
-import { imagesDe } from './materiel/vitrine.js'
+import { imagesDe, produitDeDepart } from './materiel/vitrine.js'
+
+// La vitrine ne dépend que du catalogue : calculée une fois.
+const GROUPES = groupesVitrine(CATALOGUE)
 
 const T = TEXTES.materiel
 
@@ -32,6 +39,7 @@ function Fiche({ produit, preferences, onPreferences, niveau, onNiveau }) {
   // Gabarit et sections ne dépendent que du produit : inutile de les recalculer à chaque choix.
   const gabarit = useMemo(() => gabaritDe(produit), [produit])
   const sections = useMemo(() => sectionsDe(produit), [produit])
+  const eau = useMemo(() => plageEau(produit), [produit])
 
   // Changer de couleur remet une taille valable pour cette couleur.
   const choisir = (modif) =>
@@ -62,6 +70,7 @@ function Fiche({ produit, preferences, onPreferences, niveau, onNiveau }) {
               key={choix.variante}
               images={imagesDe(produit, choix.variante)}
               alt={produit.variantes[choix.variante].libelle}
+              produit={produit}
             />
           )}
           <BarreLecture
@@ -77,9 +86,14 @@ function Fiche({ produit, preferences, onPreferences, niveau, onNiveau }) {
             <p className="materiel-gabarit">{T.gabarits[gabarit]}</p>
             <h2>{produit.nom}</h2>
             <p className="intro">
-              <span className="badge vitrine-marque">{produit.marque}</span>
+              <Marque marque={produit.marque} logo={produit.logo_marque} />
               {` ${produit.note.moyenne.toLocaleString('fr-FR')} ${T.note_sur} (${produit.note.nombre.toLocaleString('fr-FR')} ${T.avis})`}
             </p>
+            {produit.demonstration && (
+              <p>
+                <MentionDemo />
+              </p>
+            )}
             {!preferences.epuree && (
               <>
                 <p>{produit.accroche}</p>
@@ -91,11 +105,20 @@ function Fiche({ produit, preferences, onPreferences, niveau, onNiveau }) {
             )}
           </header>
           {affichees.filter((nom) => nom === 'choix').map(section)}
-          <p>
-            <a href={produit.source} rel="noreferrer">
-              {T.source}
-            </a>
-          </p>
+          {eau && (
+            <p className="materiel-surf">
+              <strong>{`${T.conditions_titre} `}</strong>
+              {`${remplir(T.conditions_eau, eau)} `}
+              <a href={hashDe('conditions')}>{T.conditions_lien}</a>
+            </p>
+          )}
+          {produit.source && (
+            <p>
+              <a href={produit.source} rel="noreferrer">
+                {T.source}
+              </a>
+            </p>
+          )}
           <ConseilNiveau niveau={niveau} onNiveau={onNiveau} conseil={conseil} />
         </div>
       </div>
@@ -106,7 +129,7 @@ function Fiche({ produit, preferences, onPreferences, niveau, onNiveau }) {
 }
 
 export default function MonMateriel() {
-  const [idProduit, setIdProduit] = useState(CATALOGUE[0].id)
+  const [idProduit, setIdProduit] = useState(() => produitDeDepart(globalThis.location.hash, GROUPES, trouverProduit))
   const produit = trouverProduit(idProduit)
   // Les réglages de lecture valent pour tous les produits et sont retenus sur l'appareil.
   const [preferences, setPreferences] = useState(() => lirePreferences(globalThis.localStorage))
@@ -126,7 +149,7 @@ export default function MonMateriel() {
       <h1 id="titre-ecran">{T.titre}</h1>
       <p className="intro">{T.intro}</p>
 
-      <Vitrine produits={CATALOGUE} idChoisi={idProduit} onChoix={setIdProduit} />
+      <Vitrine groupes={GROUPES} idChoisi={idProduit} onChoix={setIdProduit} />
 
       <Fiche
         key={produit.id}
