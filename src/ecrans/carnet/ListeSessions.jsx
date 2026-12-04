@@ -1,4 +1,5 @@
 import { TEXTES } from '../../textes.js'
+import PartageSession from '../partage/PartageSession.jsx'
 import { formaterTemps, libelleDate } from '../surfrider/calculs.js'
 import { libelleCodes, libelleHoraires } from './calculs.js'
 
@@ -17,6 +18,7 @@ function Session({ session }) {
       {pollutions.length > 0 && <p>{`${T.pollutions} : ${libelleCodes(pollutions, TEXTES.pollutions)}`}</p>}
       {symptomes.length > 0 && <p>{`${T.symptomes} : ${libelleCodes(symptomes, TEXTES.symptomes)}`}</p>}
       {observations && <p className="intro">{observations}</p>}
+      <PartageSession session={session} />
     </li>
   )
 }
