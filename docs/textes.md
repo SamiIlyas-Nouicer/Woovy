@@ -78,6 +78,35 @@ viennent de Rémi et des maquettes.
 | `conditions.j_y_vais` | Démarrer ma session |
 | `conditions.j_y_vais_aide` | Ouvre « Ma session » avec ton spot déjà choisi. |
 | `conditions.materiel` | Ton matériel pour ce spot |
+| `conditions.heure_par_heure` | Heure par heure |
+| `conditions.maintenant` | Maintenant |
+| `conditions.note` | {note} sur 5 |
+| `conditions.creneau_titre` | Meilleur créneau |
+| `conditions.creneau` | Meilleur créneau aujourd’hui : {debut} – {fin}, {note}/5 |
+| `conditions.creneau_aide` | Note indicative, calculée d’après la houle, sa période, le vent et la marée. |
+| `conditions.maree_monte` | Marée : monte |
+| `conditions.maree_descend` | Marée : descend |
+| `conditions.maree_etale` | Marée : étale |
+| `conditions.vent_de` | Vent {force}, venant du {direction} |
+| `conditions.soleil` | Première lumière {lever}, dernière {coucher} |
+| `conditions.uv` | Indice UV {uv} |
+| `conditions.uv_rappel` | Crème solaire minérale : protège-toi sans abîmer l’océan |
+| `conditions.uv_lien` | Voir la crème dans Mon matériel |
+| `conditions.combinaison_titre` | Combinaison conseillée |
+| `conditions.combinaison_lien` | Voir la combinaison dans Mon matériel |
+| `conditions.combinaisons.short` | Short ou lycra |
+| `conditions.combinaisons.shorty` | Shorty 2 mm |
+| `conditions.combinaisons.c32` | Combinaison 3/2 |
+| `conditions.combinaisons.c43` | Combinaison 4/3 |
+| `conditions.combinaisons.c54` | Combinaison 5/4 avec chaussons et gants |
+| `conditions.pluie_titre` | Eau après la pluie |
+| `conditions.pluie` | Il a beaucoup plu ({mm} mm). Les eaux de pluie peuvent entraîner des pollutions vers la mer, surtout près des embouchures. Évite de boire la tasse, rince-toi après la session et signale ce que tu vois. |
+| `conditions.pluie_seuil` | Seuil indicatif de l’équipe : plus de 10 mm en 48 heures. |
+| `conditions.pluie_bouton` | Voir la qualité de l’eau |
+| `conditions.favori_ajouter` | Ajouter ce spot aux favoris |
+| `conditions.favori_retirer` | Retirer ce spot des favoris |
+| `conditions.plus_proche` | Spot le plus proche |
+| `conditions.position_refusee` | Position indisponible. Choisis ton spot dans la liste. |
 | `conditions.source` | Weather data by Open-Meteo.com |
 | `conditions.meteo_codes.degage` | Ciel dégagé |
 | `conditions.meteo_codes.plutot_degage` | Plutôt dégagé |
