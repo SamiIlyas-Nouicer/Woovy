@@ -10,8 +10,8 @@ const LARGEUR_BARRE = 26
 
 /**
  * Graphique par semaine, en SVG fait main : `forme` « courbe » ou « barres ».
- * Chaque valeur est écrite au-dessus de son point, et reprise dans le libellé
- * lu par les lecteurs d'écran.
+ * Chaque valeur est écrite au-dessus de son point (sans unité, pour tenir sur
+ * téléphone), et reprise avec son unité dans le libellé lu par les lecteurs d'écran.
  */
 export default function GraphiqueSemaines({ serie, cle, forme, titre, unite = '' }) {
   const points = pointsHebdomadaires(serie, cle, { largeur: LARGEUR, hauteur: HAUTEUR, marge: MARGE })
@@ -40,7 +40,7 @@ export default function GraphiqueSemaines({ serie, cle, forme, titre, unite = ''
             <rect className="semaines-barre" x={x - LARGEUR_BARRE / 2} y={y} width={LARGEUR_BARRE} height={BASE - y} rx="5" />
           )}
           <text className="semaines-valeur" x={x} y={y - 8} textAnchor="middle">
-            {ecrire(valeur)}
+            {valeur}
           </text>
           <text className="semaines-axe" x={x} y={HAUTEUR - 8} textAnchor="middle">
             {libelleJour(semaine)}

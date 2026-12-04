@@ -1418,17 +1418,17 @@ a.bouton {
   color: var(--couleur-texte);
 }
 
-.tuile-bleu {
+.tuiles .tuile-bleu {
   background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
   border-color: var(--couleur-secondaire);
 }
 
-.tuile-jaune {
+.tuiles .tuile-jaune {
   background: color-mix(in srgb, var(--couleur-accent) 45%, var(--couleur-blanc));
   border-color: var(--couleur-accent);
 }
 
-.tuile-violet {
+.tuiles .tuile-violet {
   background: color-mix(in srgb, var(--couleur-primaire) 12%, var(--couleur-blanc));
   border-color: var(--couleur-bordure);
 }

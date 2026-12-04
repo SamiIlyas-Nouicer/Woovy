@@ -11,7 +11,7 @@ const RELEVE = {
   date_session: '2026-12-03',
   ville: 'Biarritz',
   spot: 'Côte des Basques',
-  pollutions: ['algues'],
+  pollutions: ['algues', 'microplastiques'],
   observations: 'Algues au bord',
 }
 const reponse = (corps, ok = true) => ({ ok, status: ok ? 200 : 500, json: async () => corps })
@@ -37,6 +37,8 @@ describe('Qualité de l’eau', () => {
     expect(fetch).toHaveBeenCalledWith('/api/signalements?ville=Biarritz&spot=C%C3%B4te+des+Basques&limite=10', { method: 'GET' })
     const releves = within(screen.getByRole('heading', { level: 2, name: 'Derniers relevés' }).closest('section'))
     expect(releves.getByText('Algues')).toBeInTheDocument()
+    // Un code inconnu de l'appli reste affiché tel quel.
+    expect(releves.getByText('microplastiques')).toBeInTheDocument()
     expect(releves.getByText('Algues au bord')).toBeInTheDocument()
     expect(releves.getByText('3 décembre 2026')).toBeInTheDocument()
   })
