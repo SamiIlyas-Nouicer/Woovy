@@ -167,12 +167,15 @@ describe('Conditions : avant la session', () => {
     servir(riches())
     render(ecran())
 
-    expect(await screen.findByText(/^Meilleur créneau aujourd’hui : 12 h – 15 h, 5\/5$/)).toBeInTheDocument()
+    const heros = document.querySelector('.heros')
+    expect(await screen.findByText('Meilleur moment : 12 h – 15 h')).toBeInTheDocument()
+    expect(document.querySelector('.heros')).toHaveTextContent(/Prévision pour 8 h.*1,5 m.*Période 9 s · Vent 7 nœuds.*Meilleur moment/)
+    expect(heros).toBeNull()
     const bande = within(screen.getByRole('list', { name: 'Heure par heure' }))
     const lignes = bande.getAllByRole('listitem')
     expect(lignes).toHaveLength(12)
     expect(lignes[0]).toHaveAttribute('aria-current', 'time')
-    expect(lignes[0]).toHaveTextContent(/Maintenant.*1,5 m · 9 s.*7 nds E.*Marée : monte/)
+    expect(lignes[0]).toHaveTextContent(/Maintenant.*1,5 m.*7 nds E.*Marée : monte/)
     expect(within(lignes[0]).getByRole('img', { name: '5 sur 5' })).toHaveTextContent('★★★★★')
     expect(lignes[1]).not.toHaveAttribute('aria-current')
     expect(lignes[1]).toHaveTextContent('9 h')
@@ -205,7 +208,7 @@ describe('Conditions : avant la session', () => {
     expect(screen.queryByText(/Indice UV/)).not.toBeInTheDocument()
     expect(screen.queryByText('Combinaison conseillée')).not.toBeInTheDocument()
     expect(screen.queryByRole('note')).not.toBeInTheDocument()
-    expect(screen.queryByText(/Meilleur créneau/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Meilleur moment/)).not.toBeInTheDocument()
   })
 
   it('retient le spot en favori d’un clic sur l’étoile', async () => {

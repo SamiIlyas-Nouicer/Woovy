@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ACTIVITES, POLLUTIONS, PRODUITS, SYMPTOMES, calculerDureeMinutes, formaterDuree } from '../../partage/session.js'
 import CasesACocher from '../composants/CasesACocher.jsx'
 import Champ from '../composants/Champ.jsx'
+import Icone from '../composants/Icone.jsx'
 import { spotsDe, villesConnues } from '../donnees/spots.js'
 import { viseQualiteEau } from '../navigation.js'
 import { TEXTES } from '../textes.js'
@@ -16,7 +17,7 @@ import { useFormulaireSession } from './ma-session/useFormulaireSession.js'
 const T = TEXTES.session
 
 export default function MaSession() {
-  const { valeurs, erreurs, etat, message, enregistree, pseudoRetenu, modifier, choisirDuree, preremplir, envoyer, recommencer } =
+  const { valeurs, erreurs, etat, message, enregistree, modifier, choisirDuree, preremplir, envoyer, recommencer } =
     useFormulaireSession()
   const eau = useRef(null)
 
@@ -99,16 +100,18 @@ export default function MaSession() {
               onChange={(liste) => modifier('pollutions', liste)}
             />
           </div>
-          {!pseudoRetenu && pseudo}
           <details className="dicter">
-            <summary className="bouton-secondaire">{T.dicter}</summary>
+            <summary className="bouton-secondaire">
+              <Icone nom="micro" taille={18} />
+              {T.dicter}
+            </summary>
             <RaconteSession preremplir={preremplir} />
           </details>
         </div>
 
         {/* Tout le reste de la fiche Surfrider : replié sur téléphone comme sur grand écran. */}
         <PlusDeDetails erreurs={erreurs}>
-          {pseudoRetenu && pseudo}
+          {pseudo}
           <div className="rangee">
             <Champ
               libelle={T.ville}

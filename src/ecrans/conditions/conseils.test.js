@@ -43,7 +43,6 @@ describe('conseils d’avant session', () => {
       heure: '8 h',
       note: 5,
       houle: '1,2 m',
-      periode: '10 s',
       vent: '12 nds',
       direction: 90,
       cardinal: 'E',

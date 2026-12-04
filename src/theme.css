@@ -17,8 +17,11 @@
   --couleur-primaire-fonce: color-mix(in srgb, var(--couleur-primaire) 70%, var(--couleur-texte));
   --couleur-sur-primaire: var(--couleur-blanc);
   --couleur-sur-accent: var(--couleur-texte);
-  /* Bordure des cartes de la maquette (#E4DEFB). */
-  --couleur-bordure: color-mix(in srgb, var(--couleur-primaire) 21%, var(--couleur-blanc));
+  /* Une seule famille de cartes : bordure fine (#ECE8FB) et ombre douce. */
+  --couleur-bordure: color-mix(in srgb, var(--couleur-primaire) 15%, var(--couleur-blanc));
+  --ombre: 0 2px 8px color-mix(in srgb, var(--couleur-texte) 6%, transparent);
+  /* Bleu clair à 10 % : réservé aux informations sur l'eau. */
+  --couleur-eau: color-mix(in srgb, var(--couleur-secondaire) 10%, var(--couleur-blanc));
   --couleur-erreur: #a4161a;
   --couleur-succes: #1b6b3a;
   --couleur-focus: var(--couleur-texte);
@@ -952,8 +955,7 @@ a.bouton {
 }
 
 .conditions-cartes div {
-  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
-  border-color: var(--couleur-secondaire);
+  background: var(--couleur-surface);
 }
 
 .conditions-cartes dt {
@@ -964,9 +966,10 @@ a.bouton {
 .conditions-courbe {
   margin-bottom: var(--espace);
   padding: 0.75rem;
-  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
-  border: 1px solid var(--couleur-secondaire);
+  background: var(--couleur-eau);
+  border: 1px solid var(--couleur-bordure);
   border-radius: var(--rayon);
+  box-shadow: var(--ombre);
 }
 
 .conditions-courbe h2 {
@@ -1274,6 +1277,12 @@ a.bouton {
 .session-envoi {
   display: grid;
   gap: var(--espace);
+  /* Toujours visible : collé en bas de l'écran, au-dessus des onglets. */
+  position: sticky;
+  bottom: calc(var(--hauteur-onglets) + 0.5rem);
+  z-index: 1;
+  padding-top: 0.5rem;
+  background: linear-gradient(to bottom, transparent, var(--couleur-fond) 0.5rem);
 }
 
 /* Ma session en 30 secondes : cartes, pastilles et badge. */
@@ -1307,8 +1316,7 @@ a.bouton {
 }
 
 .carte-eau {
-  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
-  border-color: var(--couleur-secondaire);
+  background: var(--couleur-eau);
 }
 
 .carte-session-jour {
@@ -1611,7 +1619,7 @@ a.bouton {
 
 .vitrine-carte[aria-pressed='true'] {
   border-color: var(--couleur-primaire);
-  background: color-mix(in srgb, var(--couleur-primaire) 8%, var(--couleur-blanc));
+  box-shadow: 0 0 0 2px var(--couleur-primaire);
 }
 
 .vitrine-carte img {
@@ -1732,10 +1740,6 @@ a.bouton {
   border-radius: var(--rayon);
 }
 
-.creneau {
-  background: color-mix(in srgb, var(--couleur-accent) 35%, var(--couleur-blanc));
-  border-color: var(--couleur-accent);
-}
 
 .creneau strong,
 .conseil strong {
@@ -1755,7 +1759,7 @@ a.bouton {
 }
 
 .conseil-alerte {
-  border: 2px solid var(--couleur-primaire);
+  background: var(--couleur-eau);
 }
 
 .bande-horaire h2 {
@@ -1769,13 +1773,14 @@ a.bouton {
   padding: 0.25rem var(--espace) 0.5rem;
   list-style: none;
   overflow-x: auto;
-  scroll-snap-type: x proximity;
+  scroll-snap-type: x mandatory;
 }
 
 .bande-horaire li {
   /* Garde dans la bande les textes réservés aux lecteurs d'écran. */
   position: relative;
-  flex: 0 0 5.5rem;
+  flex: 0 0 4.5rem;
+  box-shadow: var(--ombre);
   display: grid;
   gap: 0.125rem;
   justify-items: center;
@@ -1789,8 +1794,7 @@ a.bouton {
 }
 
 .bande-horaire li[aria-current='time'] {
-  border: 2px solid var(--couleur-primaire);
-  background: color-mix(in srgb, var(--couleur-primaire) 8%, var(--couleur-blanc));
+  background: color-mix(in srgb, var(--couleur-accent) 35%, var(--couleur-blanc));
 }
 
 .bande-heure {
@@ -1961,6 +1965,118 @@ a.bouton {
   font-size: 0.75rem;
 }
 
+/* Une seule famille de cartes : fond blanc, bordure fine, ombre douce. */
+.chiffres div,
+.carte-session,
+.conseil,
+.repli,
+.cases,
+.vitrine-carte,
+.carnet-vide,
+.recapitulatif,
+.raconte {
+  border-width: 1px;
+  border-color: var(--couleur-bordure);
+  box-shadow: var(--ombre);
+}
+
+.chiffres div,
+.carte-session,
+.conseil {
+  padding: 1rem;
+}
+
+/* Conditions : carte héros, seule grande surface colorée de l'écran. */
+.heros {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+  margin-bottom: 0.75rem;
+  padding: 1.25rem;
+  font-weight: 700;
+  color: var(--couleur-sur-primaire);
+  /* Le texte blanc reste sur la partie violette du dégradé (contraste AA en gras de 19 px ou plus). */
+  background: linear-gradient(135deg, var(--couleur-primaire-fonce), var(--couleur-primaire) 70%, color-mix(in srgb, var(--couleur-primaire) 55%, var(--couleur-secondaire)));
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+.heros p {
+  margin: 0;
+}
+
+.heros-legende,
+.heros-detail {
+  font-size: var(--texte-sur-primaire);
+}
+
+.heros-vagues {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.heros-moment {
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.875rem;
+  font-size: 1rem;
+  color: var(--couleur-sur-accent);
+  background: var(--couleur-accent);
+  border-radius: 999px;
+}
+
+.heros .heros-moment {
+  margin-top: 0.5rem;
+}
+
+.bande-houle {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.bande-maree {
+  display: inline-flex;
+  color: var(--couleur-primaire-fonce);
+}
+
+.bande-maree-descend .icone {
+  transform: rotate(180deg);
+}
+
+/* Finitions : transitions douces et appui visible. */
+.pastilles label,
+.onglets a,
+.bouton,
+.bouton-secondaire,
+.vitrine-carte {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.pastilles label:active,
+.onglets a:active,
+.bouton:active,
+.bouton-secondaire:active,
+.vitrine-carte:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pastilles label,
+  .onglets a,
+  .bouton,
+  .bouton-secondaire,
+  .vitrine-carte {
+    transition: none;
+  }
+}
+
+.dicter summary {
+  gap: 0.375rem;
+}
+
 /* Responsive : mobile d'abord, mise en page large à partir de 900 px. */
 @media (min-width: 56.25em) {
   :root {
@@ -2081,8 +2197,21 @@ a.bouton {
     padding-inline: 0;
   }
 
+  .bande-horaire ol {
+    overflow: visible;
+  }
+
   .bande-horaire li {
-    flex: 1 0 5.5rem;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .session-envoi {
+    bottom: 0.75rem;
+  }
+
+  .session-page {
+    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
   }
 
   /* Mon matériel : les deux groupes côte à côte, soit quatre cartes par ligne. */

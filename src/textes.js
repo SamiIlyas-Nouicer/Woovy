@@ -27,7 +27,7 @@ export const TEXTES = {
   },
   conditions: {
     titre: 'Conditions',
-    intro: 'Houle, vent et marée de ton spot, au même endroit. Plus besoin de jongler entre cinq sites.',
+    intro: 'Houle, vent et marée de ton spot.',
     choix_spot: 'Spot',
     prevision: 'Prévision pour',
     hauteur: 'Hauteur',
@@ -56,7 +56,7 @@ export const TEXTES = {
     maintenant: 'Maintenant',
     note: '{note} sur 5',
     creneau_titre: 'Meilleur créneau',
-    creneau: 'Meilleur créneau aujourd’hui : {debut} – {fin}, {note}/5',
+    creneau: 'Meilleur moment : {debut} – {fin}',
     creneau_aide: 'Note indicative, calculée d’après la houle, sa période, le vent et la marée.',
     maree_monte: 'Marée : monte',
     maree_descend: 'Marée : descend',
@@ -100,7 +100,7 @@ export const TEXTES = {
   },
   session: {
     titre: 'Note ta session',
-    intro: 'Note ton temps dans l’eau et aide Surfrider à protéger la qualité de l’eau.',
+    intro: 'Ton temps dans l’eau, pour toi et pour Surfrider.',
     identification: 'Ma session',
     pseudo: 'Pseudo',
     pseudo_aide: 'Pas de mot de passe. Garde le même pseudo pour retrouver ton carnet.',
@@ -179,7 +179,7 @@ export const TEXTES = {
   },
   carnet: {
     titre: 'Mon carnet',
-    intro: 'Retrouve tes sessions et le temps que tu passes dans l’eau.',
+    intro: 'Tes sessions et ton temps dans l’eau.',
     voir: 'Voir mon carnet',
     sans_pseudo: 'Entre ton pseudo pour retrouver tes sessions.',
     premiere: 'Démarrer ma session',
@@ -203,7 +203,7 @@ export const TEXTES = {
   },
   materiel: {
     titre: 'Mon matériel',
-    intro: 'Du matériel pour surfer et pour aller au spot : la page s’adapte à chaque produit.',
+    intro: 'Du matériel choisi pour ta session.',
     vitrine: {
       titre: 'Les produits',
       selection: 'Sélection Decathlon',
