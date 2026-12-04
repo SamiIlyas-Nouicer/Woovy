@@ -49,8 +49,8 @@ afterEach(() => {
 })
 
 describe('Conditions', () => {
-  it('affiche houle, vent, météo, eau et marée du premier spot', async () => {
-    render(ecran())
+  it('affiche hauteur, période, vent, eau et marée du premier spot', async () => {
+    const { container } = render(ecran())
 
     expect(screen.getByRole('heading', { level: 1, name: 'Conditions' })).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Chargement…')
@@ -58,8 +58,10 @@ describe('Conditions', () => {
 
     expect(screen.getByLabelText('Spot choisi')).toHaveDisplayValue('La Gravière — Hossegor')
     expect(fetch).toHaveBeenCalledWith('/api/conditions?latitude=43.672&longitude=-1.444', { method: 'GET' })
-    expect(screen.getByText('Houle').nextSibling).toHaveTextContent('1,5 m')
-    expect(screen.getByText('Direction : ONO (299°)')).toBeInTheDocument()
+    expect(screen.getByText('Hauteur').nextSibling).toHaveTextContent('1,5 m')
+    expect(screen.getByText('Période').nextSibling).toHaveTextContent('9 s')
+    expect(screen.getByText('Houle : ONO (299°)')).toBeInTheDocument()
+    expect(container.querySelectorAll('.conditions-cartes dt svg')).toHaveLength(4)
     expect(screen.getByText('Vent').nextSibling).toHaveTextContent('7 nœuds')
     expect(screen.getByText('Couvert')).toBeInTheDocument()
     expect(screen.getByText('Eau').nextSibling).toHaveTextContent('15,1 °C')
@@ -131,6 +133,6 @@ describe('Conditions', () => {
     render(ecran())
 
     expect(await screen.findByText('Non disponible')).toBeInTheDocument()
-    expect(screen.queryByText('Houle')).not.toBeInTheDocument()
+    expect(screen.queryByText('Hauteur')).not.toBeInTheDocument()
   })
 })

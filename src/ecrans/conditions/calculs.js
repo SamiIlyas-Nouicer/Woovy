@@ -103,7 +103,8 @@ export function formaterDirection(degres) {
 
 const TEXTES_TENDANCE = { monte: T.mer_monte, descend: T.mer_descend, etale: T.mer_etale }
 
-function lignesMaree(heures) {
+/** Carte de la marée : sens, prochaine pleine ou basse mer, et rappel que c'est une estimation. */
+export function carteMaree(heures) {
   const extreme = prochainExtreme(heures)
   const details = []
   if (extreme) {
@@ -114,20 +115,24 @@ function lignesMaree(heures) {
   return { titre: T.maree, valeur: TEXTES_TENDANCE[tendanceMer(heures)] ?? T.non_disponible, details }
 }
 
-/** Contenu des cartes de l'écran : un titre, la valeur principale et ses détails. */
-export function cartesConditions({ actuel, heures }) {
+/** Les quatre cartes de la maquette : un titre, une icône, la valeur principale et ses détails. */
+export function cartesConditions({ actuel }) {
   return [
     {
-      titre: T.houle,
+      titre: T.hauteur,
+      icone: 'conditions',
       valeur: formaterMesure(actuel.houle_m, 'm'),
-      details: [
-        `${T.periode} : ${formaterMesure(actuel.houle_periode_s, 's', 0)}`,
-        `${T.direction} : ${formaterDirection(actuel.houle_direction)}`,
-        `${T.vagues} : ${formaterMesure(actuel.vagues_m, 'm')}`,
-      ],
+      details: [`${T.vagues} : ${formaterMesure(actuel.vagues_m, 'm')}`],
+    },
+    {
+      titre: T.periode,
+      icone: 'horloge',
+      valeur: formaterMesure(actuel.houle_periode_s, 's', 0),
+      details: [`${T.houle} : ${formaterDirection(actuel.houle_direction)}`],
     },
     {
       titre: T.vent,
+      icone: 'vent',
       valeur: formaterMesure(actuel.vent_noeuds, 'nœuds', 0),
       details: [
         `${T.rafales} : ${formaterMesure(actuel.rafales_noeuds, 'nœuds', 0)}`,
@@ -135,19 +140,10 @@ export function cartesConditions({ actuel, heures }) {
       ],
     },
     {
-      titre: T.meteo,
-      valeur: texteMeteo(actuel.code_meteo),
-      details: [`${T.air} : ${formaterMesure(actuel.air_c, '°C')}`],
+      titre: T.eau,
+      icone: 'thermometre',
+      valeur: formaterMesure(actuel.eau_c, '°C'),
+      details: [`${T.air} : ${formaterMesure(actuel.air_c, '°C')}`, texteMeteo(actuel.code_meteo)],
     },
-    { titre: T.eau, valeur: formaterMesure(actuel.eau_c, '°C'), details: [] },
-    lignesMaree(heures),
   ]
-}
-
-/** Sépare la carte de la marée des mesures : elle a sa propre colonne sur grand écran. */
-export function separerMaree(cartes) {
-  return {
-    mesures: cartes.filter(({ titre }) => titre !== T.maree),
-    maree: cartes.find(({ titre }) => titre === T.maree),
-  }
 }

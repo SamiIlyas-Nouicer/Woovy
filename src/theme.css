@@ -527,6 +527,10 @@ a.bouton {
 }
 
 .chiffres dt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   font-size: 0.875rem;
   color: var(--couleur-texte-discret);
 }
@@ -938,8 +942,19 @@ a.bouton {
   font-weight: 700;
 }
 
+/* Quatre cartes bleu clair, deux par ligne, comme la maquette. */
 .conditions-cartes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-bottom: var(--espace);
+}
+
+.conditions-cartes div {
+  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
+  border-color: var(--couleur-secondaire);
+}
+
+.conditions-cartes dt {
+  color: var(--couleur-texte);
 }
 
 /* La marée a sa propre colonne : sa carte prend toute la largeur. */

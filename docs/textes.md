@@ -56,13 +56,13 @@ viennent de Rémi et des maquettes.
 | `conditions.intro` | Houle, vent et marée de ton spot, au même endroit. Plus besoin de jongler entre cinq sites. |
 | `conditions.choix_spot` | Spot |
 | `conditions.prevision` | Prévision pour |
+| `conditions.hauteur` | Hauteur |
 | `conditions.houle` | Houle |
 | `conditions.vagues` | Vagues |
 | `conditions.periode` | Période |
 | `conditions.direction` | Direction |
 | `conditions.vent` | Vent |
 | `conditions.rafales` | Rafales |
-| `conditions.meteo` | Météo |
 | `conditions.air` | Air |
 | `conditions.eau` | Eau |
 | `conditions.maree` | Marée |

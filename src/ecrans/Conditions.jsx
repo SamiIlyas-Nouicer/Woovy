@@ -1,18 +1,22 @@
 import EtatChargement from '../composants/EtatChargement.jsx'
+import Icone from '../composants/Icone.jsx'
 import { hashDe } from '../navigation.js'
 import { useSpotChoisi } from '../spot-choisi.js'
 import { TEXTES } from '../textes.js'
 import { useChargement } from '../useChargement.js'
-import { cartesConditions, formaterHeure, separerMaree } from './conditions/calculs.js'
+import { carteMaree, cartesConditions, formaterHeure } from './conditions/calculs.js'
 import { chargerConditions } from './conditions/charger.js'
 
 const T = TEXTES.conditions
 const SOURCE_URL = 'https://open-meteo.com/'
 
-function Carte({ titre, valeur, details }) {
+function Carte({ titre, icone, valeur, details }) {
   return (
     <div>
-      <dt>{titre}</dt>
+      <dt>
+        {titre}
+        {icone && <Icone nom={icone} taille={18} />}
+      </dt>
       <dd>{valeur}</dd>
       {details.map((detail) => (
         <dd key={detail} className="conditions-detail">
@@ -25,20 +29,19 @@ function Carte({ titre, valeur, details }) {
 
 /** Mesures d'un côté ; marée et emplacement de la webcam de l'autre (côte à côte sur grand écran). */
 function Cartes({ conditions }) {
-  const { mesures, maree } = separerMaree(cartesConditions(conditions))
   return (
     <div className="conditions-grille">
       <div className="conditions-mesures">
         <p className="intro">{`${T.prevision} ${formaterHeure(conditions.actuel.heure)}`}</p>
         <dl className="chiffres conditions-cartes">
-          {mesures.map((carte) => (
+          {cartesConditions(conditions).map((carte) => (
             <Carte key={carte.titre} {...carte} />
           ))}
         </dl>
       </div>
       <div className="conditions-cote">
         <dl className="chiffres conditions-maree">
-          <Carte {...maree} />
+          <Carte {...carteMaree(conditions.heures)} />
         </dl>
         <section className="conditions-webcam" aria-labelledby="titre-webcam">
           <h2 id="titre-webcam">{TEXTES.webcam.titre}</h2>
