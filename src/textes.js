@@ -164,7 +164,12 @@ export const TEXTES = {
   materiel: {
     titre: 'Mon matériel',
     intro: 'Deux équipements Decathlon pour ta session : la page s’adapte à chaque produit.',
-    choix_produit: 'Produit présenté',
+    vitrine: {
+      titre: 'Les produits',
+      selection: 'Sélection Decathlon',
+      photos: 'Photos du produit',
+      photo: 'Photo {rang} sur {total}',
+    },
     avis: 'avis',
     note_sur: 'sur 5',
     cote_surf: 'Côté surf',

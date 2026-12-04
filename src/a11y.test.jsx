@@ -159,12 +159,16 @@ describe('Accessibilité (a11y)', () => {
     const { container } = render(<MonMateriel />)
     await screen.findByText(/Conditions indisponibles/)
     verifierHierarchieTitres(container)
+    // Une image seule a un texte alternatif ; dans un bouton déjà nommé, elle est décorative (alt vide).
     for (const image of container.querySelectorAll('img')) {
-      expect(image.getAttribute('alt')?.trim()).toBeTruthy()
+      expect(image.hasAttribute('alt')).toBe(true)
+      if (!image.closest('button')) expect(image.getAttribute('alt').trim()).toBeTruthy()
+    }
+    for (const bouton of container.querySelectorAll('button')) {
+      expect(bouton).toHaveAccessibleName()
     }
 
-    const radioTechnique = screen.getAllByRole('radio')[1]
-    fireEvent.click(radioTechnique)
+    fireEvent.click(screen.getByRole('button', { name: /Vélo gravel SRAM/ }))
     await screen.findByText(/Conditions indisponibles/)
     verifierHierarchieTitres(container)
     verifierTableaux(container)

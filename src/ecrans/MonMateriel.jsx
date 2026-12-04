@@ -9,11 +9,14 @@ import {
 } from '../../partage/produits.js'
 import { TEXTES } from '../textes.js'
 import BarreLecture from './materiel/BarreLecture.jsx'
+import Galerie from './materiel/Galerie.jsx'
 import ConseilNiveau from './materiel/ConseilNiveau.jsx'
 import { ecrireNiveau, lireNiveau } from './materiel/conseil.js'
 import { ecrirePreferences, lirePreferences, sectionsAffichees } from './materiel/lecture.js'
 import { SECTIONS } from './materiel/Sections.jsx'
 import { useConseil } from './materiel/useConseil.js'
+import Vitrine from './materiel/Vitrine.jsx'
+import { imagesDe } from './materiel/vitrine.js'
 
 const T = TEXTES.materiel
 
@@ -38,53 +41,67 @@ function Fiche({ produit, preferences, onPreferences, niveau, onNiveau }) {
         : { variante: modif.variante, taille: tailleParDefaut(produit.variantes[modif.variante]) },
     )
 
+  const affichees = sectionsAffichees(sections, preferences.epuree)
+  const section = (nom) => {
+    const Contenu = SECTIONS[nom]
+    return (
+      <section key={nom} aria-labelledby={`titre-${nom}`}>
+        <h3 id={`titre-${nom}`}>{T.sections[nom]}</h3>
+        <Contenu produit={produit} choix={choix} onChoix={choisir} epuree={preferences.epuree} niveau={niveau} />
+      </section>
+    )
+  }
+
   return (
-    <>
-      <BarreLecture
-        produit={produit}
-        choix={choix}
-        conseil={texteConseil}
-        preferences={preferences}
-        onPreferences={onPreferences}
-      />
-      <article className={`materiel-fiche-produit gabarit-${gabarit}`} style={{ fontSize: `${preferences.taille}%` }}>
-        <header>
-          <p className="materiel-gabarit">{T.gabarits[gabarit]}</p>
-          <h2>{produit.nom}</h2>
-          <p className="intro">
-            {`${produit.marque} · ${produit.note.moyenne.toLocaleString('fr-FR')} ${T.note_sur} (${produit.note.nombre.toLocaleString('fr-FR')} ${T.avis})`}
-          </p>
+    <article className={`materiel-fiche-produit gabarit-${gabarit}`} style={{ fontSize: `${preferences.taille}%` }}>
+      {/* Sur grand écran : photo et outils de lecture à gauche, infos et conseil à droite. */}
+      <div className="fiche-haut">
+        <div className="fiche-photo">
           {!preferences.epuree && (
-            <>
-              <img src={produit.variantes[choix.variante].image} alt={produit.variantes[choix.variante].libelle} width="480" height="480" loading="lazy" />
-              <p>{produit.accroche}</p>
-              <p className="materiel-surf">
-                <strong>{`${T.cote_surf} : `}</strong>
-                {produit.usage_surf}
-              </p>
-            </>
+            <Galerie
+              key={choix.variante}
+              images={imagesDe(produit, choix.variante)}
+              alt={produit.variantes[choix.variante].libelle}
+            />
           )}
-        </header>
+          <BarreLecture
+            produit={produit}
+            choix={choix}
+            conseil={texteConseil}
+            preferences={preferences}
+            onPreferences={onPreferences}
+          />
+        </div>
+        <div className="fiche-infos">
+          <header>
+            <p className="materiel-gabarit">{T.gabarits[gabarit]}</p>
+            <h2>{produit.nom}</h2>
+            <p className="intro">
+              <span className="badge vitrine-marque">{produit.marque}</span>
+              {` ${produit.note.moyenne.toLocaleString('fr-FR')} ${T.note_sur} (${produit.note.nombre.toLocaleString('fr-FR')} ${T.avis})`}
+            </p>
+            {!preferences.epuree && (
+              <>
+                <p>{produit.accroche}</p>
+                <p className="materiel-surf">
+                  <strong>{`${T.cote_surf} : `}</strong>
+                  {produit.usage_surf}
+                </p>
+              </>
+            )}
+          </header>
+          {affichees.filter((nom) => nom === 'choix').map(section)}
+          <p>
+            <a href={produit.source} rel="noreferrer">
+              {T.source}
+            </a>
+          </p>
+          <ConseilNiveau niveau={niveau} onNiveau={onNiveau} conseil={conseil} />
+        </div>
+      </div>
 
-        <ConseilNiveau niveau={niveau} onNiveau={onNiveau} conseil={conseil} />
-
-        {sectionsAffichees(sections, preferences.epuree).map((section) => {
-          const Contenu = SECTIONS[section]
-          return (
-            <section key={section} aria-labelledby={`titre-${section}`}>
-              <h3 id={`titre-${section}`}>{T.sections[section]}</h3>
-              <Contenu produit={produit} choix={choix} onChoix={choisir} epuree={preferences.epuree} niveau={niveau} />
-            </section>
-          )
-        })}
-
-        <p>
-          <a href={produit.source} rel="noreferrer">
-            {T.source}
-          </a>
-        </p>
-      </article>
-    </>
+      {affichees.filter((nom) => nom !== 'choix').map(section)}
+    </article>
   )
 }
 
@@ -109,15 +126,7 @@ export default function MonMateriel() {
       <h1 id="titre-ecran">{T.titre}</h1>
       <p className="intro">{T.intro}</p>
 
-      <fieldset className="cases">
-        <legend>{T.choix_produit}</legend>
-        {CATALOGUE.map(({ id, nature, marque }) => (
-          <label key={id}>
-            <input type="radio" name="produit" checked={id === idProduit} onChange={() => setIdProduit(id)} />
-            {`${nature} ${marque}`}
-          </label>
-        ))}
-      </fieldset>
+      <Vitrine produits={CATALOGUE} idChoisi={idProduit} onChoix={setIdProduit} />
 
       <Fiche
         key={produit.id}

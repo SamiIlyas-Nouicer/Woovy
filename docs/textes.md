@@ -230,7 +230,10 @@ Le code les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 |---|---|
 | `materiel.titre` | Mon matériel |
 | `materiel.intro` | Deux équipements Decathlon pour ta session : la page s’adapte à chaque produit. |
-| `materiel.choix_produit` | Produit présenté |
+| `materiel.vitrine.titre` | Les produits |
+| `materiel.vitrine.selection` | Sélection Decathlon |
+| `materiel.vitrine.photos` | Photos du produit |
+| `materiel.vitrine.photo` | Photo {rang} sur {total} |
 | `materiel.avis` | avis |
 | `materiel.note_sur` | sur 5 |
 | `materiel.cote_surf` | Côté surf |
