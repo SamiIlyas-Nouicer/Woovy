@@ -3,7 +3,7 @@
 // passe par validerChampsPartiels. Le récit n'est ni gardé ni journalisé.
 import { MAX_RECIT, MESSAGES, dateDuJourParis, validerChampsPartiels } from '../../partage/session.js'
 import { demanderChampsIa } from './saisie-ia.js'
-import { champsParRegles } from './saisie-regles.js'
+import { avecLieuConnu, champsParRegles } from './saisie-regles.js'
 
 /** Lit le corps de la requête : { valide, texte } ou { valide: false, erreurs }. */
 export function lireDemandeSaisie(corps) {
@@ -29,6 +29,6 @@ async function champsDeClaude({ cle, texte, maintenant, envoyer }) {
  */
 export async function obtenirChamps({ texte, cle, maintenant = new Date(), envoyer }) {
   const proposes = cle ? await champsDeClaude({ cle, texte, maintenant, envoyer }) : null
-  if (proposes) return { champs: validerChampsPartiels(proposes, { maintenant }), source: 'ia' }
+  if (proposes) return { champs: validerChampsPartiels(avecLieuConnu(proposes, texte), { maintenant }), source: 'ia' }
   return { champs: validerChampsPartiels(champsParRegles(texte), { maintenant }), source: 'regles' }
 }

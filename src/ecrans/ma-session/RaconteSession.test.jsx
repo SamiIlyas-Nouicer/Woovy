@@ -90,7 +90,7 @@ describe('Raconte ta session', () => {
     expect(
       await screen.findByText('Le remplissage n’a pas marché. Remplis le formulaire à la main ou réessaie.'),
     ).toBeInTheDocument()
-    expect(screen.getByLabelText('Spot')).toHaveValue('')
+    expect(screen.getByLabelText('Spot')).toHaveValue('La Gravière')
     expect(bouton()).toBeEnabled()
   })
 

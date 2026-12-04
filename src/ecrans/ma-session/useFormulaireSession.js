@@ -3,7 +3,7 @@ import { validerSession } from '../../../partage/session.js'
 import { appelerApi } from '../../client-api.js'
 import { ecouterSpot } from '../../spot-choisi.js'
 import { TEXTES } from '../../textes.js'
-import { avecCoordonnees, ecrireMemoire, lireMemoire, valeursInitiales } from './formulaire.js'
+import { avecCoordonnees, ecrireMemoire, lireMemoire, plageDepuisDuree, valeursInitiales } from './formulaire.js'
 import { appliquerChamps } from './raconte.js'
 
 const nouvellesValeurs = () => valeursInitiales(new Date(), lireMemoire(globalThis.localStorage))
@@ -11,6 +11,8 @@ const nouvellesValeurs = () => valeursInitiales(new Date(), lireMemoire(globalTh
 /** État du formulaire « Ma session » : saisie, validation et envoi à l'API. */
 export function useFormulaireSession() {
   const [valeurs, setValeurs] = useState(nouvellesValeurs)
+  // Pseudo déjà connu à l'ouverture : son champ passe dans « Plus de détails ».
+  const [pseudoRetenu] = useState(() => lireMemoire(globalThis.localStorage).pseudo !== '')
   const [erreurs, setErreurs] = useState({})
   const [etat, setEtat] = useState('saisie')
   const [message, setMessage] = useState('')
@@ -19,6 +21,9 @@ export function useFormulaireSession() {
   useEffect(() => ecouterSpot(({ ville, spot }) => setValeurs((avant) => ({ ...avant, ville, spot }))), [])
 
   const modifier = (champ, valeur) => setValeurs((avant) => ({ ...avant, [champ]: valeur }))
+
+  /** Pastille de durée : la session vient de finir et a duré `minutes`. */
+  const choisirDuree = (minutes) => setValeurs((avant) => ({ ...avant, ...plageDepuisDuree(new Date(), minutes) }))
 
   const signalerErreurs = (champs, texte) => {
     setErreurs(champs)
@@ -57,5 +62,5 @@ export function useFormulaireSession() {
     setEtat('saisie')
   }
 
-  return { valeurs, erreurs, etat, message, modifier, preremplir, envoyer, recommencer }
+  return { valeurs, erreurs, etat, message, pseudoRetenu, modifier, choisirDuree, preremplir, envoyer, recommencer }
 }

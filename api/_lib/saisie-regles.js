@@ -60,19 +60,25 @@ export function lireDuree(texte) {
   return DEMI_HEURE.test(texte) ? 30 : null
 }
 
-/** Ville et spot connus cités dans le texte (texte déjà passé par mots()). */
+/** Ville et spot de la liste cités dans le texte (texte déjà passé par mots()) : toujours les deux, ou rien. */
 export function lireLieu(texte) {
   const entoure = ` ${texte} `
   const spots = LIEUX.filter(({ motsSpot }) => entoure.includes(motsSpot))
   const villes = LIEUX.filter(({ motsVille }) => entoure.includes(motsVille))
+  // Le spot cité dans la ville citée, sinon le premier spot cité, sinon le premier spot de la ville citée.
   const dansLaVille = spots.find(({ ville }) => villes.some((connue) => connue.ville === ville))
-  const lieu = dansLaVille ?? (spots.length === 1 ? spots[0] : null)
-  if (lieu) return { ville: lieu.ville, spot: lieu.spot }
+  const lieu = dansLaVille ?? spots[0] ?? villes[0]
+  return lieu ? { ville: lieu.ville, spot: lieu.spot } : {}
+}
 
-  const lieux = {}
-  if (villes.length > 0) lieux.ville = villes[0].ville
-  if (spots.length > 0) lieux.spot = spots[0].spot
-  return lieux
+/**
+ * Ramène la ville et le spot proposés (« la Grande Plage de Biarritz ») à un
+ * lieu de la liste. Si la proposition n'en cite aucun, on cherche dans le récit.
+ */
+export function avecLieuConnu(champs, recit) {
+  const propose = lireLieu(mots(`${champs.spot ?? ''} ${champs.ville ?? ''}`))
+  const connu = propose.spot ? propose : lireLieu(mots(recit))
+  return { ...champs, ...connu }
 }
 
 /**

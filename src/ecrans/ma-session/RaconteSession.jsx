@@ -18,8 +18,7 @@ export default function RaconteSession({ preremplir }) {
   const [envoi, setEnvoi] = useState(false)
   const [resultat, setResultat] = useState({ texte: '', erreur: false })
 
-  async function remplirPourMoi(evenement) {
-    evenement.preventDefault()
+  async function remplirPourMoi() {
     setEnvoi(true)
     setResultat({ texte: '', erreur: false })
     try {
@@ -36,7 +35,8 @@ export default function RaconteSession({ preremplir }) {
     <section className="raconte" aria-labelledby="titre-raconte">
       <h2 id="titre-raconte">{R.titre}</h2>
       <p className="intro">{R.intro}</p>
-      <form onSubmit={remplirPourMoi}>
+      {/* Pas de <form> : le bloc vit dans le formulaire de la session. */}
+      <div>
         <Champ
           libelle={R.libelle}
           aide={R.astuce}
@@ -48,10 +48,10 @@ export default function RaconteSession({ preremplir }) {
           value={recit}
           onChange={(evenement) => setRecit(evenement.target.value)}
         />
-        <button type="submit" className="bouton" disabled={envoi || recit.trim() === ''}>
+        <button type="button" className="bouton" disabled={envoi || recit.trim() === ''} onClick={remplirPourMoi}>
           {envoi ? R.envoi : R.bouton}
         </button>
-      </form>
+      </div>
       <p className="raconte-confidentialite">{R.confidentialite}</p>
       <p role="status" className={resultat.erreur ? 'raconte-resultat raconte-erreur' : 'raconte-resultat'}>
         {resultat.texte}

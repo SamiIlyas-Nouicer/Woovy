@@ -346,6 +346,13 @@ main:focus {
   cursor: progress;
 }
 
+/* « Remplir pour moi » reste violet tant que le récit est vide : seulement atténué. */
+.raconte .bouton:disabled {
+  background: var(--couleur-primaire);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .champ select,
 .champ textarea {
   width: 100%;
@@ -1161,13 +1168,140 @@ a.bouton {
   color: var(--couleur-texte-discret);
 }
 
-.session-details h2 {
-  margin: var(--espace) 0 0;
-}
-
 .session-envoi {
   display: grid;
   gap: var(--espace);
+}
+
+/* Ma session en 30 secondes : cartes, pastilles et badge. */
+.titre-avec-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace);
+  margin-bottom: 0.5rem;
+}
+
+.titre-avec-badge h1 {
+  margin: 0;
+}
+
+.badge {
+  flex: none;
+  padding: 0.125rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--couleur-sur-accent);
+  background: var(--couleur-accent);
+  border-radius: 999px;
+}
+
+.carte-session {
+  padding: 0.75rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: calc(var(--rayon) * 1.5);
+}
+
+.carte-eau {
+  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
+  border-color: var(--couleur-secondaire);
+}
+
+.carte-session-jour {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--couleur-texte-discret);
+  font-variant-numeric: tabular-nums;
+}
+
+.pastilles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pastilles:has(input[type='radio']) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pastilles legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.pastilles legend small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--couleur-texte-discret);
+}
+
+.pastilles label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pastilles input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Pastille choisie : texte foncé sur bleu clair (10,4:1), jaune pour la durée (12,8:1). */
+.pastilles label:has(input:checked) {
+  background: var(--couleur-secondaire);
+  border-color: var(--couleur-texte);
+  font-weight: 700;
+}
+
+.pastilles label:has(input[type='radio']:checked) {
+  background: var(--couleur-accent);
+}
+
+.pastilles label:has(input:focus-visible) {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+
+.session-details {
+  align-self: start;
+}
+
+.session-details summary {
+  font-size: 1.0625rem;
+}
+
+.compteur button {
+  border-radius: 50%;
+}
+
+.compteur button:last-child:not(:disabled) {
+  color: var(--couleur-sur-primaire);
+  background: var(--couleur-primaire-fonce);
+  border-color: var(--couleur-primaire-fonce);
 }
 
 /* Responsive : mobile d'abord, mise en page large à partir de 900 px. */
@@ -1244,10 +1378,6 @@ a.bouton {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--espace) 2rem;
     align-items: start;
-  }
-
-  .session-details h2 {
-    margin: 0;
   }
 
   .session-envoi {

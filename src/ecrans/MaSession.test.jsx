@@ -18,6 +18,8 @@ function remplirIdentite() {
   saisir('Heure de fin de baignade', '09:45')
 }
 
+const replis = () => screen.getByText('Plus de détails (facultatif)').closest('details')
+
 let faux
 
 beforeEach(() => {
@@ -186,17 +188,68 @@ describe('Ma session : fréquentation, produits et milieu', () => {
     ])
   })
 
-  it('range l’essentiel d’un côté et les champs facultatifs sous « Plus de détails »', () => {
+  it('garde l’essentiel en haut et range le reste sous « Plus de détails »', () => {
     const { container } = render(<MaSession />)
 
     const essentiel = within(container.querySelector('.session-essentiel'))
+    expect(essentiel.getByRole('group', { name: 'Combien de temps ?' })).toBeInTheDocument()
+    expect(essentiel.getByRole('group', { name: /^Qualité de l’eau/ })).toBeInTheDocument()
     expect(essentiel.getByLabelText('Pseudo')).toBeInTheDocument()
-    expect(essentiel.getByRole('group', { name: 'Activité' })).toBeInTheDocument()
+    expect(essentiel.getByRole('heading', { name: 'Raconte ta session' })).toBeInTheDocument()
+    expect(screen.getByText('30 sec')).toBeInTheDocument()
 
-    const details = within(screen.getByRole('region', { name: 'Plus de détails (facultatif)' }))
-    expect(details.getByRole('group', { name: 'Fréquentation sur le spot' })).toBeInTheDocument()
-    expect(details.getByRole('group', { name: 'Produits utilisés aujourd’hui' })).toBeInTheDocument()
-    expect(details.getByText('Observations sur le milieu')).toBeInTheDocument()
+    const details = within(replis())
+    expect(replis()).not.toHaveAttribute('open')
+    for (const groupe of ['Activité', 'Fréquentation sur le spot', 'Produits utilisés aujourd’hui', 'Symptômes après la session']) {
+      expect(details.getByRole('group', { name: groupe })).toBeInTheDocument()
+    }
+    for (const champ of ['Ville', 'Spot', 'Date', 'Heure de début de baignade', 'Heure de fin de baignade', 'Remarques']) {
+      expect(details.getByLabelText(champ)).toBeInTheDocument()
+    }
+  })
+
+  it('range le pseudo déjà retenu dans les détails', () => {
+    localStorage.setItem('woovy.surfeur', JSON.stringify({ pseudo: 'lea_40' }))
+    render(<MaSession />)
+
+    expect(within(replis()).getByLabelText('Pseudo')).toHaveValue('lea_40')
+  })
+
+  it('part du premier spot quand aucun lieu n’est retenu', () => {
+    render(<MaSession />)
+
+    expect(screen.getByLabelText('Ville')).toHaveValue('Hossegor')
+    expect(screen.getByLabelText('Spot')).toHaveValue('La Gravière')
+  })
+
+  it('règle la durée d’une pastille : fin maintenant, début d’autant plus tôt', () => {
+    vi.useFakeTimers({ now: new Date('2026-12-04T10:00:00Z') })
+    render(<MaSession />)
+    const temps = within(screen.getByRole('group', { name: 'Combien de temps ?' }))
+    expect(temps.getAllByRole('radio').map((radio) => radio.parentElement.textContent)).toEqual(['45 min', '1 h', '1 h 30', '2 h+'])
+    expect(temps.getByRole('radio', { name: '1 h' })).toBeChecked()
+
+    vi.setSystemTime(new Date('2026-12-04T10:30:00Z'))
+    fireEvent.click(temps.getByRole('radio', { name: '1 h 30' }))
+
+    expect(screen.getByLabelText('Heure de début de baignade')).toHaveValue('10:00')
+    expect(screen.getByLabelText('Heure de fin de baignade')).toHaveValue('11:30')
+    expect(screen.getByLabelText('Date')).toHaveValue('2026-12-04')
+    expect(screen.getByText('Aujourd’hui · 10:00 – 11:30')).toBeInTheDocument()
+
+    saisir('Heure de début de baignade', '10:10')
+    expect(temps.queryByRole('radio', { checked: true })).not.toBeInTheDocument()
+    vi.useRealTimers()
+  })
+
+  it('note la qualité de l’eau en pastilles avec icônes', () => {
+    render(<MaSession />)
+    const eau = screen.getByRole('group', { name: /^Qualité de l’eau/ })
+
+    expect(within(eau).getAllByRole('checkbox')).toHaveLength(6)
+    expect(eau.querySelectorAll('svg')).toHaveLength(6)
+    cocher('Mousse')
+    expect(within(eau).getByRole('checkbox', { name: 'Mousse' })).toBeChecked()
   })
 
   it('règle un compteur avec les boutons et la saisie, sans passer sous zéro', () => {
@@ -233,37 +286,26 @@ describe('Ma session : fréquentation, produits et milieu', () => {
     expect(screen.queryByLabelText('Précise le produit')).not.toBeInTheDocument()
   })
 
-  it('replie les observations sur le milieu par défaut', () => {
-    render(<MaSession />)
-
-    const repli = screen.getByText('Observations sur le milieu').closest('details')
-
-    expect(repli).not.toHaveAttribute('open')
-    expect(within(repli).getByRole('group', { name: 'Pollution visible' })).toBeInTheDocument()
-    expect(within(repli).getByRole('group', { name: 'Symptômes après la session' })).toBeInTheDocument()
-  })
-
-  it('choisit l’activité d’une touche, hors de la partie repliée, surf par défaut', () => {
+  it('choisit l’activité d’une touche, surf par défaut', () => {
     render(<MaSession />)
 
     const activite = screen.getByRole('group', { name: 'Activité' })
-    expect(activite.closest('details')).toBeNull()
     expect(within(activite).getAllByRole('radio')).toHaveLength(7)
     expect(within(activite).getByRole('radio', { name: 'Surf' })).toBeChecked()
   })
 
   it('garde ouverte la partie repliée que le surfeur a dépliée', () => {
     render(<MaSession />)
-    const repli = screen.getByText('Observations sur le milieu').closest('details')
+    const repli = replis()
 
     repli.open = true
     fireEvent(repli, new Event('toggle'))
-    cocher('Déchets')
+    cocher('Otite')
 
     expect(repli).toHaveAttribute('open')
   })
 
-  it('ouvre les observations sur le milieu quand un de leurs champs est en erreur', async () => {
+  it('ouvre les détails quand un de leurs champs est en erreur', async () => {
     faux.mockResolvedValue(
       reponseJson({ erreur: 'Certains champs sont invalides.', champs: { observations: 'Ce texte est trop long.' } }, 400),
     )
@@ -273,7 +315,7 @@ describe('Ma session : fréquentation, produits et milieu', () => {
     enregistrer()
 
     await screen.findByRole('alert')
-    expect(screen.getByText('Observations sur le milieu').closest('details')).toHaveAttribute('open')
+    expect(replis()).toHaveAttribute('open')
     expect(screen.getByLabelText('Remarques')).toHaveAccessibleDescription('Ce texte est trop long.')
   })
 

@@ -1,8 +1,11 @@
 import { ACTIVITES, COMPTEURS, dateDuJourParis } from '../../../partage/session.js'
-import { trouverSpot } from '../../donnees/spots.js'
+import { SPOTS, trouverSpot } from '../../donnees/spots.js'
 
 const CLE_MEMOIRE = 'woovy.surfeur'
 const DUREE_PAR_DEFAUT_MIN = 60
+
+// Pastilles « Combien de temps ? », en minutes (« 2 h+ » vaut deux heures, à affiner dans les détails).
+export const DUREES_RAPIDES = Object.freeze(['45', '60', '90', '120'])
 
 const FORMAT_HEURE_PARIS = new Intl.DateTimeFormat('fr-FR', {
   timeZone: 'Europe/Paris',
@@ -40,18 +43,24 @@ export function ecrireMemoire(stockage, { pseudo, ville, spot, activite }) {
   }
 }
 
+/** Session qui vient de finir : fin maintenant, début `minutes` plus tôt, à la date du début. */
+export function plageDepuisDuree(maintenant, minutes) {
+  const debut = new Date(maintenant.getTime() - minutes * 60_000)
+  return { date_session: dateDuJourParis(debut), heure_debut: heureParis(debut), heure_fin: heureParis(maintenant) }
+}
+
 /**
  * Formulaire prérempli pour enregistrer une session qui vient de se terminer :
  * aujourd'hui, fin maintenant, début une heure plus tôt.
  */
 export function valeursInitiales(maintenant, memoire) {
-  const debut = new Date(maintenant.getTime() - DUREE_PAR_DEFAUT_MIN * 60_000)
+  // Sans lieu retenu, on part du spot montré par la puce de l'en-tête.
+  const lieu = memoire.spot ? {} : { ville: SPOTS[0].ville, spot: SPOTS[0].spot }
   return {
     activite: MEMOIRE_VIDE.activite,
     ...memoire,
-    date_session: dateDuJourParis(debut),
-    heure_debut: heureParis(debut),
-    heure_fin: heureParis(maintenant),
+    ...lieu,
+    ...plageDepuisDuree(maintenant, DUREE_PAR_DEFAUT_MIN),
     ...COMPTEURS_INITIAUX,
     produits: [],
     produit_autre: '',
