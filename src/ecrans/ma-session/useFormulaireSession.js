@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { validerSession } from '../../../partage/session.js'
+import { calculerDureeMinutes, validerSession } from '../../../partage/session.js'
 import { appelerApi } from '../../client-api.js'
 import { ecouterSpot } from '../../spot-choisi.js'
 import { TEXTES } from '../../textes.js'
@@ -16,6 +16,8 @@ export function useFormulaireSession() {
   const [erreurs, setErreurs] = useState({})
   const [etat, setEtat] = useState('saisie')
   const [message, setMessage] = useState('')
+  // Session qui vient d'être enregistrée, pour la carte à partager.
+  const [enregistree, setEnregistree] = useState(null)
 
   // Le spot choisi dans l'en-tête remplit la ville et le spot du formulaire.
   useEffect(() => ecouterSpot(({ ville, spot }) => setValeurs((avant) => ({ ...avant, ville, spot }))), [])
@@ -42,6 +44,8 @@ export function useFormulaireSession() {
     try {
       const { session } = await appelerApi('/api/sessions', { methode: 'POST', corps: saisie })
       ecrireMemoire(globalThis.localStorage, session)
+      const minutes = calculerDureeMinutes(saisie.heure_debut, saisie.heure_fin)
+      setEnregistree({ ...saisie, duree_minutes: minutes, ...session })
       setEtat('succes')
     } catch (erreur) {
       signalerErreurs(erreur.champs, erreur.message)
@@ -62,5 +66,5 @@ export function useFormulaireSession() {
     setEtat('saisie')
   }
 
-  return { valeurs, erreurs, etat, message, pseudoRetenu, modifier, choisirDuree, preremplir, envoyer, recommencer }
+  return { valeurs, erreurs, etat, message, enregistree, pseudoRetenu, modifier, choisirDuree, preremplir, envoyer, recommencer }
 }

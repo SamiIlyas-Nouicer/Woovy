@@ -7,6 +7,7 @@ import { viseQualiteEau } from '../navigation.js'
 import { TEXTES } from '../textes.js'
 import Frequentation from './ma-session/Frequentation.jsx'
 import { DUREES_RAPIDES } from './ma-session/formulaire.js'
+import PartageSession from './partage/PartageSession.jsx'
 import PlusDeDetails from './ma-session/PlusDeDetails.jsx'
 import RaconteSession from './ma-session/RaconteSession.jsx'
 import { useFormulaireSession } from './ma-session/useFormulaireSession.js'
@@ -14,7 +15,7 @@ import { useFormulaireSession } from './ma-session/useFormulaireSession.js'
 const T = TEXTES.session
 
 export default function MaSession() {
-  const { valeurs, erreurs, etat, message, pseudoRetenu, modifier, choisirDuree, preremplir, envoyer, recommencer } =
+  const { valeurs, erreurs, etat, message, enregistree, pseudoRetenu, modifier, choisirDuree, preremplir, envoyer, recommencer } =
     useFormulaireSession()
   const eau = useRef(null)
 
@@ -33,6 +34,7 @@ export default function MaSession() {
         <button type="button" className="bouton" onClick={recommencer}>
           {T.nouvelle}
         </button>
+        <PartageSession session={enregistree} />
       </section>
     )
   }
