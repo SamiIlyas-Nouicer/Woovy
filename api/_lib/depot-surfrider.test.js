@@ -76,6 +76,20 @@ describe('lireSessions', () => {
     ])
   })
 
+  it('garde l’ordre des lignes d’une page à l’autre et raccourcit chaque heure', async () => {
+    const page = Array.from({ length: TAILLE_PAGE }, (_, i) => ({ id: `a${i}`, heure_debut: '08:15:00', heure_fin: '09:45:00' }))
+    const { client } = fauxClient(
+      { data: page, error: null },
+      { data: [{ id: 'fin', heure_debut: '10:00:00', heure_fin: '11:00:00' }], error: null },
+    )
+
+    const resultat = await lireSessions(client, {})
+
+    expect(resultat[0]).toEqual({ id: 'a0', heure_debut: '08:15', heure_fin: '09:45' })
+    expect(resultat[TAILLE_PAGE - 1].id).toBe(`a${TAILLE_PAGE - 1}`)
+    expect(resultat.at(-1)).toEqual({ id: 'fin', heure_debut: '10:00', heure_fin: '11:00' })
+  })
+
   it('lève une erreur quand la base refuse', async () => {
     const { client } = fauxClient({ data: null, error: { message: 'délai dépassé' } })
 

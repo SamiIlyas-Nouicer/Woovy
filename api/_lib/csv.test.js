@@ -64,3 +64,45 @@ describe('sessionsEnCsv', () => {
     )
   })
 })
+
+describe('sobriété de l’export', () => {
+  // Ancienne écriture (map + join), gardée ici comme référence du format.
+  const reference = (sessions) => {
+    const lignes = [COLONNES_EXPORT.join(';')]
+    for (const session of sessions) lignes.push(COLONNES_EXPORT.map((colonne) => cellule(session[colonne])).join(';'))
+    return `${BOM}${lignes.join('\r\n')}\r\n`
+  }
+  const session = (rang) => ({
+    id: `id-${rang}`,
+    cree_le: '2026-12-03T22:41:07.512Z',
+    pseudo: rang % 2 ? `surfeur_${rang}` : '=SOMME(A1)',
+    ville: 'Hossegor',
+    spot: 'La Gravière',
+    latitude: 43.67,
+    longitude: -1.44,
+    date_session: '2026-12-03',
+    heure_debut: '08:15',
+    heure_fin: rang % 3 ? '09:45' : undefined,
+    duree_minutes: rang * 15,
+    activite: 'surf',
+    baigneurs: rang,
+    produits: rang % 2 ? ['creme_solaire', 'autre'] : [],
+    produit_autre: 'wax; "bio"',
+    pollutions: ['dechets'],
+    symptomes: [],
+    observations: rang % 4 ? null : 'ligne 1\nligne 2',
+  })
+
+  it('produit le même fichier, au caractère près, que l’écriture avec map et join', () => {
+    for (const nombre of [0, 1, 2, 57]) {
+      const sessions = Array.from({ length: nombre }, (_, rang) => session(rang))
+      expect(sessionsEnCsv(sessions)).toBe(reference(sessions))
+    }
+  })
+
+  it('gèle la liste des colonnes', () => {
+    expect(Object.isFrozen(COLONNES_EXPORT)).toBe(true)
+    expect(() => COLONNES_EXPORT.push('mot_de_passe')).toThrow(TypeError)
+    expect(COLONNES_EXPORT).toHaveLength(22)
+  })
+})
