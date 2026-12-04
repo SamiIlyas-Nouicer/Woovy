@@ -47,6 +47,7 @@ Ce rapport présente le skill d'IA **`greenskill-analyser`** conçu par l'équip
 | `api/_lib/statistiques.js` | CPU & Mémoire | Clés compteurs précalculées, `Intl.Collator`, cumul sans closure | 143,78 ms *(200×500)* | 117,54 ms | **−18,2 %** (1,2×) |
 | `api/_lib/csv.js` | CPU & Mémoire | Lignes du CSV écrites directement, sans `map` + `join` ni tableau de lignes ; en-tête écrit une fois ; `COLONNES_EXPORT` gelée | 19,2 ms *(1 export de 20 000 sessions, médiane de 15 passes, 2 séries)* | 15,4 ms *(3 séries)* | **−20 %** (1,25×), fichier identique au caractère près |
 | `api/_lib/depot-surfrider.js` | Mémoire | Lignes ajoutées une par une au lieu de `push(...data.map(...))` (plus de tableau intermédiaire par page) | non mesuré | non mesuré | non mesuré |
+| `partage/produits.json` (logos de marque) | Réseau | Logos de marque Decathlon demandés en 120 px de large (`?format=auto&f=120x0`) au lieu de l'image d'origine | 36 636 octets *(11 093 + 25 543, deux logos, mesuré avec curl)* | 2 753 octets *(1 630 + 1 123)* | **−92 %** |
 | `src/composants/Champ.jsx` | Mémoire DOM | Déduplication mémorisée (`useMemo`) des `<option>` de `<datalist>` | 19 nœuds (2 doublons) | 17 nœuds uniques | **−2 nœuds DOM**, 0 warning React |
 
 ### B. Sur le projet open source tiers MiniSearch (`v7.2.0`, corpus *Divina Commedia*, 14 097 docs)
