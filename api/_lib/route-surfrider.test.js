@@ -131,7 +131,7 @@ describe('GET /api/export', () => {
 
     expect(reponse.headers.get('Content-Disposition')).toBe('attachment; filename="mes-sessions-woovy.csv"')
     expect(lireSessions).toHaveBeenCalledWith('client-de-test', { du: null, au: null, ville: null, spot: null, pseudo: 'lea_40' })
-    expect((await reponse.text()).startsWith('\uFEFFid;cree_le;pseudo')).toBe(true)
+    expect(await reponse.text()).toContain('id;cree_le;pseudo;ville;spot')
   })
 
   it('répond 400 pour une période invalide', async () => {

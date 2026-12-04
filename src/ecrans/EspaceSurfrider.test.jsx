@@ -60,11 +60,11 @@ afterEach(() => {
 })
 
 describe('EspaceSurfrider', () => {
-  it('propose l’export CSV de la période affichée', async () => {
+  it('propose l’export CSV, sans borne de date tant qu’aucune période courte n’est choisie', async () => {
     render(<EspaceSurfrider />)
 
     const lien = screen.getByRole('link', { name: 'Exporter en CSV' })
-    expect(lien.getAttribute('href')).toMatch(/^\/api\/export\?du=\d{4}-\d{2}-\d{2}$/)
+    expect(lien).toHaveAttribute('href', '/api/export')
     expect(lien).toHaveAttribute('download')
     await screen.findByRole('heading', { name: 'En chiffres' })
   })
@@ -94,7 +94,7 @@ describe('EspaceSurfrider', () => {
     // L'export reprend les filtres choisis.
     expect(screen.getByRole('link', { name: 'Exporter en CSV' })).toHaveAttribute(
       'href',
-      '/api/export?du=2026-11-04&ville=Biarritz&spot=C%C3%B4te+des+Basques',
+      '/api/export?du=2026-11-05&ville=Biarritz&spot=C%C3%B4te+des+Basques',
     )
 
     const requete = '?du=2026-11-05&ville=Biarritz&spot=C%C3%B4te+des+Basques'
